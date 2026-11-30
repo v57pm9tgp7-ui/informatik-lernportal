@@ -1,0 +1,29 @@
+# Woche 49 – Word-Werkstatt 1
+
+`dist/woche49.html` ist der veröffentlichte Einstieg. Startseite und Wochenverzeichnis verweisen darauf. Bestehende Wochen, Zugriff, Cloud-Synchronisation und Lehrpersonenbereich bleiben erhalten.
+
+## Inhalte bearbeiten
+
+- `steps.json`: Pflichtschritte P1–P7, Hilfen und Videozeitfenster.
+- `optional.json`: Wahlaufgaben W1–W6, inklusive kopierbarem HTML-Beispielsatz.
+- `materials.py`: vier Ausgangstexte, eigene Vorlage, Fehlerdatei und Lösungsbeispiel.
+- `media-sources.json`: Originalquellen, Urheber, Lizenzen und Herkunft der Original-Screenshot-Ausschnitte.
+- `dist/assets/week49/lesson.css` und `lesson.js`: Darstellung und lokale Selbsteinschätzung.
+
+Nach Textänderungen `python tools/week49/build.py` ausführen. DOCX mit python-docx erzeugen: `python tools/week49/materials.py --image dist/assets/week49/media/smartphone-fotografieren.jpg`. Die PNG-Beispielseite separat aus dem fertigen Beispiel-DOCX rendern und visuell prüfen.
+
+## Abgabe
+
+Teams-Aufgabentitel: **Woche 49 · Word: Text und Bild gestalten**. Pflichtdatei: `Word_KW49_Nachname_Vorname.docx`. PDF optional zusätzlich. Die Website erstellt keine Teams-Aufgabe und meldet keine Abgabe. Die Lehrperson legt die Aufgabe mit ihrem Termin in Teams an.
+
+Die Häkchen werden lokal pro Schulmail und Browser gespeichert, ohne automatische Auswertung des Dokuments. Sie gehören nicht zur zentralen Fortschrittsauswertung der früheren Workshops.
+
+## Prüfung vor Veröffentlichung
+
+- `npm test`: Struktur, interne Links und bestehende Portalbestandteile.
+- `node --check dist/assets/week49/lesson.js` und `git diff --check`.
+- Browser: Themenwahl, Schrittwechsel, Selbsteinschätzung, Wiederherstellung nach Neuladen, Hilfen sowie 390/680px-Ansicht. Kein horizontaler Seitenüberlauf nach Korrektur der Schrittnavigation.
+- Alle sieben DOCX wurden gerendert und jede Seite visuell geprüft; jeweils eine A4-Seite. Das Beispiel verwendet echte Formatvorlagen, eine echte Liste und OOXML-Textumbruch mit Absatzbindung.
+- Videoquellen und Kapitelgrenzen geprüft. Der Testbrowser konnte die eingebettete Wiedergabe nicht zuverlässig anzeigen; daher direkte Zeitlinks und vollständige Textalternativen. Wiedergabe im Schulnetz wurde nicht getestet.
+
+Die Windows-Word-App der Lehrperson war nicht direkt erreichbar. Verwendet wurden die bereitgestellten Originalaufnahmen und Microsoft-Dokumentation. Die Beispiel-PNG zeigt eine gerenderte Dokumentseite, keine rekonstruierte Word-Bedienoberfläche.

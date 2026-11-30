@@ -1,0 +1,244 @@
+[
+  {
+    "id": "P1",
+    "title": "Öffnen, speichern, rückgängig machen",
+    "time": "8 Min.",
+    "goal": "Sie arbeiten in Ihrer eigenen Word-Datei und finden sie später wieder.",
+    "steps": [
+      "Wählen Sie oben <strong>ein Thema</strong>. Laden Sie die Startdatei und ein passendes Bild herunter. Merken Sie sich den Speicherort; meistens ist es der Ordner <strong>Downloads</strong>.",
+      "Öffnen Sie die heruntergeladene <strong>.docx-Datei im Datei-Explorer</strong> mit einem Doppelklick. Sie soll in der <strong>Word-App auf dem Computer</strong> erscheinen. Falls Word eine gelbe Leiste zeigt, klicken Sie für diese bereitgestellte Unterrichtsdatei auf <strong>Bearbeitung aktivieren</strong>.",
+      "Wählen Sie <strong>Datei → Speichern unter</strong> oder <strong>Kopie speichern</strong>. Wählen Sie Ihren Informatikordner, zum Beispiel <strong>OneDrive – EDUBERN → Informatik → Word → Woche 49</strong>. Über <strong>Durchsuchen</strong> können Sie den Ordner wählen oder anlegen.",
+      "Geben Sie Ihrer Kopie den Namen <strong>Word_KW49_Nachname_Vorname.docx</strong>. Ersetzen Sie Nachname und Vorname durch Ihre Angaben. Als Dateityp bleibt <strong>Word-Dokument (.docx)</strong> eingestellt. Klicken Sie auf <strong>Speichern</strong>.",
+      "Klicken Sie hinter ein Wort im Text und tippen Sie ein <strong>X</strong>. Drücken Sie danach <kbd>ctrl + Z</kbd>. Das X verschwindet wieder: Sie haben die letzte Eingabe rückgängig gemacht.",
+      "Drücken Sie <kbd>ctrl + S</kbd>. Prüfen Sie oben im Word-Fenster den Dateinamen. Lassen Sie die Datei für die nächsten Schritte geöffnet."
+    ],
+    "check": "Meine eigene .docx-Datei ist in der Word-App geöffnet. Ich kenne ihren Namen und Speicherort und habe Rückgängig ausprobiert.",
+    "help": [
+      {
+        "title": "Die Datei öffnet sich im Browser oder in einer Vorschau.",
+        "html": "<p>Öffnen Sie den <strong>Datei-Explorer</strong> über das gelbe Ordnersymbol in Windows. Gehen Sie zu <strong>Downloads</strong>. Klicken Sie mit der rechten Maustaste auf die Startdatei und wählen Sie <strong>Öffnen mit → Word</strong>. Falls Word nicht angeboten wird, melden Sie sich bei Herrn Marti.</p>"
+      },
+      {
+        "title": "Ich finde meine heruntergeladenen Dateien nicht.",
+        "html": "<p>Öffnen Sie im Browser die Downloads über <kbd>ctrl + J</kbd>. Beim Dateinamen können Sie den Speicherort anzeigen lassen. Wechseln Sie dann in diesen Ordner. Die Word-Datei endet auf <strong>.docx</strong>, das Bild meist auf <strong>.jpg</strong> oder <strong>.png</strong>.</p>"
+      },
+      {
+        "title": "Welcher Speicherort ist richtig?",
+        "html": "<p>Verwenden Sie den Informatikordner, mit dem Sie auch sonst arbeiten. Ist der Schul-OneDrive-Ordner verfügbar, speichern Sie dort. Andernfalls speichern Sie vorläufig in <strong>Dokumente → Informatik → Word → Woche 49</strong> und zeigen Herrn Marti den Speicherort. Speichern Sie während der Arbeit regelmässig mit <kbd>ctrl + S</kbd>.</p><p><a href=\"https://support.microsoft.com/de-de/word/training/save-a-document\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Dokument speichern</a></p>"
+      },
+      {
+        "title": "Word und Anleitung nebeneinander anzeigen",
+        "html": "<p>Öffnen Sie Word und drücken Sie <kbd>Windows + Pfeil rechts</kbd>. Wählen Sie für die linke Hälfte das Browserfenster mit dieser Anleitung. Sie können auch mit <kbd>Alt + Tab</kbd> zwischen beiden Fenstern wechseln. Bei einem schmalen Word-Fenster sind einige Menügruppen eingeklappt.</p>"
+      }
+    ]
+  },
+  {
+    "id": "P2",
+    "title": "Schrift und Hervorhebungen",
+    "time": "8 Min.",
+    "goal": "Sie markieren gezielt und gestalten Text gut lesbar.",
+    "steps": [
+      "Klicken Sie in den Text. Drücken Sie <kbd>ctrl + A</kbd>, um alles zu markieren. Wählen Sie unter <strong>Start → Schriftart</strong> die Schrift <strong>Aptos</strong> und die Grösse <strong>11</strong>. Klicken Sie anschliessend in den Text, um die Markierung aufzuheben.",
+      "Markieren Sie einen einzelnen Satz mit der Maus. Wählen Sie probeweise <strong>Schriftgrösse 16</strong>. Vergleichen Sie die Wirkung und stellen Sie diesen Satz anschliessend wieder auf <strong>11</strong>.",
+      "Markieren Sie ein wichtiges Wort durch einen Doppelklick. Klicken Sie unter <strong>Start</strong> auf <strong>F</strong> für fett. Markieren Sie noch eine zweite wichtige Stelle und machen Sie auch diese fett.",
+      "Markieren Sie ein anderes Wort. Klicken Sie auf <strong>K</strong> für kursiv, betrachten Sie die Veränderung und klicken Sie nochmals auf <strong>K</strong>. Probieren Sie danach <strong>U</strong> für unterstrichen auf dieselbe Weise aus. Am Ende sind diese beiden Probeformatierungen wieder ausgeschaltet.",
+      "Probieren Sie beim markierten Wort die <strong>Schriftfarbe</strong> aus: das A mit dem farbigen Strich. Stellen Sie danach wieder <strong>Automatisch</strong> ein. Probieren Sie auch die <strong>Texthervorhebungsfarbe</strong> aus: das Textmarker-Symbol. Entfernen Sie die Markierung danach mit <strong>Keine Farbe</strong>.",
+      "Prüfen Sie den ganzen Text: Der Fliesstext hat eine einheitliche Schrift und Grösse. Zwei wichtige Wörter oder kurze Wortgruppen sind fett. Für eine spätere Überschrift dürfen Sie eine gut lesbare Akzentfarbe verwenden. Speichern Sie mit <kbd>ctrl + S</kbd>."
+    ],
+    "check": "Ich kann Text gezielt markieren und formatieren. Mein Fliesstext ist einheitlich; die Hervorhebungen helfen beim Lesen.",
+    "help": [
+      {
+        "title": "Wie markiere ich genau die richtige Stelle?",
+        "html": "<p><strong>Ein Wort:</strong> doppelt darauf klicken. <strong>Mehrere Wörter:</strong> vor das erste Wort klicken, die linke Maustaste gedrückt halten und bis hinter das letzte Wort ziehen. <strong>Alles:</strong> in den Text klicken und <kbd>ctrl + A</kbd> drücken. Die markierte Fläche zeigt, was Ihre nächste Änderung betrifft.</p>"
+      },
+      {
+        "title": "Die Farbe oder Formatierung betrifft zu viel Text.",
+        "html": "<p>Drücken Sie sofort <kbd>ctrl + Z</kbd>. Klicken Sie einmal in den Text, damit die alte Markierung verschwindet. Markieren Sie nun nur die gewünschte Stelle und versuchen Sie es erneut. Schreiben Sie neuen Text nur, wenn keine ungewollte Markierung mehr aktiv ist.</p>"
+      },
+      {
+        "title": "Ich finde ein Symbol nicht.",
+        "html": "<p>Öffnen Sie oben <strong>Start</strong>. Lassen Sie den Mauszeiger kurz auf einem Symbol stehen: Word zeigt dessen Namen an. Ein Pfeil neben einem Symbol öffnet die Auswahl, beispielsweise die Farben. Die Schriftgrösse steht neben dem Namen der Schrift.</p>"
+      }
+    ],
+    "video": {
+      "id": "EbJdD68sv5M",
+      "start": 5095,
+      "end": 5185,
+      "label": "Fett, kursiv und unterstrichen · 1:30 Min.",
+      "source": "Peter Biet · Word-Kompaktkurs · Ausschnitt 01:24:55–01:26:25"
+    }
+  },
+  {
+    "id": "P3",
+    "title": "Absätze, Abstände und Listen",
+    "time": "10 Min.",
+    "goal": "Sie schaffen eine klare Gliederung, die auch bei Änderungen bestehen bleibt.",
+    "steps": [
+      "Klicken Sie in den Text und drücken Sie <kbd>ctrl + A</kbd>. Öffnen Sie <strong>Start → Absatz</strong>. Wählen Sie <strong>Linksbündig</strong>; das Symbol zeigt Zeilen mit einer geraden linken Kante.",
+      "Öffnen Sie in der Gruppe <strong>Absatz</strong> den kleinen Pfeil unten rechts. Im Fenster <strong>Absatz</strong> wählen Sie unter <strong>Einzüge und Abstände</strong>: <strong>Zeilenabstand: 1,5 Zeilen</strong>, <strong>Abstand vor: 0 Pt.</strong> und <strong>nach: 6 Pt.</strong>. Falls vorhanden, entfernen Sie das Häkchen bei <strong>Keinen Abstand zwischen Absätzen gleicher Formatierung einfügen</strong>. Bestätigen Sie mit <strong>OK</strong>.",
+      "Heben Sie die Markierung auf. Suchen Sie die kurzen Zeilen, die im Text zu einer Liste gehören. Markieren Sie <strong>nur diese Zeilen</strong>, ohne die Überschrift und ohne den folgenden Absatz.",
+      "Wählen Sie unter <strong>Start → Absatz</strong> entweder <strong>Aufzählungszeichen</strong> für eine Sammlung oder <strong>Nummerierung</strong> für eine feste Reihenfolge. Verwenden Sie zum Beispiel Punkte für eine Packliste und Zahlen für Arbeitsschritte.",
+      "Schalten Sie unter <strong>Start → Absatz</strong> das Zeichen <strong>¶</strong> ein. Es zeigt Absatzenden; kleine Punkte zeigen Leerzeichen. Entfernen Sie überflüssige leere Absätze und lange Reihen von Leerzeichen. Die Abstände haben Sie bereits über die Absatzeinstellungen festgelegt.",
+      "Schalten Sie <strong>¶</strong> wieder aus. Prüfen Sie die Lesbarkeit und speichern Sie. Titel und Zwischenüberschriften gestalten Sie gleich im nächsten Schritt."
+    ],
+    "check": "Mein Text ist linksbündig, hat passende Abstände und mindestens eine echte Word-Liste. Ich brauche keine Leerzeichenketten oder Leerabsätze für das Layout.",
+    "help": [
+      {
+        "title": "Was ist der Unterschied zwischen einer Zeile und einem Absatz?",
+        "html": "<p>Word beginnt automatisch eine neue <strong>Zeile</strong>, wenn die vorherige voll ist. Drücken Sie dafür nicht Enter. Ein <strong>Absatz</strong> endet erst, wenn Sie <kbd>Enter</kbd> drücken. Verwenden Sie Absätze für neue Gedanken. Mit <strong>¶</strong> können Sie die Absatzenden sichtbar machen; die Zeichen werden nicht mitgedruckt.</p>"
+      },
+      {
+        "title": "Die Gruppe Absatz ist nur ein grosser Knopf.",
+        "html": "<p>Bei Ihrer Word-Ansicht kann die Gruppe eingeklappt sein. Klicken Sie zuerst auf den grossen Knopf <strong>Absatz</strong>. Danach sehen Sie die einzelnen Symbole. Als anderer Weg zum Einstellungsfenster: Text markieren, mit der rechten Maustaste darauf klicken und <strong>Absatz</strong> wählen.</p><p><a href=\"https://support.microsoft.com/de-de/word/adjust-indents-and-spacing-in-word\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Abstände einstellen</a></p>"
+      },
+      {
+        "title": "Nur ein Listenpunkt erscheint oder der ganze Text wird zur Liste.",
+        "html": "<p>Mit <kbd>ctrl + Z</kbd> machen Sie die Änderung rückgängig. Prüfen Sie mit <strong>¶</strong>: Jeder Listeneintrag braucht einen eigenen Absatz. Markieren Sie anschliessend nur die zusammengehörenden Einträge und wählen Sie erneut das Listensymbol. Nach dem letzten Eintrag beendet zweimal <kbd>Enter</kbd> die Liste.</p>"
+      }
+    ],
+    "video": {
+      "id": "I67zOFr6Rto",
+      "start": 14,
+      "end": 76,
+      "label": "Zeilenabstand einstellen · 1:02 Min.",
+      "source": "Büro-Kaizen · Zeilenabstand in Word · Ausschnitt 00:14–01:16"
+    }
+  },
+  {
+    "id": "P4",
+    "title": "Titel und Überschriften mit Formatvorlagen",
+    "time": "7 Min.",
+    "goal": "Sie verwenden für gleiche Textteile dieselbe Formatvorlage.",
+    "steps": [
+      "Markieren Sie den <strong>Dokumenttitel in der ersten Zeile</strong>. Öffnen Sie <strong>Start → Formatvorlagen</strong> und wählen Sie <strong>Titel</strong>.",
+      "Markieren Sie die <strong>erste Zwischenüberschrift</strong>. Wählen Sie unter <strong>Start → Formatvorlagen</strong> die Vorlage <strong>Überschrift 1</strong>.",
+      "Wenden Sie auf die <strong>zweite Zwischenüberschrift</strong> ebenfalls <strong>Überschrift 1</strong> an. Beide Überschriften sollen nun gleich gestaltet sein.",
+      "Klicken Sie nacheinander in die beiden Zwischenüberschriften. Kontrollieren Sie im Bereich <strong>Formatvorlagen</strong>, dass jeweils <strong>Überschrift 1</strong> ausgewählt ist.",
+      "Betrachten Sie die Seite: Der Titel fällt zuerst auf, danach die zwei Zwischenüberschriften. Der normale Text bleibt gut lesbar. Speichern Sie mit <kbd>ctrl + S</kbd>."
+    ],
+    "check": "Mein Titel verwendet «Titel». Beide Zwischenüberschriften verwenden «Überschrift 1» und sehen einheitlich aus.",
+    "help": [
+      {
+        "title": "Ich sehe Titel oder Überschrift 1 nicht.",
+        "html": "<p>Klicken Sie zuerst auf die Gruppe <strong>Formatvorlagen</strong>. Öffnen Sie danach den Katalog mit dem kleinen Pfeil <strong>Weitere</strong>. In einer breiteren Fensteransicht sind mehr Vorlagen direkt sichtbar. Lassen Sie den Mauszeiger auf einer Vorlage stehen, um ihren Namen zu lesen.</p><p><a href=\"https://support.microsoft.com/de-de/word/add-a-heading-in-a-word-document\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Überschriften verwenden</a></p>"
+      },
+      {
+        "title": "Warum reicht es nicht, eine Überschrift nur grösser zu machen?",
+        "html": "<p>Eine Formatvorlage verbindet Aussehen und Aufgabe des Textes. Word erkennt dadurch: Das ist eine Überschrift. Das hilft später beim Navigieren, bei längeren Arbeiten und beim Inhaltsverzeichnis. Für dieses Dokument genügen <strong>Titel</strong> und <strong>Überschrift 1</strong>.</p>"
+      },
+      {
+        "title": "Meine beiden Überschriften sehen trotzdem unterschiedlich aus.",
+        "html": "<p>Markieren Sie die abweichende Überschrift. Drücken Sie <kbd>ctrl + Leertaste</kbd>, um direkte Schriftformatierungen zu entfernen. Wählen Sie anschliessend nochmals <strong>Überschrift 1</strong>. Prüfen Sie auch, dass die Überschrift einen eigenen Absatz bildet.</p>"
+      }
+    ],
+    "video": {
+      "id": "R3ppDk0R69M",
+      "start": 15,
+      "end": 109,
+      "label": "Überschriften zuweisen · 1:34 Min.",
+      "source": "Büro-Kaizen · Überschriften in Word · Ausschnitt 00:15–01:49"
+    }
+  },
+  {
+    "id": "P5",
+    "title": "Ein Bild einfügen und passend verkleinern",
+    "time": "8 Min.",
+    "goal": "Sie fügen eine Bilddatei ein und erhalten dabei ihre richtigen Proportionen.",
+    "steps": [
+      "Nehmen Sie das Bild, das Sie bei Ihrem Thema heruntergeladen haben. Falls es noch fehlt, holen Sie es oben bei der Themenauswahl. Bei <strong>Thema E</strong> verwenden Sie Ihr bereits vorhandenes eigenes oder freigegebenes Bild.",
+      "Klicken Sie in Word <strong>direkt vor das erste Wort des ersten normalen Absatzes unter der zweiten Zwischenüberschrift</strong>. Dort soll das Bild zum Text gehören.",
+      "Wählen Sie <strong>Einfügen → Bilder → Dieses Gerät</strong>. Öffnen Sie den Ordner mit dem Bild, wählen Sie die Bilddatei aus und klicken Sie auf <strong>Einfügen</strong>.",
+      "Klicken Sie einmal auf das eingefügte Bild. Verkleinern Sie es an einem <strong>Eckpunkt</strong>, bis es ungefähr ein Drittel der Textbreite einnimmt. Ziehen Sie nicht an einem seitlichen Punkt: Das Bild soll seine Form behalten.",
+      "Für eine genaue Grösse öffnen Sie bei ausgewähltem Bild <strong>Bildformat → Grösse</strong>. Stellen Sie die <strong>Breite auf etwa 5,5 cm</strong>; das Seitenverhältnis soll gesperrt bleiben. Die Höhe passt sich dann dazu an.",
+      "Prüfen Sie, dass das Motiv weder gestaucht noch in die Länge gezogen ist. Übernehmen Sie den kurzen <strong>Bildnachweis</strong> von der Bildkarte an das Ende Ihres Dokuments. Bei <strong>Thema E</strong> schreiben Sie bei einem eigenen Bild «Bild: eigene Aufnahme»; bei einem fremden Bild nennen Sie Urheber, Quelle und Lizenz. Die endgültige Bildposition richten Sie in P6 ein."
+    ],
+    "check": "Mein Bild ist eingefügt, ungefähr 5–6 cm breit und unverzerrt. Der Bildnachweis steht im Dokument.",
+    "help": [
+      {
+        "title": "Bildformat erscheint nicht.",
+        "html": "<p>Klicken Sie einmal direkt auf das Bild. Die Registerkarte <strong>Bildformat</strong> erscheint, wenn ein Bild ausgewählt ist. Wenn Sie danach in den Text klicken, verschwindet sie wieder. In einem schmalen Fenster müssen Sie unter Bildformat die Gruppe <strong>Grösse</strong> zuerst aufklappen.</p>"
+      },
+      {
+        "title": "Das Bild wirkt verzerrt.",
+        "html": "<p>Machen Sie die letzte Grössenänderung mit <kbd>ctrl + Z</kbd> rückgängig. Öffnen Sie unter <strong>Bildformat → Grösse</strong> den kleinen Dialogpfeil. Aktivieren Sie <strong>Seitenverhältnis sperren</strong> und ändern Sie nur die Breite. Bestätigen Sie mit <strong>OK</strong>.</p><p><a href=\"https://support.microsoft.com/de-de/word/change-the-size-of-a-picture-shape-text-box-or-wordart-in-word\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Bildgrösse ändern</a></p>"
+      },
+      {
+        "title": "Das Bild steht noch mitten in einer Textzeile.",
+        "html": "<p>Das ist an diesem Punkt in Ordnung. Die Einstellung <strong>Mit Text in Zeile</strong> behandelt das Bild ähnlich wie einen grossen Buchstaben. Im nächsten Schritt stellen Sie den Textumbruch um und richten das Bild seitlich aus.</p><p><a href=\"https://support.microsoft.com/de-de/word/training/insert-pictures\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Bilder einfügen</a></p>"
+      }
+    ]
+  },
+  {
+    "id": "P6",
+    "title": "Textumbruch und Mitbewegen",
+    "time": "12 Min.",
+    "goal": "Text fliesst lesbar am Bild vorbei. Das Bild bleibt bei seinem Textabschnitt.",
+    "steps": [
+      "Klicken Sie auf das Bild und danach auf das kleine Symbol <strong>Layoutoptionen</strong> direkt neben dem Bild. Wählen Sie zuerst <strong>Mit Text in Zeile</strong>. Betrachten Sie, welchen Platz das Bild im Absatz einnimmt.",
+      "Öffnen Sie die <strong>Layoutoptionen</strong> erneut und wählen Sie unter <strong>Mit Textumbruch</strong> die Einstellung <strong>Quadrat</strong>. Der Text kann nun neben dem rechteckigen Bild weiterlaufen.",
+      "Wählen Sie im selben Menü <strong>Mit Text verschieben</strong>. Damit kann das Bild zusammen mit dem Absatz nach unten oder oben rücken, wenn sich der Text davor verändert.",
+      "Ziehen Sie das Bild vorsichtig an die <strong>rechte Seite des zugehörigen Absatzes</strong>. Lassen Sie es innerhalb der Seitenränder und ungefähr auf Höhe dieses Absatzes. Ziehen Sie es nicht in einen anderen Abschnitt.",
+      "Klicken Sie neben das Bild und lesen Sie die umgebenden Zeilen. Es darf kein Text verdeckt sein. Die Zeilen neben dem Bild müssen breit genug bleiben. Falls sie sehr schmal sind, verkleinern Sie das Bild etwas.",
+      "Klicken Sie nochmals auf das Bild und kontrollieren Sie: <strong>Quadrat</strong> und <strong>Mit Text verschieben</strong> sind eingestellt. Speichern Sie. In P7 testen Sie das Verhalten mit einem zusätzlichen Absatz."
+    ],
+    "check": "Mein Bild steht rechts beim passenden Absatz. Text fliesst lesbar daran vorbei. «Quadrat» und «Mit Text verschieben» sind eingestellt.",
+    "help": [
+      {
+        "title": "Ich finde die Layoutoptionen nicht.",
+        "html": "<p>Wählen Sie das Bild aus. Alternativ zum kleinen Symbol neben dem Bild öffnen Sie <strong>Bildformat → Textumbruch</strong>. Dort finden Sie <strong>Mit Text in Zeile</strong>, <strong>Quadrat</strong> und die Option zum Mitverschieben. Bei einem schmalen Fenster liegt Textumbruch in der Gruppe <strong>Anordnen</strong>.</p>"
+      },
+      {
+        "title": "Der Text klebt am Bild.",
+        "html": "<p>Wählen Sie das Bild und öffnen Sie <strong>Bildformat → Textumbruch → Weitere Layoutoptionen</strong>. Auf der Registerkarte <strong>Textumbruch</strong> können Sie den <strong>Abstand vom Text</strong> vergrössern. Bei einem Bild rechts genügt links oft etwa <strong>0,3 cm</strong>. Bestätigen Sie mit <strong>OK</strong>.</p>"
+      },
+      {
+        "title": "Das Bild springt an eine unerwartete Stelle.",
+        "html": "<p>Drücken Sie <kbd>ctrl + Z</kbd>. Stellen Sie das Bild bei Bedarf nochmals auf <strong>Mit Text in Zeile</strong>. Es sollte im ersten Textabsatz unter Ihrer zweiten Zwischenüberschrift stehen. Wählen Sie dann erneut <strong>Quadrat</strong> und <strong>Mit Text verschieben</strong>. Verschieben Sie es nur seitlich innerhalb dieses Abschnitts. Wenn das Bild weiter springt, zeigen Sie Herrn Marti die Stelle.</p>"
+      },
+      {
+        "title": "Wofür steht der kleine Anker am linken Rand?",
+        "html": "<p>Bei einem Bild mit Textumbruch zeigt der Anker, welchem Absatz es zugeordnet ist. Er gehört zur Bearbeitungsansicht und wird nicht gedruckt. Für diese Aufgabe soll das Bild zu seinem Textabschnitt gehören. Die Bewegung prüfen Sie gleich in P7.</p><p><a href=\"https://support.microsoft.com/de-de/word/wrap-text-and-move-pictures-in-word\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Textumbruch und Bildposition</a> · <a href=\"https://support.microsoft.com/de-de/word/training/wrap-text-around-a-picture-in-word\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Kurzanleitung mit Video</a></p>"
+      }
+    ],
+    "video": {
+      "id": "FWwBR3Hzyzk",
+      "start": 106,
+      "end": 216,
+      "label": "Textumbruch und Bildposition · 1:50 Min.",
+      "source": "Lehrerfreund · Word-Grundkurs · Ausschnitt 01:46–03:36"
+    }
+  },
+  {
+    "id": "P7",
+    "title": "Ändern, kontrollieren und abgeben",
+    "time": "13 Min. am Schluss",
+    "goal": "Sie prüfen Ihre Datei nach einer Änderung und geben die richtige Version in Teams ab.",
+    "steps": [
+      "Testen Sie das Mitbewegen: Klicken Sie <strong>vor den ersten Buchstaben der zweiten Zwischenüberschrift</strong> und drücken Sie <kbd>Enter</kbd>. Klicken Sie in den neu entstandenen leeren Absatz darüber. Wählen Sie unter <strong>Start → Formatvorlagen</strong> die Vorlage <strong>Standard</strong>.",
+      "Schreiben Sie dort einen zusätzlichen Satz zum Thema. Beispiele finden Sie in der Hilfe unten. Beobachten Sie: Die zweite Überschrift, ihr Text und das Bild sollten gemeinsam nach unten rücken. Falls das Bild stehen bleibt oder Text verdeckt, korrigieren Sie es mit der Hilfe aus P6.",
+      "Lesen Sie Ihr Dokument von oben nach unten. Prüfen Sie Titel, zwei Zwischenüberschriften, Hervorhebungen, Absätze, Liste, Bild und Bildnachweis. Ihr Blatt soll auf <strong>eine A4-Seite</strong> passen. Den zusätzlichen Testsatz dürfen Sie mitsamt seinem Absatz wieder entfernen, wenn er inhaltlich nicht nötig ist.",
+      "Prüfen Sie die Sprache: Klicken Sie in den Text, drücken Sie <kbd>ctrl + A</kbd> und wählen Sie <strong>Überprüfen → Sprache → Sprache für die Korrekturhilfen festlegen → Deutsch (Schweiz)</strong>. Bestätigen Sie mit <strong>OK</strong>. Lesen Sie Hinweise der Rechtschreibprüfung und entscheiden Sie selbst, ob eine Änderung richtig ist.",
+      "Drücken Sie <kbd>ctrl + S</kbd>. Schliessen Sie Ihre Word-Datei und öffnen Sie genau diese Datei nochmals aus Ihrem Informatikordner. Kontrollieren Sie, dass Ihre Änderungen und das Bild vorhanden sind.",
+      "Geben Sie die fertige <strong>.docx-Datei in der Teams-Aufgabe «Woche 49 · Word: Text und Bild gestalten»</strong> ab. Folgen Sie den Schritten im Bereich <a href=\"#abgabe\">Abgabe in Teams</a>. Erst der Klick auf <strong>Abgeben</strong> schliesst die Abgabe ab; die Häkchen auf dieser Webseite ersetzen sie nicht."
+    ],
+    "check": "Ich habe die Bildbewegung getestet, die gespeicherte Datei wieder geöffnet und die .docx-Datei in der Teams-Aufgabe mit «Abgeben» eingereicht.",
+    "help": [
+      {
+        "title": "Welchen Satz kann ich für den Änderungstest verwenden?",
+        "html": "<p>Wählen Sie passend zu Ihrem Thema einen Satz:</p><ul><li><strong>Smartphonefotos:</strong> Ein Vergleich mehrerer Aufnahmen hilft, einen passenden Bildausschnitt zu finden.</li><li><strong>Tagesausflug:</strong> Vor dem Losfahren lohnt sich ein kurzer Blick auf Wetter und Fahrplan.</li><li><strong>Gericht:</strong> Legen Sie die Zutaten bereit, bevor Sie mit der Zubereitung beginnen.</li><li><strong>Zeichnen:</strong> Für den Einstieg reichen Papier, Bleistift und ein ruhiger Platz.</li><li><strong>Eigenes Thema:</strong> Ergänzen Sie einen passenden Hinweis zur Vorbereitung.</li></ul>"
+      },
+      {
+        "title": "Mein Dokument hat zwei Seiten.",
+        "html": "<p>Schalten Sie <strong>¶</strong> ein und entfernen Sie überflüssige leere Absätze. Prüfen Sie unter <strong>Layout → Seitenränder</strong> die Einstellung <strong>Schmal</strong> und unter <strong>Layout → Grösse</strong> das Format <strong>A4</strong>. Verkleinern Sie ein zu grosses Bild. Falls Sie einen langen eigenen Text verwenden, kürzen Sie ihn auf die wichtigsten Informationen. Behalten Sie gut lesbare Schrift; machen Sie den Text nicht winzig.</p>"
+      },
+      {
+        "title": "Word unterstreicht fast jedes Wort rot.",
+        "html": "<p>Möglicherweise ist die Korrektursprache falsch eingestellt. Markieren Sie den Text und stellen Sie <strong>Deutsch (Schweiz)</strong> ein, wie in Schritt 4 beschrieben. Im Sprachfenster sollte <strong>Rechtschreibung und Grammatik nicht prüfen</strong> nicht angehakt sein. Namen können auch dann unterstrichen bleiben, wenn sie richtig geschrieben sind.</p><p><a href=\"https://support.microsoft.com/de-de/word/check-spelling-and-grammar-in-a-different-language\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Korrektursprache wählen</a></p>"
+      },
+      {
+        "title": "Ich bin noch nicht mit allen Pflichtteilen fertig.",
+        "html": "<p>Arbeiten Sie zuerst am Pflichtteil weiter und lassen Sie die Wahlaufgaben weg. Melden Sie sich rechtzeitig bei Herrn Marti, wenn Sie Unterstützung oder mehr Zeit brauchen. Geben Sie nach seiner Anweisung Ihren tatsächlichen Arbeitsstand ab. Markieren Sie hier nur, was Sie selbst geprüft haben.</p>"
+      }
+    ]
+  }
+]
