@@ -107,20 +107,6 @@
       if(link)link.href=moduleHref(id,s);
     });
   }
-  function updateWordWeek(){
-    const link=$('[data-word49-next]'), progress=$('[data-word49-progress]');
-    if(!link || !progress) return;
-    const account = String(read('mediainfolab_student_access_v1')?.email || 'guest').toLowerCase();
-    const saved = read('mediainfolab_word49_v1:' + account);
-    const steps = ['P1','P2','P3','P4','P5','P6','P7'];
-    const done = steps.filter(id => saved?.checks?.[id] === true);
-    const next = steps.find(id => !done.includes(id));
-    const hasTheme = /^[A-E]$/.test(saved?.theme || '');
-    link.href = 'woche49.html#' + (!hasTheme ? 'thema' : next || 'abgabe');
-    link.textContent = !hasTheme ? 'Thema und Startdatei wählen' : next ? 'Weiter mit ' + next : 'Zur Teams-Abgabe';
-    progress.hidden = !hasTheme && !done.length;
-    progress.textContent = done.length + ' von 7 Pflichtschritten selbst geprüft.';
-  }
   function updateDashboard(){
     const s=stats();Object.entries(s).forEach(([id,value])=>updateModule(id,value));
     updateHomeOverview(s);
@@ -137,7 +123,7 @@
     const weekDone=s.digipen.done+s.scan.done,weekTotal=11;$$('[data-week-progress]').forEach(el=>el.textContent=`${weekDone} von ${weekTotal} Pflichtaufträgen`);$$('[data-week-percent]').forEach(el=>el.textContent=Math.round(weekDone/weekTotal*100)+'%');
     $$('[data-week37-progress]').forEach(el=>el.textContent=`${s.onenote.done} von ${s.onenote.total} Aufträgen`);$$('[data-week37-percent]').forEach(el=>el.textContent=percent(s.onenote)+'%');
     updateWeek42(s);
-    updateWordWeek();
+    window.Word49Board?.refresh();
   }
   function currentView(){const hash=location.hash.replace('#','');return views.includes(hash)?hash:'start'}
   function showView(){

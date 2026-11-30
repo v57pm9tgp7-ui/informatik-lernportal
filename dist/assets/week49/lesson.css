@@ -1197,3 +1197,15 @@ html.large49 {
     display: none!important;
   }
 }
+
+/* Leave space for the first task rows on a classroom laptop. */
+@media (min-width: 850px) {
+  .kw49 .hero-copy49 {padding: clamp(1.5rem, 3vw, 2.2rem);}
+  .kw49 .hero49 h1 {font-size: clamp(2.7rem, 4.3vw, 3.65rem); margin: .75rem 0;}
+  .kw49 .hero-art49 {min-height: 250px;}
+  .kw49 .hero-copy49 .actions49 {margin-top: 1rem;}
+}
+.kw49 .back-board49 {display: inline-block; margin-top: .45rem;}
+@media print {
+  .kw49 #ordner[hidden] {display: block !important;}
+}

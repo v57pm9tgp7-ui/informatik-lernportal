@@ -1,8 +1,10 @@
 """Topic materials and optional practice for the Word workshop."""
 from html import escape
+from pathlib import PurePosixPath
+
+from downloads import download_url
 
 ASSETS = "assets/week49/"
-MATERIALS = ASSETS + "materials/"
 TITLE = {
     "A": "Smartphonefotos",
     "B": "Ein Tag in Bern",
@@ -46,7 +48,7 @@ def photo_download(photo):
     return f'''<article class="cx-photo-download">
       {image_tag(photo, "cx-photo")}
       <div class="cx-photo-copy"><h5>{name}</h5>
-        <a class="cx-download" href="{escape(photo["file"])}" download aria-label="{name} herunterladen (JPG)">Bild herunterladen</a>
+        <a class="cx-download" href="{download_url(photo["file"])}" download="{escape(PurePosixPath(photo["file"]).name)}" aria-label="{name} herunterladen (JPG)">Bild herunterladen</a>
         {help_at("Bildnachweis für P5", help_text)}
       </div></article>'''
 
@@ -68,7 +70,7 @@ def topic_button(topic, photos):
 
 def replacement_text(topic):
     text = ''.join(f'<p>{escape(paragraph)}</p>' for _, paragraph in topic["blocks"])
-    return help_at("Die Startdatei lädt nicht", f'''<p>Öffnen Sie ein leeres Dokument in Word.
+    return help_at("Die Startdatei lädt nicht", f'''<p>Öffnen Sie in der Word-Desktop-App ein leeres Dokument. Speichern Sie es mit Ihrem Namen im <a href="#ordner">OneDrive-Wochenordner</a>.
       Kopieren Sie den Titel und den Text aus diesem Feld. Wählen Sie beim Einfügen «Nur den Text übernehmen».</p>
       <div class="cx-raw"><p>{escape(topic["title"])}</p>{text}</div>''')
 
@@ -80,20 +82,22 @@ def topic_material(topic, photos):
         images = ''.join(photo_download(photo) for photo in photos)
         picture_part = f'''<div class="cx-picture-material"><h4><span>2</span> Ein Bild auswählen</h4>
             <div class="cx-photo-options">{images}</div></div>'''
-        ready = 'Öffnen Sie Ihren Download-Ordner. Sehen Sie die Word-Datei und das gewählte Bild?'
+        ready = 'Haben Sie die DOCX und ein Bild heruntergeladen? In P1 legen Sie beide in Ihrem OneDrive-Ordner «Woche 49» ab.'
     else:
         start_help = help_at("Was gehört in meinen Text?", '<p>Schreiben Sie etwa 180–220 Wörter. Setzen Sie einen Haupttitel und zwei Zwischenüberschriften. Planen Sie eine Liste mit mehreren Punkten ein.</p>')
         picture_part = '''<div class="cx-picture-material"><h4><span>2</span> Eigenes Bild bereitlegen</h4>
-        <p>Verwenden Sie ein eigenes oder freigegebenes Bild. Legen Sie die Bilddatei in Ihrem Arbeitsordner ab.</p>
+        <p>Verwenden Sie ein eigenes oder freigegebenes Bild. Legen Sie die Bilddatei im Schul-OneDrive unter <b>Informatik › Textverarbeitung › Woche 49</b> ab.</p>
         <details class="cx-help"><summary>Welche Quelle brauche ich für P5?</summary><div><p>Bei einem selbst gemachten Foto genügt «Bild: eigene Aufnahme». Bei einem fremden Foto brauchen Sie den Namen der Person, die Quelle und die Lizenz.</p></div></details></div>'''
         ready = 'Haben Sie die Vorlage, Ihren Text und die Bilddatei? Falls etwas fehlt, wählen Sie oben eines der vorbereiteten Themen.'
+    browser_help = help_at('Eine Vorschau öffnet sich. Was jetzt?', '<p>Schliessen Sie die Vorschau und prüfen Sie mit <kbd>ctrl + J</kbd> die Downloads. Fehlt die DOCX, klicken Sie mit der rechten Maustaste auf «Startdatei herunterladen». Wählen Sie <b>Link speichern unter …</b> bzw. <b>Verknüpfung speichern unter …</b>. Behalten Sie die Endung <b>.docx</b>.</p>')
     doc_note = "Die Datei enthält den vorbereiteten Text." if photos else "Ersetzen Sie die Hinweise in der Vorlage durch Ihren Text."
     return f'''<div class="cx-material" data-theme-material="{code}">
       <h3 class="cx-material-title">{escape(topic["title"])}</h3><div class="cx-kit">
       <div class="cx-doc-material"><h4><span>1</span> Word-Datei laden</h4>
-        <p>{doc_note}</p><a class="cx-file" href="{MATERIALS}{escape(topic["filename"])}" download>
-          <span class="cx-file-type" aria-hidden="true">W</span><span>Startdatei laden<small>Word · .docx</small></span></a>
-          {start_help}</div>{picture_part}</div>
+        <p>{doc_note}</p><a class="cx-file" href="{download_url(topic["filename"])}" download="{escape(topic["filename"])}">
+          <span class="cx-file-type" aria-hidden="true">W</span><span>Startdatei herunterladen<small>Word · .docx</small></span></a>
+          <p><b>In Word für Windows bearbeiten.</b> Die Klickwege und Bildoptionen dieser Werkstatt beziehen sich auf die Desktop-App. Öffnen Sie die heruntergeladene DOCX in P1 aus dem Datei-Explorer.</p>
+          {browser_help}{start_help}</div>{picture_part}</div>
       <div class="cx-ready"><p><b>Alles bereit?</b> {ready}</p>
         <a class="button49" href="#P1" data-step-link="P1">Mit P1 beginnen</a></div></div>'''
 
@@ -167,14 +171,14 @@ def task_actions(task):
     if code == "W5":
         hints = help_at("Die vier Stellen einzeln finden", '<ol>' + ''.join(f'<li>{value}</li>' for value in task["steps"][1:5]) + '</ol>')
         return [
-            'Speichern Sie Ihre Arbeit. Öffnen Sie die separate Fehlerdatei in Word.' + f'<a class="cx-file" href="{escape(task["download"])}" download><span class="cx-file-type" aria-hidden="true">W</span><span>Fehlerdatei laden<small>Word · .docx</small></span></a>',
+            'Speichern Sie Ihre Arbeit. Laden Sie die separate Fehlerdatei herunter. Öffnen Sie sie im Datei-Explorer mit Rechtsklick und <b>Öffnen mit › Word</b>.' + f'<a class="cx-file" href="{download_url(task["download"])}" download="{escape(PurePosixPath(task["download"]).name)}"><span class="cx-file-type" aria-hidden="true">W</span><span>Fehlerdatei laden<small>Word · .docx</small></span></a>',
             'Suchen Sie vier Abweichungen. Prüfen Sie <b>Titelvorlage, Ausrichtung, Schriftgrösse und Liste</b>. Korrigieren Sie die Stellen.' + hints + helper(1),
-            'Prüfen Sie beide Textabsätze (linksbündig, Aptos 11) und die vier Listeneinträge. Speichern Sie als <b>W5_Repariert_Nachname.docx</b>. Arbeiten Sie danach in Ihrer eigenen Datei weiter.',
+            'Prüfen Sie beide Textabsätze (linksbündig, Aptos 11) und die vier Listeneinträge. Speichern Sie als <b>W5_Repariert_Nachname.docx</b> im OneDrive-Ordner <b>Woche 49</b>. Arbeiten Sie danach in Ihrer eigenen Datei weiter.',
         ]
     return [
         'Speichern Sie Ihr Word-Dokument. Öffnen Sie <b>Datei</b>, <b>Exportieren</b> und <b>PDF/XPS-Dokument erstellen</b>.' + helper(0),
-        'Klicken Sie auf <b>PDF/XPS erstellen</b>. Wählen Sie Ihren Ordner und den Dateityp <b>PDF</b>. Speichern Sie mit <b>Veröffentlichen</b> unter <b>Word_KW49_Nachname_Vorname.pdf</b>.' + helper(1),
-        'Öffnen Sie die PDF im Ordner und prüfen Sie sie. Geben Sie in Teams die <b>DOCX-Datei</b> ab. Die PDF dürfen Sie zusätzlich anhängen.',
+        'Klicken Sie auf <b>PDF/XPS erstellen</b>. Wählen Sie <b>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</b> und den Dateityp <b>PDF</b>. Speichern Sie mit <b>Veröffentlichen</b> unter <b>Word_KW49_Nachname_Vorname.pdf</b>.' + helper(1),
+        'Öffnen Sie die PDF im Wochenordner und prüfen Sie sie. Nutzen Sie den Ersatzweg über OneDrive online, laden Sie auch die PDF in diesen Ordner hoch. Geben Sie in Teams die <b>DOCX-Datei</b> ab. Die PDF dürfen Sie zusätzlich anhängen.',
     ]
 
 

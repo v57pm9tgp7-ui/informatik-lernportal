@@ -10,7 +10,10 @@
 - `optional.json`: Wahlaufgaben W1–W6, inklusive kopierbarem HTML-Beispielsatz.
 - `materials.py`: vier Ausgangstexte, eigene Vorlage, Fehlerdatei und Lösungsbeispiel.
 - `media-sources.json`: Originalquellen, Urheber, Lizenzen und Herkunft der Original-Screenshot-Ausschnitte.
-- `dist/assets/week49/lesson.css` und `lesson.js`: Darstellung und lokale Selbsteinschätzung.
+- `folder.py` zeigt die Ablage Schul-OneDrive › Informatik › Textverarbeitung › Woche 49.
+- `dist/assets/week49/board.js` zeigt denselben Arbeitsstand im Portal und in der Werkstatt. Die V1-Häkchen bleiben gültig, die Startmarkierung und der Ordnercheck liegen im selben kontobezogenen Speicher.
+- `src/week49-downloads.mjs` setzt Download-Header für das Material. Neue Materialdateien dort registrieren und mit `node --test tests/week49-downloads.mjs` prüfen.
+- `dist/assets/week49/lesson.css` und `lesson.js`: Darstellung, Navigation und lokale Selbsteinschätzung.
 
 Nach Textänderungen `python tools/week49/build.py` ausführen. DOCX mit python-docx erzeugen: `python tools/week49/materials.py --image dist/assets/week49/media/smartphone-fotografieren.jpg`. Die PNG-Beispielseite separat aus dem fertigen Beispiel-DOCX rendern und visuell prüfen.
 

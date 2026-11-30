@@ -10,23 +10,38 @@
   }
   const identity = account();
   const key = 'mediainfolab_word49_v1:' + identity;
-  let state = {theme: '', step: 'P1', checks: {}, large: false, mode: 'kurz'};
-  try {
-    const old = JSON.parse(localStorage.getItem(key));
-    if (old && typeof old === 'object') state = {...state, ...old};
-  } catch { /* In private browsing the page can still be used without storage. */ }
-  if (!state.checks || typeof state.checks !== 'object') state.checks = {};
   const sections = all('main > section');
-  const steps = all('[data-step]');
-  const stepIds = steps.map(s => s.id);
+  const stepIds = all('[data-step]').map(step => step.id);
+  const steps = stepIds.map(byId);
   const themeButtons = all('[data-choose-theme]');
-  if (!themeButtons.some(button => button.dataset.chooseTheme === state.theme)) state.theme = '';
-  if (!stepIds.includes(state.step)) state.step = 'P1';
-  if (state.mode !== 'begleitet') state.mode = 'kurz';
+  const taskId = /^(P[1-7]|W[1-6])$/;
+  function readState(fallback = {}) {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(key)) || {}; }
+    catch { saved = fallback; }
+    return {
+      ...saved,
+      theme: themeButtons.some(button => button.dataset.chooseTheme === saved.theme) ? saved.theme : '',
+      step: stepIds.includes(saved.step) ? saved.step : 'P1',
+      mode: saved.mode === 'begleitet' ? 'begleitet' : 'kurz',
+      large: saved.large === true,
+      checks: saved.checks && typeof saved.checks === 'object' ? saved.checks : {},
+      started: saved.started && typeof saved.started === 'object' ? saved.started : {},
+    };
+  }
+  let state = readState();
+  let storageAvailable = true;
   let activeStep = '';
-  function save() {
-    try { localStorage.setItem(key, JSON.stringify(state)); }
-    catch { byId('save-status').textContent = 'Ihr Browser kann die Häkchen nur bis zum Schliessen dieser Seite behalten.'; }
+  function save(change) {
+    const current = storageAvailable ? readState(state) : state;
+    state = {...current, ...change};
+    if (change.checks) state.checks = {...current.checks, ...change.checks};
+    if (change.started) state.started = {...current.started, ...change.started};
+    try { localStorage.setItem(key, JSON.stringify(state)); storageAvailable = true; }
+    catch {
+      storageAvailable = false;
+      byId('save-status').textContent = 'Ihr Browser kann die Häkchen nur bis zum Schliessen dieser Seite behalten.';
+    }
   }
   document.addEventListener('submit', event => {
     if (event.target.matches('.student-access-form') && account() !== identity) location.reload();
@@ -39,10 +54,7 @@
     all('[data-step-link]').forEach(link => { link.dataset.complete = String(state.checks[link.dataset.stepLink] === true); });
     const complete = all('[data-final-check]').every(box => box.checked);
     byId('final-status').textContent = complete ? 'Schlusskontrolle vollständig. Prüfen Sie die Abgabebestätigung in Teams.' : 'Setzen Sie jedes Häkchen nach der Kontrolle in Word.';
-    const start = byId('home-start49');
-    const next = stepIds.find(id => !state.checks[id]);
-    start.href = !state.theme ? '#thema' : next ? '#' + next : '#abgabe';
-    start.textContent = !state.theme ? 'Thema wählen' : next ? 'Weiter bei ' + next : 'Zur Teams-Abgabe';
+    window.Word49Board.refresh(state);
   }
   function renderTheme() {
     all('[data-theme-card]').forEach(card => card.classList.toggle('selected', card.dataset.themeCard === state.theme));
@@ -55,8 +67,7 @@
     byId('selected-materials').hidden = !state.theme;
   }
   themeButtons.forEach(button => button.addEventListener('click', () => {
-    state.theme = button.dataset.chooseTheme;
-    save(); renderTheme(); refreshProgress();
+    save({theme: button.dataset.chooseTheme}); renderTheme(); refreshProgress();
     if (location.hash !== '#selected-materials') location.hash = 'selected-materials';
     else moveTo(byId('selected-materials'), byId('selected-heading'));
   }));
@@ -64,10 +75,10 @@
     const guided = state.mode === 'begleitet';
     document.body.classList.toggle('guided49', guided);
     all('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode)));
-    all('[data-guide49]', byId(state.step)).forEach(details => { details.open = guided; });
+    all('[data-guide49]', byId(activeStep || state.step)).forEach(details => { details.open = guided; });
   }
   all('[data-mode]').forEach(button => button.addEventListener('click', () => {
-    state.mode = button.dataset.mode; save(); renderMode(); stopHiddenVideos();
+    save({mode: button.dataset.mode}); renderMode(); stopHiddenVideos();
   }));
   function renderStep(id) {
     steps.forEach(step => { step.hidden = step.id !== id; });
@@ -77,7 +88,7 @@
     });
     byId('step-picker49').value = id;
     if (activeStep !== id) {
-      state.step = id; activeStep = id; save(); renderMode();
+      save({step: id}); activeStep = id; renderMode();
     }
   }
   byId('step-picker49').addEventListener('change', event => { location.hash = event.target.value; });
@@ -111,6 +122,7 @@
     stopHiddenVideos();
     if (!focus) return;
     if (target.id === 'selected-materials') moveTo(target, byId('selected-heading'));
+    else if (target.id === 'auftraege') moveTo(target, find('h2', target));
     else if (target.dataset.examplePanel) moveTo(find('.example-panel49'), find('h3', target));
     else if (target.matches('details')) moveTo(target, find('summary', target));
     else if (section.id === 'werkstatt') moveTo(section, find('h3', byId(state.step)));
@@ -118,8 +130,26 @@
   }
   window.addEventListener('hashchange', () => route(true));
   all('[data-check]').forEach(box => box.addEventListener('change', () => {
-    state.checks[box.dataset.check] = box.checked; save(); refreshProgress();
+    const id = box.dataset.check;
+    const change = {checks: {[id]: box.checked}};
+    if (taskId.test(id)) change.started = {[id]: true};
+    save(change); refreshProgress();
   }));
+  document.addEventListener('word49:start', event => {
+    const id = event.detail?.id;
+    if (!taskId.test(id)) return;
+    save({started: {[id]: true}}); refreshProgress();
+  });
+  function syncProgress() {
+    if (account() !== identity) { location.reload(); return; }
+    if (!storageAvailable) return;
+    state = readState(state);
+    renderTheme(); renderSize(); refreshProgress();
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) syncProgress(); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === accountKey || event.key === null) syncProgress();
+  });
   function closeVideo(wrapper) {
     find('[data-video-slot]', wrapper).replaceChildren();
     const button = find('[data-video]', wrapper);
@@ -146,7 +176,7 @@
     document.documentElement.classList.toggle('large49', !!state.large);
     byId('large-text49').setAttribute('aria-pressed', String(!!state.large));
   }
-  byId('large-text49').addEventListener('click', () => { state.large = !state.large; renderSize(); save(); });
+  byId('large-text49').addEventListener('click', () => { save({large: !state.large}); renderSize(); });
   byId('print49').addEventListener('click', () => window.print());
   all('[data-original-src]').forEach(button => button.addEventListener('click', () => {
     const slot = find('[data-original-slot]', button.parentElement);

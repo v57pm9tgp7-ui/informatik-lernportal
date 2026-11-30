@@ -1,0 +1,147 @@
+/* The same overview is used in the course and in the portal. */
+.wb49 {
+  --wb-ink: #173844;
+  --wb-muted: #425d66;
+  --wb-line: #cbd9d8;
+  --wb-green: #11624f;
+  margin: clamp(24px, 3.4vw, 46px) 0;
+  color: var(--wb-ink);
+}
+.wb49 .wb49-heading { margin-bottom: 1rem; }
+.wb49 .wb49-heading h2 {
+  margin: 0 0 .45rem;
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  line-height: 1.15;
+}
+.wb49 .wb49-heading p, .wb49 .wb49-group header p {
+  margin: 0;
+  color: var(--wb-muted);
+  line-height: 1.45;
+}
+.wb49 .wb49-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  align-items: start;
+}
+.wb49 .wb49-group {
+  --wb-accent: #166651;
+  --wb-wash: #e2f0e9;
+  margin: 0;
+  border: 1px solid var(--wb-line);
+  border-top: 4px solid var(--wb-accent);
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+.wb49 .wb49-optional { --wb-accent: #74521a; --wb-wash: #f7ecd4; }
+.wb49 .wb49-group header {
+  padding: .95rem 1.1rem .9rem;
+  background: var(--wb-wash);
+}
+.wb49 .wb49-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .65rem;
+  margin-bottom: .3rem;
+}
+.wb49 .wb49-group-heading h3 {
+  margin: 0;
+  color: var(--wb-ink);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.wb49 .wb49-count { color: var(--wb-accent); font-size: .9rem; font-weight: 750; }
+.wb49 .wb49-group header p { font-size: .96rem; }
+.wb49 .wb49-group ol { margin: 0; padding: 0; list-style: none; }
+.wb49 .wb49-group li { margin: 0; padding: 0; border-top: 1px solid #dae3e0; }
+.wb49 .wb49-group a.wb49-row {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .62rem;
+  min-height: 56px;
+  padding: .56rem .85rem;
+  font-size: 1rem;
+  color: var(--wb-ink);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.wb49 .wb49-code {
+  display: grid;
+  place-items: center;
+  height: 1.92rem;
+  border-radius: 6px;
+  background: var(--wb-wash);
+  color: var(--wb-accent);
+  font-size: .9rem;
+  font-weight: 780;
+}
+.wb49 .wb49-name { font-weight: 650; }
+.wb49 .wb49-group a:hover, .wb49 .wb49-group a:focus-visible { background: #f1f6f3; }
+.wb49 .wb49-group a:focus-visible { outline: 3px solid #886020; outline-offset: -3px; }
+.wb49 .wb49-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .35rem;
+  color: #4d606a;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.wb49 .wb49-icon {
+  position: relative;
+  width: .95rem;
+  height: .95rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+.wb49 [data-status="started"] .wb49-status { color: #86550d; }
+.wb49 [data-status="started"] .wb49-icon { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.wb49 [data-status="checked"] .wb49-status { color: var(--wb-green); }
+.wb49 [data-status="checked"] .wb49-icon { background: var(--wb-green); }
+.wb49 [data-status="checked"] .wb49-icon::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  top: 7%;
+  width: 29%;
+  height: 52%;
+  border: solid white;
+  border-width: 0 1.7px 1.7px 0;
+  transform: rotate(42deg);
+}
+.wb49 .wb49-help { margin: .8rem 0 0; font-size: .95rem; color: var(--wb-muted); }
+.wb49 .wb49-help summary { width: fit-content; padding: .4rem 0; cursor: pointer; font-weight: 650; }
+.wb49 .wb49-help p { margin: .5rem 0; max-width: 72ch; }
+.kw49 .wb49-begin {
+  margin: -.45rem 0 1rem;
+  padding: .45rem .8rem;
+  min-height: 40px;
+  border: 1px solid #94b4aa;
+  border-radius: 6px;
+  background: #f6fbf8;
+  color: #145d4f;
+  font: inherit;
+  font-weight: 700;
+  font-size: .95rem;
+}
+.kw49 .cx-goal + .wb49-begin { margin: .65rem 0 .5rem; }
+.kw49 .wb49-begin[aria-disabled="true"] { cursor: default; }
+.kw49 .wb49-begin[data-status="started"] { background: #fff3d8; color: #795318; border-color: #dbc59c; }
+.kw49 .wb49-begin[data-status="checked"] { background: #e3f1e6; }
+@media (max-width: 940px) {
+  .wb49 .wb49-columns { grid-template-columns: 1fr; gap: 15px; }
+}
+@media (max-width: 480px) {
+  .wb49 .wb49-group a.wb49-row { grid-template-columns: 1.9rem minmax(0, 1fr); column-gap: .55rem; row-gap: .15rem; }
+  .wb49 .wb49-code { grid-column: 1; grid-row: 1 / 3; }
+  .wb49 .wb49-status { grid-column: 2; justify-content: flex-start; }
+  .wb49 .wb49-icon { width: .8rem; height: .8rem; }
+}
+@media print {
+  .wb49, .kw49 .wb49-begin { display: none !important; }
+}

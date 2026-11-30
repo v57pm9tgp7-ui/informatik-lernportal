@@ -107,12 +107,12 @@
     "goal": "Sie finden und reparieren typische Fehler in einem vorbereiteten Dokument.",
     "download": "assets/week49/materials/W5_Formatierung_pruefen.docx",
     "steps": [
-      "Speichern Sie zuerst Ihr eigenes Dokument. Laden Sie dann die <strong>Fehlerdatei</strong> herunter und öffnen Sie diese in der Word-App. Ihr eigenes Dokument bleibt erhalten.",
+      "Speichern Sie zuerst Ihr eigenes Dokument. Laden Sie die separate Fehlerdatei herunter und öffnen Sie sie über den Datei-Explorer in der Word-App für Windows.",
       "Klicken Sie in die Hauptüberschrift. Wählen Sie <strong>Start → Formatvorlagen → Titel</strong>.",
       "Klicken Sie in den Fliesstext direkt unter <strong>«Licht und Bildausschnitt»</strong>. Wählen Sie in der Gruppe <strong>Absatz</strong> die Ausrichtung <strong>Linksbündig</strong>.",
       "Markieren Sie den Fliesstext direkt unter <strong>«Vor dem Auslösen»</strong>. Stellen Sie <strong>Aptos</strong> und <strong>11 pt</strong> ein.",
       "Entfernen Sie bei den vier Listeneinträgen jeweils den getippten Bindestrich und das folgende Leerzeichen. Markieren Sie die vier Einträge zusammen. Wählen Sie <strong>Start → Absatz → Aufzählungszeichen</strong>.",
-      "Prüfen Sie alle vier Änderungen. Speichern Sie die reparierte Datei als <strong>W5_Repariert_Nachname.docx</strong>. Wechseln Sie danach zurück zu Ihrem eigenen Dokument. Die Reparaturdatei muss nicht in Teams abgegeben werden."
+      "Prüfen Sie alle vier Änderungen. Speichern Sie die reparierte Datei als <b>W5_Repariert_Nachname.docx</b> in <b>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</b>. Arbeiten Sie danach an Ihrem eigenen Informationsblatt weiter."
     ],
     "check": "Der Titel hat die Formatvorlage «Titel». Beide Textabsätze sind linksbündig und in Aptos 11. Die vier Einträge sind eine echte Aufzählung.",
     "help": [
@@ -134,7 +134,7 @@
     "steps": [
       "Speichern Sie Ihr fertiges Word-Dokument mit <kbd>ctrl + S</kbd>.",
       "Wählen Sie <strong>Datei → Exportieren → PDF/XPS-Dokument erstellen → PDF/XPS erstellen</strong>.",
-      "Wählen Sie Ihren Arbeitsordner. Nennen Sie die Datei <strong>Word_KW49_Nachname_Vorname.pdf</strong>. Lassen Sie den Dateityp <strong>PDF</strong> ausgewählt und klicken Sie auf <strong>Veröffentlichen</strong>.",
+      "Wählen Sie <b>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</b>. Nennen Sie die Datei <strong>Word_KW49_Nachname_Vorname.pdf</strong>. Lassen Sie den Dateityp <strong>PDF</strong> ausgewählt und klicken Sie auf <strong>Veröffentlichen</strong>.",
       "Öffnen Sie die gespeicherte PDF-Datei. Falls sie nicht automatisch erscheint, öffnen Sie Ihren Ordner und doppelklicken Sie auf die PDF-Datei.",
       "Prüfen Sie die ganze Seite: Ist es eine Seite? Sind Überschriften, Liste und Bild vollständig und gut lesbar? Wenn Sie etwas ändern müssen, korrigieren Sie es in Word und erstellen Sie die PDF erneut.",
       "Geben Sie in Teams weiterhin die <strong>DOCX-Datei</strong> ab. Ihre geprüfte PDF dürfen Sie zusätzlich anhängen."
@@ -147,7 +147,7 @@
       },
       {
         "title": "Ich möchte den Weg über Speichern unter verwenden.",
-        "html": "<p>Auch das ist möglich: <strong>Datei → Speichern unter</strong> beziehungsweise <strong>Kopie speichern → Durchsuchen</strong>. Wählen Sie bei <strong>Dateityp</strong> den Eintrag <strong>PDF (*.pdf)</strong>. Speichern Sie mit demselben Dateinamen wie oben. Prüfen Sie danach die tatsächlich gespeicherte PDF.</p>"
+        "html": "<p>Auch das ist möglich: <strong>Datei → Speichern unter</strong> beziehungsweise <strong>Kopie speichern → Durchsuchen</strong>. Wählen Sie bei <strong>Dateityp</strong> den Eintrag <strong>PDF (*.pdf)</strong>. Speichern Sie mit Ihrem Namen im OneDrive-Ordner <b>Woche 49</b>. Prüfen Sie danach die tatsächlich gespeicherte PDF.</p>"
       }
     ],
     "source": "https://support.microsoft.com/de-de/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps"

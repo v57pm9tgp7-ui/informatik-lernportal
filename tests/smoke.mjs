@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {DOWNLOAD_PREFIX, week49Download} from '../src/week49-downloads.mjs';
 
 const root=path.resolve('dist');
 const htmlFiles=fs.readdirSync(root).filter(name=>name.endsWith('.html'));
@@ -22,6 +23,11 @@ for(const name of htmlFiles){
     for(const match of source.matchAll(/(?:href|src)="([^"#][^"]*)"/g)){
       const ref=match[1];if(/^(?:https?:|data:|mailto:|javascript:)/.test(ref))continue;
       const clean=ref.split('#')[0].split('?')[0];if(!clean)continue;
+      if (clean.startsWith(DOWNLOAD_PREFIX)) {
+        const material = week49Download(clean);
+        assert.ok(material && fs.existsSync(path.join(root,material.assetPath)), `${ref} fehlt`);
+        continue;
+      }
       assert.ok(fs.existsSync(path.resolve(path.dirname(file),clean)),`${ref} fehlt`);
     }
   });

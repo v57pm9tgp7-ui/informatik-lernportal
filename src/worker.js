@@ -1,3 +1,5 @@
+import {DOWNLOAD_PREFIX, serveWeek49Download} from './week49-downloads.mjs';
+
 const STUDENT_DOMAIN='stud.bffbern.ch';
 const TEACHER_EMAIL='christoph.marti@bffbern.ch';
 const CLASSES=new Set(['GS1B','GS1D']);
@@ -515,6 +517,10 @@ async function serveAsset(request,env,path){
 export default {
   async fetch(request,env){
     const url=new URL(request.url),path=url.pathname;
+    if (path.startsWith(DOWNLOAD_PREFIX) || path.startsWith('/assets/week49/materials/')) {
+      const download = await serveWeek49Download(request, env.ASSETS, path);
+      if (download) return download;
+    }
     if(path==='/api/progress'&&request.method==='POST')return syncStudent(request,env);
     if(path==='/api/week43'&&request.method==='POST')return syncWeek43(request,env);
     if(path==='/api/assignments'&&request.method==='GET')return publicAssignments(request,env);

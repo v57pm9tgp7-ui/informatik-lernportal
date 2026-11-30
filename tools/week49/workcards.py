@@ -7,27 +7,27 @@ from html import escape
 # Help indexes point to the matching, existing troubleshooting entries in steps.json.
 CARDS = {
     "P1": {
-        "title": "Ihre Arbeitskopie speichern",
-        "goal": "Ihre eigene Word-Datei liegt unter Ihrem Namen im Informatikordner.",
+        "title": "Ihre Arbeitsdatei in Word öffnen",
+        "goal": "Ihre DOCX und Ihr Bild liegen im Wochenordner Ihres Schul-OneDrive. Sie arbeiten in der Word-App für Windows.",
         "actions": [
-            ("Öffnen Sie Ihre Startdatei in der Word-App.",
-             ["Laden Sie bei <a href=\"#thema\">Ihrem Thema</a> die Word-Datei und ein Bild herunter. Für Thema E nehmen Sie Ihr eigenes Bild.",
-              "Öffnen Sie in Windows den Ordner <b>Downloads</b>. Doppelklicken Sie auf die Datei mit der Endung <b>.docx</b>.",
-              "Wenn diese Unterrichtsdatei schreibgeschützt geöffnet wird, wählen Sie <b>Bearbeitung aktivieren</b>."],
-             [0, 1, 3]),
-            ("Speichern Sie eine Kopie im Informatikordner. Setzen Sie Ihren eigenen Namen ein.",
-             ["Öffnen Sie <b>Datei</b> und wählen Sie <b>Speichern unter</b> oder <b>Kopie speichern</b>.",
-              "Wählen Sie über <b>Durchsuchen</b> Ihren Informatikordner. Geben Sie den Dateinamen wie im Beispiel mit Ihrem eigenen Namen ein.",
-              "Ist als Dateityp bereits <b>Word-Dokument (.docx)</b> eingestellt, ergänzt Word die Endung. Klicken Sie auf <b>Speichern</b>."],
-             [2]),
+            ("Kopieren Sie die heruntergeladene DOCX und Ihr Bild in den Ordner <b>Woche 49</b>.",
+             ["Falls etwas fehlt, öffnen Sie die <a href=\"#ordner\">Ordneranleitung</a> oder laden Sie das <a href=\"#selected-materials\">Material zu Ihrem Thema</a> herunter.",
+              "Öffnen Sie im Windows-Datei-Explorer <b>Downloads</b>. Klicken Sie auf die Startdatei. Halten Sie <kbd>ctrl</kbd> gedrückt und klicken Sie auf das gewählte Bild. Kopieren Sie beide mit <kbd>ctrl + C</kbd>. Liegt Ihr eigenes Bild in einem anderen Ordner, kopieren Sie es einzeln.",
+              "Öffnen Sie <b>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</b>. Drücken Sie <kbd>ctrl + V</kbd>. Haben Sie die Dateien schon direkt dort gespeichert, gehen Sie weiter."],
+             [1, 2]),
+            ("Geben Sie der DOCX Ihren Namen. Öffnen Sie sie aus <b>Woche 49</b> mit <b>Word</b>.",
+             ["Klicken Sie die Word-Datei im Wochenordner einmal an. Drücken Sie <kbd>F2</kbd> für Umbenennen.",
+              "Ersetzen Sie den markierten Namen durch <b>Word_KW49_Nachname_Vorname</b> und setzen Sie Ihren eigenen Nachnamen und Vornamen ein. Lassen Sie die bestehende Endung unverändert. Drücken Sie <kbd>Enter</kbd>.",
+              "Klicken Sie mit der rechten Maustaste auf die Datei und wählen Sie <b>Öffnen mit › Word</b>. Word öffnet ein eigenes Fenster mit dem Dateinamen oben. Falls diese Übungsdatei in der geschützten Ansicht startet, wählen Sie <b>Bearbeitung aktivieren</b>."],
+             [0, 3]),
             ("Tippen Sie ein X. Machen Sie es mit <kbd>ctrl + Z</kbd> rückgängig und speichern Sie mit <kbd>ctrl + S</kbd>.",
              ["Klicken Sie hinter ein Wort im Text und tippen Sie <b>X</b>.",
               "Halten Sie <kbd>ctrl</kbd> gedrückt und drücken Sie kurz <kbd>Z</kbd>. Lassen Sie die Tasten los. Das X verschwindet.",
               "Speichern Sie und lassen Sie die Datei für P2 geöffnet."], []),
         ],
         "tests": [
-            ("Öffnen Sie Ihren Informatikordner im Datei-Explorer.", "Die DOCX mit Ihrem Namen liegt dort."),
-            ("Sehen Sie an der Teststelle nach.", "Das X ist wieder weg."),
+            ("Öffnen Sie «Woche 49» in Ihrem Schul-OneDrive.", "Ihre benannte DOCX und Ihr Bild liegen darin."),
+            ("Sehen Sie an der Teststelle im Word-Fenster nach.", "Das X ist wieder weg. Oben im Word-Fenster steht Ihr eigener Dateiname."),
         ],
     },
     "P2": {
@@ -110,7 +110,7 @@ CARDS = {
             ("Klicken Sie unter der zweiten Zwischenüberschrift direkt vor das erste Wort des normalen Textes. Fügen Sie das Foto ein.",
              ["Falls Ihr Foto noch fehlt, laden Sie bei <a href=\"#thema\">Ihrem Thema</a> ein Bild herunter. Für Thema E verwenden Sie Ihr vorhandenes Bild.",
               "Setzen Sie den Cursor an die Einfügestelle. Wählen Sie <b>Einfügen › Bilder › Dieses Gerät</b>.",
-              "Wählen Sie die Bilddatei und klicken Sie auf <b>Einfügen</b>."], [2]),
+              "Öffnen Sie im Schul-OneDrive <b>Informatik › Textverarbeitung › Woche 49</b>, wählen Sie das Bild und klicken Sie auf <b>Einfügen</b>. Bei der Ablage über OneDrive online wählen Sie Ihre lokale Bilddatei aus Downloads."], [2]),
             ("Ziehen Sie an einer <b>Ecke</b> des Bildes. Stellen Sie seine Breite auf etwa <b>5,5 cm</b> ein.",
              ["Klicken Sie auf das Bild. Ziehen Sie an einem Eckpunkt nach innen. So bleibt die Form erhalten.",
               "Unter <b>Bildformat › Grösse</b> können Sie die Breite ablesen oder eingeben. Lassen Sie das Seitenverhältnis gesperrt."], [0, 1]),
@@ -161,9 +161,9 @@ CARDS = {
              ["Lesen Sie Titel, zwei Zwischenüberschriften, Text und Liste. Prüfen Sie Bild und Nachweis. Entfernen Sie den Testsatz samt Absatz, falls Sie ihn für Ihren Text nicht brauchen.",
               "Markieren Sie mit <kbd>ctrl + A</kbd> den Text. Wählen Sie <b>Überprüfen › Sprache › Sprache für die Korrekturhilfen festlegen</b>.",
               "Wählen Sie <b>Deutsch (Schweiz)</b>. Prüfen Sie die markierten Wörter und berichtigen Sie tatsächliche Fehler."], [1, 2]),
-            ("Speichern und schliessen Sie die Datei. Öffnen Sie sie nochmals aus Ihrem Informatikordner.",
-             ["Drücken Sie <kbd>ctrl + S</kbd>. Schliessen Sie die Datei und öffnen Sie sie wieder aus Ihrem Informatikordner.",
-              "Kontrollieren Sie im Word-Fenster den Namen und die Dateiendung Ihrer gespeicherten Kopie.",
+            ("Speichern und schliessen Sie die Datei. Öffnen Sie sie nochmals aus dem Ordner <b>Woche 49</b> in Ihrem Schul-OneDrive.",
+             ["Drücken Sie <kbd>ctrl + S</kbd>. Schliessen Sie die Datei und öffnen Sie sie wieder aus dem Ordner <b>Woche 49</b> in Ihrem Schul-OneDrive.",
+              "Arbeiten Sie mit der lokalen Ersatzkopie? Laden Sie die zuletzt gespeicherte DOCX in Ihren OneDrive-Wochenordner hoch, ersetzen Sie dort Ihre eigene ältere Version und prüfen Sie die Änderungszeit. Öffnen Sie Ihre Datei immer in der Desktop-App.",
               "Nach der Selbstkontrolle wählen Sie unten <b>Zur Teams-Abgabe</b>."], [3]),
         ],
         "tests": [
@@ -209,7 +209,7 @@ def comparison(step_id, card):
             <div class="wc49-file"><span class="wc49-filetype">.docx</span>
             <b>Word_KW49_<wbr>Meier_<wbr>Lea.docx</b></div>
             <p class="wc49-caption">Ersetzen Sie «Meier» und «Lea» durch Ihren Nachnamen und Vornamen.</p>
-            {word_shot(("visual/word-speichern-unter.png", "Originalansicht im Menü Datei mit Speichern und Speichern unter", "Mit «Speichern unter» legen Sie die eigene Kopie an."))}
+            <p class="wc49-caption"><a href="#ordner">Ordneraufbau ansehen</a></p>
             </aside>'''
     before_label, after_label = {
         "P6": ("In Zeile", "Quadrat"),

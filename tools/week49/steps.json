@@ -3,28 +3,27 @@
     "id": "P1",
     "title": "Öffnen, speichern, rückgängig machen",
     "time": "8 Min.",
-    "goal": "Sie arbeiten in Ihrer eigenen Word-Datei und finden sie später wieder.",
+    "goal": "Sie finden Ihre eigene DOCX und Ihr Bild im Wochenordner des Schul-OneDrive und arbeiten in Word für Windows.",
     "steps": [
-      "Wählen Sie oben <strong>ein Thema</strong>. Laden Sie die Startdatei und ein passendes Bild herunter. Merken Sie sich den Speicherort; meistens ist es der Ordner <strong>Downloads</strong>.",
-      "Öffnen Sie die heruntergeladene <strong>.docx-Datei im Datei-Explorer</strong> mit einem Doppelklick. Sie soll in der <strong>Word-App auf dem Computer</strong> erscheinen. Falls Word eine gelbe Leiste zeigt, klicken Sie für diese bereitgestellte Unterrichtsdatei auf <strong>Bearbeitung aktivieren</strong>.",
-      "Wählen Sie <strong>Datei → Speichern unter</strong> oder <strong>Kopie speichern</strong>. Wählen Sie Ihren Informatikordner, zum Beispiel <strong>OneDrive – EDUBERN → Informatik → Word → Woche 49</strong>. Über <strong>Durchsuchen</strong> können Sie den Ordner wählen oder anlegen.",
-      "Geben Sie Ihrer Kopie den Namen <strong>Word_KW49_Nachname_Vorname.docx</strong>. Ersetzen Sie Nachname und Vorname durch Ihre Angaben. Als Dateityp bleibt <strong>Word-Dokument (.docx)</strong> eingestellt. Klicken Sie auf <strong>Speichern</strong>.",
-      "Klicken Sie hinter ein Wort im Text und tippen Sie ein <strong>X</strong>. Drücken Sie danach <kbd>ctrl + Z</kbd>. Das X verschwindet wieder: Sie haben die letzte Eingabe rückgängig gemacht.",
-      "Drücken Sie <kbd>ctrl + S</kbd>. Prüfen Sie oben im Word-Fenster den Dateinamen. Lassen Sie die Datei für die nächsten Schritte geöffnet."
+      "Bereiten Sie <a href=\"#ordner\">Ihren Wochenordner</a> vor. Laden Sie bei <a href=\"#thema\">Ihrem Thema</a> die Startdatei und ein Bild herunter. Bei Thema E verwenden Sie Ihr eigenes Bild.",
+      "Kopieren Sie die DOCX und das Bild aus <strong>Downloads</strong> in <strong>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</strong>. Liegen die Dateien bereits dort, öffnen Sie den Wochenordner.",
+      "Klicken Sie die DOCX einmal an und drücken Sie <kbd>F2</kbd>. Ersetzen Sie den markierten Namen durch <b>Word_KW49_Nachname_Vorname</b> mit Ihrem Namen. Lassen Sie die Dateiendung unverändert und bestätigen Sie mit <kbd>Enter</kbd>.",
+      "Klicken Sie im Wochenordner mit der rechten Maustaste auf Ihre Datei und wählen Sie <b>Öffnen mit › Word</b>. Die Anleitungen zu Bildposition, Absatz und Formatvorlagen zeigen die Windows-App.",
+      "Tippen Sie hinter ein Wort ein X. Drücken Sie <kbd>ctrl + Z</kbd>. Das X verschwindet. Drücken Sie <kbd>ctrl + S</kbd>."
     ],
-    "check": "Meine eigene .docx-Datei ist in der Word-App geöffnet. Ich kenne ihren Namen und Speicherort und habe Rückgängig ausprobiert.",
+    "check": "Meine DOCX und das Bild liegen in «Woche 49» im eigenen Schul-OneDrive. Ich arbeite in der Word-App und habe Rückgängig ausprobiert.",
     "help": [
       {
-        "title": "Die Datei öffnet sich im Browser oder in einer Vorschau.",
-        "html": "<p>Öffnen Sie den <strong>Datei-Explorer</strong> über das gelbe Ordnersymbol in Windows. Gehen Sie zu <strong>Downloads</strong>. Klicken Sie mit der rechten Maustaste auf die Startdatei und wählen Sie <strong>Öffnen mit → Word</strong>. Falls Word nicht angeboten wird, melden Sie sich bei Herrn Marti.</p>"
+        "title": "Die Datei ist im Browser geöffnet.",
+        "html": "<p>Schliessen Sie die Browser-Vorschau. Prüfen Sie mit <kbd>ctrl + J</kbd>, ob die DOCX heruntergeladen ist. Falls sie fehlt, wechseln Sie zur <a href=\"#selected-materials\">Materialauswahl</a>. Klicken Sie mit der rechten Maustaste auf «Startdatei herunterladen» und wählen Sie «Link speichern unter …» oder «Verknüpfung speichern unter …». Behalten Sie die Endung .docx.</p><p>Öffnen Sie die benannte Kopie im Wochenordner mit Rechtsklick und <strong>Öffnen mit › Word</strong>. Fehlt Word, öffnen Sie das Windows-Startmenü und suchen Sie «Word». Holen Sie Herrn Marti, falls die App fehlt.</p>"
       },
       {
         "title": "Ich finde meine heruntergeladenen Dateien nicht.",
         "html": "<p>Öffnen Sie im Browser die Downloads über <kbd>ctrl + J</kbd>. Beim Dateinamen können Sie den Speicherort anzeigen lassen. Wechseln Sie dann in diesen Ordner. Die Word-Datei endet auf <strong>.docx</strong>, das Bild meist auf <strong>.jpg</strong> oder <strong>.png</strong>.</p>"
       },
       {
-        "title": "Welcher Speicherort ist richtig?",
-        "html": "<p>Verwenden Sie den Informatikordner, mit dem Sie auch sonst arbeiten. Ist der Schul-OneDrive-Ordner verfügbar, speichern Sie dort. Andernfalls speichern Sie vorläufig in <strong>Dokumente → Informatik → Word → Woche 49</strong> und zeigen Herrn Marti den Speicherort. Speichern Sie während der Arbeit regelmässig mit <kbd>ctrl + S</kbd>.</p><p><a href=\"https://support.microsoft.com/de-de/word/training/save-a-document\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Dokument speichern</a></p>"
+        "title": "Mein Schul-OneDrive fehlt oder ich finde «Woche 49» nicht.",
+        "html": "<p>Der Speicherort lautet <b>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</b>. Die <a href=\"#ordner\">bebilderte Ordneranleitung</a> zeigt die einzelnen Ebenen. Fehlt das Schulkonto im Datei-Explorer, öffnen Sie den <a href=\"#ordner-online\">Weg über OneDrive online</a>.</p>"
       },
       {
         "title": "Word und Anleitung nebeneinander anzeigen",
@@ -147,7 +146,7 @@
     "steps": [
       "Nehmen Sie das Bild, das Sie bei Ihrem Thema heruntergeladen haben. Falls es noch fehlt, holen Sie es oben bei der Themenauswahl. Bei <strong>Thema E</strong> verwenden Sie Ihr bereits vorhandenes eigenes oder freigegebenes Bild.",
       "Klicken Sie in Word <strong>direkt vor das erste Wort des ersten normalen Absatzes unter der zweiten Zwischenüberschrift</strong>. Dort soll das Bild zum Text gehören.",
-      "Wählen Sie <strong>Einfügen → Bilder → Dieses Gerät</strong>. Öffnen Sie den Ordner mit dem Bild, wählen Sie die Bilddatei aus und klicken Sie auf <strong>Einfügen</strong>.",
+      "Wählen Sie <strong>Einfügen › Bilder › Dieses Gerät</strong>. Öffnen Sie Ihren Ordner <b>Woche 49</b> im Schul-OneDrive, wählen Sie das Foto und klicken Sie auf <b>Einfügen</b>. Bei der Ablage über OneDrive online verwenden Sie das Bild aus Downloads.",
       "Klicken Sie einmal auf das eingefügte Bild. Verkleinern Sie es an einem <strong>Eckpunkt</strong>, bis es ungefähr ein Drittel der Textbreite einnimmt. Ziehen Sie nicht an einem seitlichen Punkt: Das Bild soll seine Form behalten.",
       "Für eine genaue Grösse öffnen Sie bei ausgewähltem Bild <strong>Bildformat → Grösse</strong>. Stellen Sie die <strong>Breite auf etwa 5,5 cm</strong>; das Seitenverhältnis soll gesperrt bleiben. Die Höhe passt sich dann dazu an.",
       "Prüfen Sie, dass das Motiv weder gestaucht noch in die Länge gezogen ist. Übernehmen Sie den kurzen <strong>Bildnachweis</strong> von der Bildkarte an das Ende Ihres Dokuments. Bei <strong>Thema E</strong> schreiben Sie bei einem eigenen Bild «Bild: eigene Aufnahme»; bei einem fremden Bild nennen Sie Urheber, Quelle und Lizenz. Die endgültige Bildposition richten Sie in P6 ein."
@@ -218,7 +217,7 @@
       "Schreiben Sie dort einen zusätzlichen Satz zum Thema. Beispiele finden Sie in der Hilfe unten. Beobachten Sie: Die zweite Überschrift, ihr Text und das Bild sollten gemeinsam nach unten rücken. Falls das Bild stehen bleibt oder Text verdeckt, korrigieren Sie es mit der Hilfe aus P6.",
       "Lesen Sie Ihr Dokument von oben nach unten. Prüfen Sie Titel, zwei Zwischenüberschriften, Hervorhebungen, Absätze, Liste, Bild und Bildnachweis. Ihr Blatt soll auf <strong>eine A4-Seite</strong> passen. Den zusätzlichen Testsatz dürfen Sie mitsamt seinem Absatz wieder entfernen, wenn er inhaltlich nicht nötig ist.",
       "Prüfen Sie die Sprache: Klicken Sie in den Text, drücken Sie <kbd>ctrl + A</kbd> und wählen Sie <strong>Überprüfen → Sprache → Sprache für die Korrekturhilfen festlegen → Deutsch (Schweiz)</strong>. Bestätigen Sie mit <strong>OK</strong>. Lesen Sie Hinweise der Rechtschreibprüfung und entscheiden Sie selbst, ob eine Änderung richtig ist.",
-      "Drücken Sie <kbd>ctrl + S</kbd>. Schliessen Sie Ihre Word-Datei und öffnen Sie genau diese Datei nochmals aus Ihrem Informatikordner. Kontrollieren Sie, dass Ihre Änderungen und das Bild vorhanden sind.",
+      "Drücken Sie <kbd>ctrl + S</kbd> und schliessen Sie die DOCX. Bei einer lokalen Ersatzkopie laden Sie jetzt die neueste Fassung in <strong>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</strong> hoch. Prüfen Sie den Namen und die Änderungszeit. Öffnen Sie die Arbeitsdatei nochmals in Word für Windows. Kontrollieren Sie Ihre Änderungen und das Bild.",
       "Geben Sie die fertige <strong>.docx-Datei in der Teams-Aufgabe «Woche 49 · Word: Text und Bild gestalten»</strong> ab. Folgen Sie den Schritten im Bereich <a href=\"#abgabe\">Abgabe in Teams</a>. Erst der Klick auf <strong>Abgeben</strong> schliesst die Abgabe ab; die Häkchen auf dieser Webseite ersetzen sie nicht."
     ],
     "check": "Ich habe die Bildbewegung getestet, die gespeicherte Datei wieder geöffnet und die .docx-Datei in der Teams-Aufgabe mit «Abgeben» eingereicht.",

@@ -3,6 +3,7 @@ import html
 import json
 from pathlib import Path
 
+from folder import render_folder
 from choices import render_optional, render_topics
 from workcards import render_step
 
@@ -35,7 +36,7 @@ def nav_steps():
 
 def final_checks():
     rows = [
-        ('datei', 'Datei', 'Eine A4-Seite als DOCX. Mein Name steht im Dateinamen.', 'P1'),
+        ('datei', 'Datei', 'Eine A4-Seite als DOCX mit meinem Namen. Sie liegt im Schul-OneDrive unter Informatik › Textverarbeitung › Woche 49.', 'P1'),
         ('schrift', 'Schrift', 'Fliesstext in Aptos 11. Zwei wichtige Stellen sind fett.', 'P2'),
         ('absatz', 'Absätze', 'Zeilenabstand 1,5. Gleichmässige Abstände und eine echte Liste.', 'P3'),
         ('titel', 'Gliederung', 'Ein «Titel» und zwei Zwischenüberschriften mit «Überschrift 1».', 'P4'),
@@ -52,6 +53,7 @@ def render():
     media['photos'].sort(key=lambda photo: (photo['topic'], photo['topic'] == 'C' and photo['id'] != 'gemuese-wrap'))
     credits = ''.join(f'<li><a href="{E(p["sourceUrl"])}">{E(p["title"])}</a> · {E(p["author"])} · <a href="{E(p["licenseUrl"])}">{E(p["license"])}</a></li>' for p in media['photos'])
     inserts = {
+        'FOLDER': render_folder(),
         'TOPICS': render_topics(topics, media),
         'STEPS': ''.join(render_step(step, video) for step in read_json(SOURCE / 'steps.json')),
         'OPTIONAL': render_optional(read_json(SOURCE / 'optional.json')),
