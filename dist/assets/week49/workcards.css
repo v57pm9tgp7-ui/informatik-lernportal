@@ -1,0 +1,61 @@
+/* Workbook pages. Keep the instruction and its evidence together at any width. */
+.wc49 { container-type: inline-size; }
+.wc49 h4 { margin: 0 0 .45rem; color: var(--ink); font-size: 1.08em; line-height: 1.3; }
+.wc49 .wc49-goal { max-width: 60ch; margin: .55rem 0 1.5rem; font-size: 1.08em; line-height: 1.45; }
+.wc49-goal b { color: var(--teal); margin-right: .25rem; }
+.wc49 .wc49-lesson { display: grid; grid-template-columns: minmax(0,1.13fr) minmax(0,1fr); align-items: start; gap: clamp(.9rem,2.3vw,1.6rem); }
+.wc49 .wc49-tasklist { min-width: 0; }
+.wc49 .wc49-hint, .wc49 .wc49-caption, .wc49 .wc49-figure figcaption, .wc49 .wc49-shot figcaption { font-size: .9em; color: var(--muted); line-height: 1.45; }
+.wc49 .wc49-hint { margin: 0 0 .6rem; }
+.wc49 ol.wc49-actions { margin: 0; padding: 0; list-style: none; }
+.wc49 .wc49-action { border-top: 1px solid var(--line); padding: 0; margin: 0; }
+.wc49 .wc49-action:last-child { border-bottom: 1px solid var(--line); }
+.wc49 .wc49-action>details>summary { display: grid; grid-template-columns: 1.5rem minmax(0,1fr) .8rem; align-items: baseline; gap: .55em; padding: .9em .15em; line-height: 1.45; cursor: pointer; }
+.wc49 .wc49-action>details>summary::-webkit-details-marker { display: none; }
+.wc49 .wc49-action>details>summary:hover { color: var(--teal); }
+.wc49 .wc49-count { align-self: start; display: grid; place-items: center; color: var(--teal); background: #e7f2ed; width: 1.55rem; min-height: 1.55rem; font-size: .86em; border-radius: 50%; font-weight: 750; line-height: 1; }
+.wc49 .wc49-toggle { display: inline-block; width: .52em; height: .52em; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: translateY(-.12em) rotate(45deg); }
+.wc49 .wc49-action details[open]>summary>.wc49-toggle { transform: rotate(225deg); }
+.wc49 .wc49-actioninner { padding: .15em .2em 1em .8em; margin: 0 0 .6em .7em; border-left: 2px solid #d7e9e1; min-width: 0; }
+.wc49 .wc49-moves { padding-inline-start: 1.3em; margin: 0; }
+.wc49 .wc49-moves>li { line-height: 1.5; margin: 0 0 .65em; padding-inline-start: .15em; }
+.wc49 .wc49-moves li::marker { color: var(--teal); }
+.wc49 .wc49-trouble { margin: .45em 0 0; border-top: 1px dashed var(--line); font-size: .96em; }
+.wc49 .wc49-trouble>summary { padding: .55em 0; color: var(--teal); font-weight: 650; line-height: 1.4; cursor: pointer; }
+.wc49 .wc49-trouble>div { padding: .25em 0 .45em; overflow-wrap: anywhere; }
+.wc49 .wc49-trouble p, .wc49 .wc49-resource { margin: .4em 0; }
+.wc49 .wc49-shot { margin: .8em 0; padding: .75em; background: white; border: 1px solid var(--line); border-radius: 7px; }
+.wc49 .wc49-shot img { display: block; max-width: 100%; width: auto; height: auto; }
+.wc49 fieldset.wc49-model, .wc49 aside.wc49-model { min-width: 0; padding: .9em; margin: .25em 0 0; border: 1px solid var(--line); border-radius: 10px; background: #f3f6f5; }
+.wc49 .wc49-model legend { color: var(--ink); padding: 0 .25em; font-weight: 700; font-size: .95em; }
+.wc49 .wc49-radio { width: 1px; height: 1px; position: absolute; opacity: 0; }
+.wc49 .wc49-radio+label { display: inline-flex; align-items: center; justify-content: center; line-height: 1.3; min-height: 38px; padding: .33em .72em; font-weight: 650; font-size: .9em; color: var(--muted); cursor: pointer; border: 1px solid #bdcdca; border-radius: 6px; background: white; margin-right: 3px; }
+.wc49 .wc49-radio:checked+label { color: white; background: var(--teal); border-color: var(--teal); }
+.wc49 .wc49-radio:focus-visible+label { outline: 3px solid #be6b18; outline-offset: 2px; }
+.wc49 .wc49-figure { display: none; margin: .7em 0 0; }
+.wc49 input[value="vorher"]:checked~.wc49-vorher, .wc49 input[value="nachher"]:checked~.wc49-nachher { display: block; }
+.wc49 .wc49-figure img { width: 100%; height: auto; display: block; border: 1px solid #d4dddd; background: white; }
+.wc49 .wc49-figure a { overflow-wrap: anywhere; }
+.wc49 .wc49-figure figcaption { margin: .55em 0 0; }
+.wc49 .wc49-figure figcaption a { display: block; width: fit-content; margin-top: .25em; }
+.wc49 .wc49-file { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; background: white; border: 1px solid var(--line); border-radius: 7px; padding: .85em .65em; margin: .75em 0 .55em; }
+.wc49 .wc49-filetype { background: #e4edf8; color: #1f507e; padding: .35em .5em; font-size: .85em; border-radius: 4px; font-weight: 700; }
+.wc49 .wc49-file b { overflow-wrap: anywhere; }
+.wc49 .wc49-test { margin-block-start: 1.4rem; }
+.wc49 .wc49-test ul { margin: .45em 0 .9em; padding-inline-start: 1.2em; }
+.wc49 .wc49-test li { margin: .45em 0; padding: 0; line-height: 1.5; }
+.wc49 .wc49-test label { border-top: 1px solid #bed7cc; padding-top: .65em; }
+.kw49.large49 .wc49 { font-size: 1.19rem; }
+.wc49 .step-controls49 { flex-wrap: wrap; }
+@container (max-width: 600px) {
+  .wc49 .wc49-lesson { display: flex; flex-direction: column; align-items: stretch; }
+  .wc49 .wc49-model { order: -1; }
+  .wc49 .wc49-figure img { max-height: 19rem; object-fit: contain; background: white; }
+}
+@media print {
+  .wc49 .wc49-lesson { display: block; }
+  .wc49 .wc49-compare>label,.wc49 .wc49-compare>input,.wc49 .wc49-trouble,.wc49 .wc49-hint,.wc49 .wc49-toggle,.wc49 .wc49-model figcaption a { display: none; }
+  .wc49 .wc49-figure.wc49-vorher { display: none!important; }
+  .wc49 .wc49-figure.wc49-nachher { display: block!important; }
+  .wc49 .wc49-figure img { max-height: 130px; width: auto; }
+}

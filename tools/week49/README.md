@@ -4,7 +4,9 @@
 
 ## Inhalte bearbeiten
 
-- `steps.json`: Pflichtschritte P1–P7, Hilfen und Videozeitfenster.
+- `workcards.py`: Lernziele, Handlungen, Bildvergleiche und Selbsttests für P1–P7. `steps.json` liefert Zeiten, Problemhilfen und Videoausschnitte.
+- `choices.py`: Themenwahl, Material und Wahlkarten. `lesson.template.html` enthält Übersicht, Beispielansicht, Abgabe und allgemeine Hilfe.
+- `make_visuals.py`: Erzeugt die Vergleichsbilder aus Dokumenten und schneidet bei Bedarf die Word-Originalaufnahmen zu.
 - `optional.json`: Wahlaufgaben W1–W6, inklusive kopierbarem HTML-Beispielsatz.
 - `materials.py`: vier Ausgangstexte, eigene Vorlage, Fehlerdatei und Lösungsbeispiel.
 - `media-sources.json`: Originalquellen, Urheber, Lizenzen und Herkunft der Original-Screenshot-Ausschnitte.

@@ -7,8 +7,8 @@
   <title>Digital arbeiten · Informatik GS1</title>
   <meta name="description" content="Lernportal für den Informatikunterricht der GS1 an der BFF Bern.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2308243d'/%3E%3Cpath d='M17 17h30v30H17zM24 25h16M24 32h16M24 39h10' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/portal.css?v=42">
-  <script defer src="assets/portal.js?v=46"></script>
+  <link rel="stylesheet" href="assets/portal.css?v=49">
+  <script defer src="assets/portal.js?v=49"></script>
   <link rel="stylesheet" href="assets/student-access.css">
   <script>document.documentElement.classList.add('student-access-check')</script>
   <script defer src="assets/student-access.js"></script>
@@ -47,11 +47,11 @@
         <div class="portal-hero-copy">
           <p class="hero-kicker">BFF Bern · GS1 · Schuljahr 2026/27</p>
           <h1 id="start-title">Informatik.<br><span>Digital arbeiten.</span></h1>
-          <p class="hero-lead">Ihre Arbeitsgrundlage für den Informatikunterricht bei <strong>Herrn Marti</strong>. Gestalten Sie in der Word-App ein übersichtliches Informationsblatt. Wählen Sie ein Thema, üben Sie Textformatierung und Bilder mit Textumbruch und geben Sie Ihre Datei in Teams ab.</p>
+          <p class="hero-lead">Diese Woche gestalten Sie in Word ein Informationsblatt. Sie ordnen Ihren Text so an, dass er neben einem Bild gut lesbar bleibt.</p>
           <div class="hero-facts" aria-label="Woche 49"><span>Word-Werkstatt · 90 Minuten</span><span>Text, Bild und Teams-Abgabe</span></div>
         </div>
         <aside class="hero-week" aria-label="Aktuelle Woche 49">
-          <span class="hero-week-label">Aktuelle Woche</span><strong>49</strong><p>Word: Text und Bild gestalten</p><a href="woche49.html">Woche 49 öffnen</a>
+          <span class="hero-week-label">Aktuelle Woche</span><strong>49</strong><p>Text und Bild in Word</p><a href="woche49.html">Woche 49 öffnen</a><a class="week49-home-overview" href="#woche-49">Beispiel und Ablauf ansehen</a>
         </aside>
       </section>
 
@@ -65,7 +65,7 @@
     <section class="view" data-view="wochen" hidden aria-labelledby="weeks-title">
       <p class="page-kicker">Unterricht</p><h1 class="page-title" id="weeks-title">Wochen</h1><p class="page-lead">Hier finden Sie die aktuelle Woche 49 und die Aufträge der früheren Wochen.</p>
       <div class="panel week-list">
-        <article class="week-row"><div class="week-number"><span>Aktuell</span><strong>49</strong></div><div class="week-info"><h2>Word: Text und Bild gestalten</h2><p>Ein Thema wählen, Text formatieren und Bilder passend anordnen. Sieben Pflichtschritte, sechs Wahlaufgaben, Startdateien und Hilfe. Verbindliche Abgabe in Teams.</p></div><a class="week-open" href="woche49.html">Woche 49 öffnen</a></article>
+        <article class="week-row"><div class="week-number"><span>Aktuell</span><strong>49</strong></div><div class="week-info"><h2>Word: Text und Bild gestalten</h2><p>Gestalten Sie in der Word-App eine A4-Seite und geben Sie die Datei in Teams ab.</p></div><a class="week-open" href="#woche-49">Woche 49 im Überblick</a></article>
         <article class="week-row"><div class="week-number"><span>Woche</span><strong>48</strong></div><div class="week-info"><h2>Entdecken und Projekte abschliessen</h2><p>EasyRave oder 20 Webseiten frei ausprobieren. Danach das Projekt abschliessen. Drei Zusatzangebote für bereits fertige Lernende.</p></div><a class="week-open" href="woche48.html">Woche 48 öffnen</a></article>
         <article class="week-row"><div class="week-number"><span>Woche</span><strong>47</strong></div><div class="week-info"><h2>Mein Projekt in drei Folien</h2><p>45 Minuten Gamma ausprobieren und den Zwischenstand vorstellen. Danach 45 Minuten am Projekt weiterarbeiten.</p></div><a class="week-open" href="woche47.html">Woche 47 öffnen</a></article>
         <article class="week-row"><div class="week-number"><span>Woche</span><strong>46</strong></div><div class="week-info"><h2>Musikwerkstatt und Projektarbeit</h2><p>30 Minuten einen Beat bauen. Danach 60 Minuten am Projekt aus Woche 45 weiterarbeiten.</p></div><a class="week-open" href="woche46.html">Woche 46 öffnen</a></article>
@@ -83,6 +83,32 @@
           <a class="week-open" href="#woche-38">Woche anzeigen</a>
         </article>
       </div>
+    </section>
+
+    <section class="view week49-overview" data-view="woche-49" hidden aria-labelledby="week49-title">
+      <a class="back-link" href="#wochen">← Zur Wochenübersicht</a>
+      <div class="week49-spread">
+        <div class="week49-intro">
+          <p class="page-kicker">Woche 49 · 90 Minuten · Word-App</p>
+          <h1 class="page-title" id="week49-title">Text und Bild gestalten</h1>
+          <p class="page-lead">Ihr Ziel ist ein Informationsblatt auf einer A4-Seite. Gliedern Sie den Text und lassen Sie ihn seitlich um ein Bild laufen.</p>
+          <a class="button primary" data-word49-next href="woche49.html#thema">Thema und Startdatei wählen</a>
+          <p class="week49-account-progress" data-word49-progress hidden></p>
+        </div>
+        <figure class="week49-preview">
+          <a href="assets/week49/materials/Beispiel_Ergebnis.png" target="_blank" rel="noopener" aria-label="Beispielseite vergrössern (öffnet ein neues Fenster)">
+            <img src="assets/week49/materials/Beispiel_Ergebnis.png" width="1414" height="2000" loading="lazy" alt="Beispielblatt mit Titel, Zwischenüberschriften, Liste und Text neben dem Smartphonefoto">
+            <span>Beispiel vergrössern</span>
+          </a>
+          <figcaption>So kann Ihre fertige Seite aussehen.</figcaption>
+        </figure>
+      </div>
+      <h2 class="week49-route-title">Ihr Weg durch die Werkstatt</h2>
+      <ol class="week49-portal-route">
+        <li><span>1</span><div><a href="woche49.html#P1">Datei und Text gestalten</a><p>P1–P4 · Speichern, Absätze gliedern und Überschriften formatieren.</p></div></li>
+        <li><span>2</span><div><a href="woche49.html#P5">Das Bild einfügen</a><p>P5–P6 · Grösse und Textumbruch einstellen.</p><a class="week49-choice-link" href="woche49.html#wahl">Bei Zeit eine Wahlaufgabe lösen</a></div></li>
+        <li><span>3</span><div><a href="woche49.html#P7">Ergebnis prüfen und abgeben</a><p>P7 · Einen Satz einfügen. Wandert das Bild mit? Dann die Word-Datei in Teams abgeben.</p></div></li>
+      </ol>
     </section>
 
     <section class="view" data-view="woche-37" hidden aria-labelledby="week37-title">

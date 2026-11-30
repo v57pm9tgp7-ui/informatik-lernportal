@@ -95,3 +95,99 @@ html.portal-large{font-size:125%}
 /* Woche 42: Orientierung, Pflichtabschluss, Wahlbereich und bewusster Projektstart. */
 .week42-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:1.5rem 0}.week42-route li{display:flex;gap:1rem;background:#fff;border:1px solid #bfd3df;border-radius:16px;padding:1.2rem}.week42-route li>span{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:#103d58;color:white;font-weight:800}.week42-route strong{font-size:1.1rem}.week42-route p{margin:.6rem 0 0;line-height:1.55;color:#375668}.week42-route li:nth-child(2){background:#fff9eb}.week42-route li:nth-child(3){background:#edf7f1}.week42-next{border-left:6px solid #0c7c91;background:#eef8fb}.week42-section,.week42-next{margin:1.4rem 0;padding:1.6rem}.week42-section h2,.week42-next h2{font-size:1.65rem;line-height:1.25;margin:.35rem 0 1rem}.week42-section p,.week42-next p{line-height:1.65;max-width:90ch}.week42-small{font-size:1rem;color:#426172}.week42-instructions{padding-left:1.5rem;max-width:90ch}.week42-instructions li{padding-left:.4rem;margin:1rem 0;line-height:1.7}.week42-group{margin:.8rem 0;background:#fff;border:1px solid #bdd0dd;border-radius:12px;overflow:hidden}.week42-group>summary{display:flex;justify-content:space-between;gap:1rem;cursor:pointer;padding:1.1rem;font-weight:750;list-style:revert}.week42-group>summary:before{content:'▸';color:#0d637e}.week42-group[open]>summary:before{content:'▾'}.week42-group>summary span{margin-left:auto;color:#426172;font-weight:600}.week42-group .home-task-list{padding:.3rem .8rem .8rem}.week42-group .home-task-row{min-height:58px}.week42-empty{padding:1rem;border:1px solid #c8d9e2;border-radius:12px;margin:.7rem 0}.week42-project{border-top:5px solid #2b8062}.week42-talk{padding:1.2rem;border-radius:12px;background:#edf7f1;border:1px solid #b8d7c8}.week42-talk p{margin-bottom:0}.week42-section>details>summary{font-size:1.05rem;font-weight:700;cursor:pointer;padding:.8rem 0}.week-progress-box small{display:block;margin-top:.7rem}
 @media(max-width:900px){.week42-route{grid-template-columns:1fr}.week42-route li{padding:1rem}.week42-section,.week42-next{padding:1.1rem}.week42-group>summary{flex-wrap:wrap}.week42-group>summary span{font-size:1rem}.week42-group .home-task-list{padding:.2rem .3rem .5rem}}
+
+.hero-week a.week49-home-overview {
+  background: transparent;
+  color: #fff;
+  min-height: 44px;
+  padding: .55rem .3rem;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.week49-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+}
+.week49-intro { align-self: center; padding: clamp(1.4rem, 5vw, 3.8rem); }
+.week49-intro .page-title { max-width: 13ch; }
+.week49-intro .page-lead { max-width: 34em; margin: 1.2rem 0 1.6rem; }
+.week49-account-progress { color: var(--ink-soft); margin: .65rem 0 0; }
+.week49-preview {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .9rem;
+  margin: 0;
+  padding: 1.65rem 1rem;
+  background: #dbece8;
+}
+.week49-preview a {
+  position: relative;
+  display: block;
+  width: min(100%, 11.5rem);
+  min-height: 44px;
+  box-shadow: 0 5px 18px #10372c29;
+  color: #fff;
+}
+.week49-preview img { width: 100%; height: auto; display: block; }
+.week49-preview a > span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: .4rem .5rem;
+  background: #174b46;
+  font-size: .9rem;
+  text-align: center;
+  font-weight: 700;
+}
+.week49-preview figcaption { margin: 0; color: #21453f; font-size: 1rem; text-align: center; }
+.week49-route-title { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 1.7rem 0 .65rem; }
+.week49-portal-route {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.week49-portal-route li {
+  display: grid;
+  align-content: start;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .8rem;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid #38747d;
+  border-radius: .85rem;
+  background: #fff;
+}
+.week49-portal-route li:nth-child(2) { border-top-color: #a16b19; }
+.week49-portal-route li:nth-child(3) { border-top-color: #317554; }
+.week49-portal-route li > span {
+  display: grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e0eef1;
+  color: var(--navy);
+  font-weight: bold;
+}
+.week49-portal-route li:nth-child(2) > span { background: #faebcc; }
+.week49-portal-route li:nth-child(3) > span { background: #d9eee0; }
+.week49-portal-route a { color: var(--navy); text-underline-offset: .2em; font-weight: 750; }
+.week49-portal-route p { margin: .45rem 0; color: var(--ink-soft); }
+.week49-portal-route .week49-choice-link { display: inline-block; font-weight: 500; }
+@media (max-width: 850px) {
+  .week49-portal-route { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .week49-spread { grid-template-columns: 1fr; }
+  .week49-preview { grid-template-columns: minmax(6rem, 7.5rem) minmax(0, 1fr); align-items: center; padding: 1.2rem; }
+  .week49-preview a > span { font-size: .85rem; }
+}

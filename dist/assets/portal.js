@@ -12,7 +12,7 @@
       [1,'OneDrive fürs Scannen vorbereiten',1],[2,'Eine Seite als PDF scannen',2],[3,'Eine Packliste gut lesbar scannen',3],[4,'Mehrere Seiten in eine PDF bringen',4],[5,'Den Scan am Notebook wiederfinden',5],[7,'Infos übernehmen, ohne alles abzutippen',6],[6,'Einen Aushang sichern',7],[8,'Einen Mini-Comic als PDF machen',8]
     ],nextHref:'#woche-42',nextLabel:'Nächster Schritt in Woche 42'}
   };
-  const views=['start','wochen','woche-37','woche-38','woche-42','scan-guide','training','fortschritt'];
+  const views=['start','wochen','woche-37','woche-38','woche-42','woche-49','scan-guide','training','fortschritt'];
   const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>[...r.querySelectorAll(s)];
   function read(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
   function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
@@ -107,6 +107,20 @@
       if(link)link.href=moduleHref(id,s);
     });
   }
+  function updateWordWeek(){
+    const link=$('[data-word49-next]'), progress=$('[data-word49-progress]');
+    if(!link || !progress) return;
+    const account = String(read('mediainfolab_student_access_v1')?.email || 'guest').toLowerCase();
+    const saved = read('mediainfolab_word49_v1:' + account);
+    const steps = ['P1','P2','P3','P4','P5','P6','P7'];
+    const done = steps.filter(id => saved?.checks?.[id] === true);
+    const next = steps.find(id => !done.includes(id));
+    const hasTheme = /^[A-E]$/.test(saved?.theme || '');
+    link.href = 'woche49.html#' + (!hasTheme ? 'thema' : next || 'abgabe');
+    link.textContent = !hasTheme ? 'Thema und Startdatei wählen' : next ? 'Weiter mit ' + next : 'Zur Teams-Abgabe';
+    progress.hidden = !hasTheme && !done.length;
+    progress.textContent = done.length + ' von 7 Pflichtschritten selbst geprüft.';
+  }
   function updateDashboard(){
     const s=stats();Object.entries(s).forEach(([id,value])=>updateModule(id,value));
     updateHomeOverview(s);
@@ -123,12 +137,13 @@
     const weekDone=s.digipen.done+s.scan.done,weekTotal=11;$$('[data-week-progress]').forEach(el=>el.textContent=`${weekDone} von ${weekTotal} Pflichtaufträgen`);$$('[data-week-percent]').forEach(el=>el.textContent=Math.round(weekDone/weekTotal*100)+'%');
     $$('[data-week37-progress]').forEach(el=>el.textContent=`${s.onenote.done} von ${s.onenote.total} Aufträgen`);$$('[data-week37-percent]').forEach(el=>el.textContent=percent(s.onenote)+'%');
     updateWeek42(s);
+    updateWordWeek();
   }
   function currentView(){const hash=location.hash.replace('#','');return views.includes(hash)?hash:'start'}
   function showView(){
     const view=currentView();$$('[data-view]').forEach(el=>{const active=el.dataset.view===view;el.hidden=!active;el.classList.toggle('is-active',active)});
     const navView=view.startsWith('woche-')?'wochen':view;$$('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===navView?'page':'false'));
-    document.title=(view==='start'?'Informatik · Herr Marti':({wochen:'Wochen','woche-37':'Woche 37','woche-38':'Woche 38','woche-42':'Woche 42','scan-guide':'Scan-Guide',training:'Training',fortschritt:'Fortschritt'}[view]+' · Informatik'));
+    document.title=(view==='start'?'Informatik · Herr Marti':({wochen:'Wochen','woche-37':'Woche 37','woche-38':'Woche 38','woche-42':'Woche 42','woche-49':'Woche 49','scan-guide':'Scan-Guide',training:'Training',fortschritt:'Fortschritt'}[view]+' · Informatik'));
     const y=Number(sessionStorage.getItem('portalScroll:'+view)||0);requestAnimationFrame(()=>scrollTo(0,y));
     const menu=$('.mobile-nav');if(menu)menu.open=false;
   }
