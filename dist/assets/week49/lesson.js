@@ -54,6 +54,8 @@
     all('[data-step-link]').forEach(link => { link.dataset.complete = String(state.checks[link.dataset.stepLink] === true); });
     const complete = all('[data-final-check]').every(box => box.checked);
     byId('final-status').textContent = complete ? 'Schlusskontrolle vollständig. Prüfen Sie die Abgabebestätigung in Teams.' : 'Setzen Sie jedes Häkchen nach der Kontrolle in Word.';
+    const nextLabel = find('[data-next-label]');
+    if (nextLabel) nextLabel.textContent = state.checks['teams-confirmed'] === true ? 'Pflichtteil abgeschlossen' : 'Teams zeigt «Abgegeben»?';
     window.Word49Board.refresh(state);
   }
   function renderTheme() {
@@ -65,11 +67,42 @@
     });
     all('[data-theme-material]').forEach(material => { material.hidden = material.dataset.themeMaterial !== state.theme; });
     byId('selected-materials').hidden = !state.theme;
+    all('[data-guide-empty]').forEach(hint => { hint.hidden = Boolean(state.theme); });
+    all('[data-guide-for]').forEach(panel => { panel.hidden = panel.dataset.guideFor !== state.theme; });
+    all('[data-guide-theme]').forEach(select => { select.value = state.theme; });
+
   }
   themeButtons.forEach(button => button.addEventListener('click', () => {
     save({theme: button.dataset.chooseTheme}); renderTheme(); refreshProgress();
     if (location.hash !== '#selected-materials') location.hash = 'selected-materials';
     else moveTo(byId('selected-materials'), byId('selected-heading'));
+  }));
+  all('[data-guide-theme]').forEach(select => select.addEventListener('change', () => {
+    save({theme: select.value}); renderTheme(); refreshProgress();
+  }));
+  // Keep source and licence links when pasting the credit into desktop Word.
+  all('[data-copy-credit]').forEach(button => button.addEventListener('click', async () => {
+    const credit = byId(button.dataset.copyCredit);
+    const status = find('[role="status"]', button.parentElement);
+    const links = all('a', credit).map(link => link.href);
+    const plain = credit.textContent + (links.length ? ' ' + links.join(' · ') : '');
+    try {
+      if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') throw new Error('manual copy');
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([credit.outerHTML], {type: 'text/html'}),
+        'text/plain': new Blob([plain], {type: 'text/plain'})
+      })]);
+      status.textContent = 'Kopiert. In Word am Ende mit ctrl + V einfügen.';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(credit);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch { /* Keep selection for manual copy. */ }
+      status.textContent = copied ? 'Kopiert. In Word am Ende mit ctrl + V einfügen.' : 'Die Zeile ist markiert. Drücken Sie ctrl + C, dann in Word ctrl + V.';
+    }
   }));
   function renderMode() {
     const guided = state.mode === 'begleitet';
@@ -192,7 +225,7 @@
   }));
   const zoom = byId('zoom49');
   if (typeof zoom.showModal === 'function') {
-    all('.wc49-figure a,.wc49-shot a,.help49 a:has(>img),.cx-task a:has(>img)').forEach(link => {
+    all('.g49-shot a,.wc49-figure a,.wc49-shot a,.help49 a:has(>img),.cx-task a:has(>img)').forEach(link => {
       const model = link.closest('figure') || link;
       const image = find('img', model);
       if (!image) return;

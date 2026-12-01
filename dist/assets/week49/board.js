@@ -6,12 +6,12 @@
     {
       kind: 'required', name: 'Pflichtaufgaben', help: 'P1 bis P7 bearbeiten und die Word-Datei bis 12.05 Uhr in Teams abgeben.',
       tasks: [
-        ['P1', 'Eigene Arbeitskopie speichern'],
+        ['P1', 'Dateien in OneDrive hochladen'],
         ['P2', 'Wichtige Wörter hervorheben'],
         ['P3', 'Absätze und Liste ordnen'],
         ['P4', 'Überschriften formatieren'],
-        ['P5', 'Bild einfügen und verkleinern'],
-        ['P6', 'Text um das Bild fliessen lassen'],
+        ['P5', 'Bild und Bildnachweis einfügen'],
+        ['P6', 'Zwei Bildumbrüche vergleichen'],
         ['P7', 'Datei testen und in Teams abgeben']
       ]
     },
@@ -46,11 +46,12 @@
   }
 
   function nextAction(state) {
-    if (state.checks?.['folder-ready'] !== true) return ['ordner', 'Wochenordner vorbereiten'];
-    if (!/^[A-E]$/.test(state.theme || '')) return ['thema', 'Thema und Startdatei wählen'];
-    const next = groups[0].tasks.find(([id]) => taskStatus(state, id) !== 'checked');
-    if (next) return [next[0], 'Weiter mit ' + next[0]];
-    if (state.checks?.['teams-confirmed'] !== true) return ['abgabe', 'Zur Teams-Abgabe'];
+    if (state.checks?.['teams-confirmed'] !== true) {
+      if (state.checks?.['folder-ready'] !== true) return ['ordner', 'Wochenordner vorbereiten'];
+      if (!/^[A-E]$/.test(state.theme || '')) return ['thema', 'Thema und Startdatei wählen'];
+      const next = groups[0].tasks.find(([id]) => taskStatus(state, id) !== 'checked');
+      return next ? [next[0], 'Weiter mit ' + next[0]] : ['abgabe', 'Zur Teams-Abgabe'];
+    }
     if (groups[1].tasks.some(([id]) => taskStatus(state, id) === 'checked')) return ['auftraege', 'Meinen Arbeitsstand ansehen'];
     const started = groups[1].tasks.find(([id]) => taskStatus(state, id) === 'started');
     if (started) return [started[0], 'Wahlaufgabe ' + started[0] + ' fortsetzen'];

@@ -1,21 +1,19 @@
 [
   {
     "id": "P1",
-    "title": "Öffnen, speichern, rückgängig machen",
+    "title": "Dateien hochladen, umbenennen und in Word öffnen",
     "time": "8 Min.",
-    "goal": "Sie finden Ihre eigene DOCX und Ihr Bild im Wochenordner des Schul-OneDrive und arbeiten in Word für Windows.",
+    "goal": "Ihre Dateien liegen in Ihrem eigenen Schul-OneDrive. Sie bearbeiten die benannte Cloud-Datei in der Word-App.",
     "steps": [
-      "Bereiten Sie <a href=\"#ordner\">Ihren Wochenordner</a> vor. Laden Sie bei <a href=\"#thema\">Ihrem Thema</a> die Startdatei und ein Bild herunter. Bei Thema E verwenden Sie Ihr eigenes Bild.",
-      "Kopieren Sie die DOCX und das Bild aus <strong>Downloads</strong> in <strong>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</strong>. Liegen die Dateien bereits dort, öffnen Sie den Wochenordner.",
-      "Klicken Sie die DOCX einmal an und drücken Sie <kbd>F2</kbd>. Ersetzen Sie den markierten Namen durch <b>Word_KW49_Nachname_Vorname</b> mit Ihrem Namen. Lassen Sie die Dateiendung unverändert und bestätigen Sie mit <kbd>Enter</kbd>.",
-      "Klicken Sie im Wochenordner mit der rechten Maustaste auf Ihre Datei und wählen Sie <b>Öffnen mit › Word</b>. Die Anleitungen zu Bildposition, Absatz und Formatvorlagen zeigen die Windows-App.",
-      "Tippen Sie hinter ein Wort ein X. Drücken Sie <kbd>ctrl + Z</kbd>. Das X verschwindet. Drücken Sie <kbd>ctrl + S</kbd>."
+      "Öffnen Sie auf <b>microsoft365.com</b> Ihr Schul-OneDrive. Gehen Sie in den Ordner <b>Woche 49</b>.",
+      "Laden Sie die Dateien hoch. Benennen Sie die DOCX <b>in OneDrive</b> um und öffnen Sie diese in der <b>Word-App</b>.",
+      "Probieren Sie <kbd>ctrl + Z</kbd> aus. Damit nehmen Sie die letzte Änderung zurück."
     ],
     "check": "Meine DOCX und das Bild liegen in «Woche 49» im eigenen Schul-OneDrive. Ich arbeite in der Word-App und habe Rückgängig ausprobiert.",
     "help": [
       {
         "title": "Die Datei ist im Browser geöffnet.",
-        "html": "<p>Schliessen Sie die Browser-Vorschau. Prüfen Sie mit <kbd>ctrl + J</kbd>, ob die DOCX heruntergeladen ist. Falls sie fehlt, wechseln Sie zur <a href=\"#selected-materials\">Materialauswahl</a>. Klicken Sie mit der rechten Maustaste auf «Startdatei herunterladen» und wählen Sie «Link speichern unter …» oder «Verknüpfung speichern unter …». Behalten Sie die Endung .docx.</p><p>Öffnen Sie die benannte Kopie im Wochenordner mit Rechtsklick und <strong>Öffnen mit › Word</strong>. Fehlt Word, öffnen Sie das Windows-Startmenü und suchen Sie «Word». Holen Sie Herrn Marti, falls die App fehlt.</p>"
+        "html": "<p>Wechseln Sie zum OneDrive-Tab. Öffnen Sie bei der benannten DOCX das Menü <b>… › Öffnen › In App öffnen</b> und bestätigen Sie die Rückfrage des Browsers. Nur das eigene Word-Fenster enthält die hier gezeigten Desktop-Befehle. Fehlt die Auswahl, prüfen Sie Ihr Schulkonto und zeigen Sie Herrn Marti das Menü.</p>"
       },
       {
         "title": "Ich finde meine heruntergeladenen Dateien nicht.",
@@ -23,11 +21,15 @@
       },
       {
         "title": "Mein Schul-OneDrive fehlt oder ich finde «Woche 49» nicht.",
-        "html": "<p>Der Speicherort lautet <b>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</b>. Die <a href=\"#ordner\">bebilderte Ordneranleitung</a> zeigt die einzelnen Ebenen. Fehlt das Schulkonto im Datei-Explorer, öffnen Sie den <a href=\"#ordner-online\">Weg über OneDrive online</a>.</p>"
+        "html": "<p>Wählen Sie im OneDrive Ihres Schulkontos <b>Meine Dateien</b>. Die <a href=\"#ordner\">Ordneranleitung</a> führt Sie über Informatik und Textverarbeitung in den Wochenordner. Kehren Sie von dort mit «Zurück zu P1» hierher zurück.</p>"
       },
       {
         "title": "Word und Anleitung nebeneinander anzeigen",
         "html": "<p>Öffnen Sie Word und drücken Sie <kbd>Windows + Pfeil rechts</kbd>. Wählen Sie für die linke Hälfte das Browserfenster mit dieser Anleitung. Sie können auch mit <kbd>Alt + Tab</kbd> zwischen beiden Fenstern wechseln. Bei einem schmalen Word-Fenster sind einige Menügruppen eingeklappt.</p>"
+      },
+      {
+        "title": "Automatisches Speichern ist aus oder grau.",
+        "html": "<p>Prüfen Sie, ob Sie die benannte Datei über OneDrive im Browser geöffnet haben. Eine gleichnamige lokale Kopie in Downloads wird separat bearbeitet. Öffnen Sie im Wochenordner bei der richtigen DOCX <b>… › Öffnen › In App öffnen</b>. Schalten Sie oben links <b>Automatisches Speichern</b> ein. Bleibt der Schalter grau oder erscheint ein Speicherfehler, lassen Sie das Fenster offen und zeigen Sie es Herrn Marti.</p>"
       }
     ]
   },
@@ -35,14 +37,11 @@
     "id": "P2",
     "title": "Schrift und Hervorhebungen",
     "time": "8 Min.",
-    "goal": "Sie markieren gezielt und gestalten Text gut lesbar.",
+    "goal": "Der Fliesstext steht in Aptos 11. Zwei wichtige Stellen fallen beim Überfliegen auf.",
     "steps": [
-      "Klicken Sie in den Text. Drücken Sie <kbd>ctrl + A</kbd>, um alles zu markieren. Wählen Sie unter <strong>Start → Schriftart</strong> die Schrift <strong>Aptos</strong> und die Grösse <strong>11</strong>. Klicken Sie anschliessend in den Text, um die Markierung aufzuheben.",
-      "Markieren Sie einen einzelnen Satz mit der Maus. Wählen Sie probeweise <strong>Schriftgrösse 16</strong>. Vergleichen Sie die Wirkung und stellen Sie diesen Satz anschliessend wieder auf <strong>11</strong>.",
-      "Markieren Sie ein wichtiges Wort durch einen Doppelklick. Klicken Sie unter <strong>Start</strong> auf <strong>F</strong> für fett. Markieren Sie noch eine zweite wichtige Stelle und machen Sie auch diese fett.",
-      "Markieren Sie ein anderes Wort. Klicken Sie auf <strong>K</strong> für kursiv, betrachten Sie die Veränderung und klicken Sie nochmals auf <strong>K</strong>. Probieren Sie danach <strong>U</strong> für unterstrichen auf dieselbe Weise aus. Am Ende sind diese beiden Probeformatierungen wieder ausgeschaltet.",
-      "Probieren Sie beim markierten Wort die <strong>Schriftfarbe</strong> aus: das A mit dem farbigen Strich. Stellen Sie danach wieder <strong>Automatisch</strong> ein. Probieren Sie auch die <strong>Texthervorhebungsfarbe</strong> aus: das Textmarker-Symbol. Entfernen Sie die Markierung danach mit <strong>Keine Farbe</strong>.",
-      "Prüfen Sie den ganzen Text: Der Fliesstext hat eine einheitliche Schrift und Grösse. Zwei wichtige Wörter oder kurze Wortgruppen sind fett. Für eine spätere Überschrift dürfen Sie eine gut lesbare Akzentfarbe verwenden. Speichern Sie mit <kbd>ctrl + S</kbd>."
+      "Markieren Sie alles mit <kbd>ctrl + A</kbd>. Stellen Sie <b>Aptos</b> und <b>11</b> ein.",
+      "Markieren Sie zwei Schlüsselwörter nacheinander. Machen Sie jedes mit <b>F</b> fett.",
+      "Probieren Sie Grösse, Kursivschrift, Unterstreichen und Farben an einer dritten Stelle aus. Nehmen Sie jeden Versuch zurück."
     ],
     "check": "Ich kann Text gezielt markieren und formatieren. Mein Fliesstext ist einheitlich; die Hervorhebungen helfen beim Lesen.",
     "help": [
@@ -71,14 +70,11 @@
     "id": "P3",
     "title": "Absätze, Abstände und Listen",
     "time": "10 Min.",
-    "goal": "Sie schaffen eine klare Gliederung, die auch bei Änderungen bestehen bleibt.",
+    "goal": "Die Absätze sind gut getrennt. Zusammengehörende Einträge bilden eine echte Word-Liste.",
     "steps": [
-      "Klicken Sie in den Text und drücken Sie <kbd>ctrl + A</kbd>. Öffnen Sie <strong>Start → Absatz</strong>. Wählen Sie <strong>Linksbündig</strong>; das Symbol zeigt Zeilen mit einer geraden linken Kante.",
-      "Öffnen Sie in der Gruppe <strong>Absatz</strong> den kleinen Pfeil unten rechts. Im Fenster <strong>Absatz</strong> wählen Sie unter <strong>Einzüge und Abstände</strong>: <strong>Zeilenabstand: 1,5 Zeilen</strong>, <strong>Abstand vor: 0 Pt.</strong> und <strong>nach: 6 Pt.</strong>. Falls vorhanden, entfernen Sie das Häkchen bei <strong>Keinen Abstand zwischen Absätzen gleicher Formatierung einfügen</strong>. Bestätigen Sie mit <strong>OK</strong>.",
-      "Heben Sie die Markierung auf. Suchen Sie die kurzen Zeilen, die im Text zu einer Liste gehören. Markieren Sie <strong>nur diese Zeilen</strong>, ohne die Überschrift und ohne den folgenden Absatz.",
-      "Wählen Sie unter <strong>Start → Absatz</strong> entweder <strong>Aufzählungszeichen</strong> für eine Sammlung oder <strong>Nummerierung</strong> für eine feste Reihenfolge. Verwenden Sie zum Beispiel Punkte für eine Packliste und Zahlen für Arbeitsschritte.",
-      "Schalten Sie unter <strong>Start → Absatz</strong> das Zeichen <strong>¶</strong> ein. Es zeigt Absatzenden; kleine Punkte zeigen Leerzeichen. Entfernen Sie überflüssige leere Absätze und lange Reihen von Leerzeichen. Die Abstände haben Sie bereits über die Absatzeinstellungen festgelegt.",
-      "Schalten Sie <strong>¶</strong> wieder aus. Prüfen Sie die Lesbarkeit und speichern Sie. Titel und Zwischenüberschriften gestalten Sie gleich im nächsten Schritt."
+      "Markieren Sie alles. Wählen Sie <b>linksbündig</b>, <b>1,5 Zeilen</b>, <b>0 Pt. vor</b> und <b>6 Pt. nach</b>.",
+      "Markieren Sie die Zeilen aus dem Bild zu <b>Ihrem Thema</b>. Machen Sie daraus eine echte Word-Liste.",
+      "Blenden Sie <b>¶</b> ein. Entfernen Sie überzählige Leerabsätze und Leerzeichen. Blenden Sie <b>¶</b> wieder aus."
     ],
     "check": "Mein Text ist linksbündig, hat passende Abstände und mindestens eine echte Word-Liste. Ich brauche keine Leerzeichenketten oder Leerabsätze für das Layout.",
     "help": [
@@ -107,34 +103,31 @@
     "id": "P4",
     "title": "Titel und Überschriften mit Formatvorlagen",
     "time": "7 Min.",
-    "goal": "Sie verwenden für gleiche Textteile dieselbe Formatvorlage.",
+    "goal": "Word erkennt den Titel und zwei gleichrangige Zwischenüberschriften.",
     "steps": [
-      "Markieren Sie den <strong>Dokumenttitel in der ersten Zeile</strong>. Öffnen Sie <strong>Start → Formatvorlagen</strong> und wählen Sie <strong>Titel</strong>.",
-      "Markieren Sie die <strong>erste Zwischenüberschrift</strong>. Wählen Sie unter <strong>Start → Formatvorlagen</strong> die Vorlage <strong>Überschrift 1</strong>.",
-      "Wenden Sie auf die <strong>zweite Zwischenüberschrift</strong> ebenfalls <strong>Überschrift 1</strong> an. Beide Überschriften sollen nun gleich gestaltet sein.",
-      "Klicken Sie nacheinander in die beiden Zwischenüberschriften. Kontrollieren Sie im Bereich <strong>Formatvorlagen</strong>, dass jeweils <strong>Überschrift 1</strong> ausgewählt ist.",
-      "Betrachten Sie die Seite: Der Titel fällt zuerst auf, danach die zwei Zwischenüberschriften. Der normale Text bleibt gut lesbar. Speichern Sie mit <kbd>ctrl + S</kbd>."
+      "Klicken Sie in den Dokumenttitel. Wählen Sie die Formatvorlage <b>Titel</b>.",
+      "Klicken Sie in jede der beiden Zwischenüberschriften. Wählen Sie jeweils die Formatvorlage <b>Überschrift</b>."
     ],
-    "check": "Mein Titel verwendet «Titel». Beide Zwischenüberschriften verwenden «Überschrift 1» und sehen einheitlich aus.",
+    "check": "Mein Titel verwendet «Titel». Beide Zwischenüberschriften verwenden «Überschrift» und sehen einheitlich aus.",
     "help": [
       {
-        "title": "Ich sehe Titel oder Überschrift 1 nicht.",
-        "html": "<p>Klicken Sie zuerst auf die Gruppe <strong>Formatvorlagen</strong>. Öffnen Sie danach den Katalog mit dem kleinen Pfeil <strong>Weitere</strong>. In einer breiteren Fensteransicht sind mehr Vorlagen direkt sichtbar. Lassen Sie den Mauszeiger auf einer Vorlage stehen, um ihren Namen zu lesen.</p><p><a href=\"https://support.microsoft.com/de-de/word/add-a-heading-in-a-word-document\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft-Hilfe: Überschriften verwenden</a></p>"
+        "title": "Ich sehe Titel oder Überschrift nicht.",
+        "html": "<p>Die Wochenvorlagen enthalten die Formatvorlage <b>Überschrift</b>. Öffnen Sie den Katalog mit <b>Weitere</b>. Falls Sie mit einer früher heruntergeladenen Datei arbeiten und «Überschrift» fehlt, öffnen Sie den Formatvorlagenbereich (kleiner Pfeil unten rechts). Wählen Sie <b>Neue Formatvorlage</b>. Geben Sie als Namen <b>Überschrift</b> ein, wählen Sie als Typ <b>Absatz</b> und als Grundlage die vorhandene erste Überschriftenebene. Aktivieren Sie <b>Zur Formatvorlagengalerie hinzufügen</b> und bestätigen Sie mit <b>OK</b>. Ihre bisherige Arbeit bleibt erhalten.</p>"
       },
       {
         "title": "Warum reicht es nicht, eine Überschrift nur grösser zu machen?",
-        "html": "<p>Eine Formatvorlage verbindet Aussehen und Aufgabe des Textes. Word erkennt dadurch: Das ist eine Überschrift. Das hilft später beim Navigieren, bei längeren Arbeiten und beim Inhaltsverzeichnis. Für dieses Dokument genügen <strong>Titel</strong> und <strong>Überschrift 1</strong>.</p>"
+        "html": "<p>Eine Formatvorlage verbindet Aussehen und Aufgabe des Textes. Word erkennt dadurch: Das ist eine Überschrift. Das hilft später beim Navigieren, bei längeren Arbeiten und beim Inhaltsverzeichnis. Für dieses Dokument genügen <strong>Titel</strong> und <strong>Überschrift</strong>.</p>"
       },
       {
         "title": "Meine beiden Überschriften sehen trotzdem unterschiedlich aus.",
-        "html": "<p>Markieren Sie die abweichende Überschrift. Drücken Sie <kbd>ctrl + Leertaste</kbd>, um direkte Schriftformatierungen zu entfernen. Wählen Sie anschliessend nochmals <strong>Überschrift 1</strong>. Prüfen Sie auch, dass die Überschrift einen eigenen Absatz bildet.</p>"
+        "html": "<p>Markieren Sie die abweichende Überschrift. Drücken Sie <kbd>ctrl + Leertaste</kbd>, um direkte Schriftformatierungen zu entfernen. Wählen Sie anschliessend nochmals <strong>Überschrift</strong>. Prüfen Sie auch, dass die Überschrift einen eigenen Absatz bildet.</p>"
       }
     ],
     "video": {
       "id": "R3ppDk0R69M",
       "start": 15,
       "end": 109,
-      "label": "Überschriften zuweisen · 1:34 Min.",
+      "label": "Formatvorlagen öffnen und anwenden · Beispiel im Video",
       "source": "Büro-Kaizen · Überschriften in Word · Ausschnitt 00:15–01:49"
     }
   },
@@ -142,14 +135,11 @@
     "id": "P5",
     "title": "Ein Bild einfügen und passend verkleinern",
     "time": "8 Min.",
-    "goal": "Sie fügen eine Bilddatei ein und erhalten dabei ihre richtigen Proportionen.",
+    "goal": "Ihr Foto ist unverzerrt, etwa 5–6 cm breit und trägt einen Bildnachweis.",
     "steps": [
-      "Nehmen Sie das Bild, das Sie bei Ihrem Thema heruntergeladen haben. Falls es noch fehlt, holen Sie es oben bei der Themenauswahl. Bei <strong>Thema E</strong> verwenden Sie Ihr bereits vorhandenes eigenes oder freigegebenes Bild.",
-      "Klicken Sie in Word <strong>direkt vor das erste Wort des ersten normalen Absatzes unter der zweiten Zwischenüberschrift</strong>. Dort soll das Bild zum Text gehören.",
-      "Wählen Sie <strong>Einfügen › Bilder › Dieses Gerät</strong>. Öffnen Sie Ihren Ordner <b>Woche 49</b> im Schul-OneDrive, wählen Sie das Foto und klicken Sie auf <b>Einfügen</b>. Bei der Ablage über OneDrive online verwenden Sie das Bild aus Downloads.",
-      "Klicken Sie einmal auf das eingefügte Bild. Verkleinern Sie es an einem <strong>Eckpunkt</strong>, bis es ungefähr ein Drittel der Textbreite einnimmt. Ziehen Sie nicht an einem seitlichen Punkt: Das Bild soll seine Form behalten.",
-      "Für eine genaue Grösse öffnen Sie bei ausgewähltem Bild <strong>Bildformat → Grösse</strong>. Stellen Sie die <strong>Breite auf etwa 5,5 cm</strong>; das Seitenverhältnis soll gesperrt bleiben. Die Höhe passt sich dann dazu an.",
-      "Prüfen Sie, dass das Motiv weder gestaucht noch in die Länge gezogen ist. Übernehmen Sie den kurzen <strong>Bildnachweis</strong> von der Bildkarte an das Ende Ihres Dokuments. Bei <strong>Thema E</strong> schreiben Sie bei einem eigenen Bild «Bild: eigene Aufnahme»; bei einem fremden Bild nennen Sie Urheber, Quelle und Lizenz. Die endgültige Bildposition richten Sie in P6 ein."
+      "Klicken Sie unter der zweiten Zwischenüberschrift direkt vor das erste Wort des normalen Textes. Fügen Sie das Foto ein.",
+      "Ziehen Sie an einer <b>Ecke</b> des Bildes. Stellen Sie seine Breite auf etwa <b>5,5 cm</b> ein.",
+      "Schreiben Sie unter den letzten Textabsatz, <b>von wem Ihr Foto stammt</b>. Den passenden Bildnachweis finden Sie gleich hier."
     ],
     "check": "Mein Bild ist eingefügt, ungefähr 5–6 cm breit und unverzerrt. Der Bildnachweis steht im Dokument.",
     "help": [
@@ -169,16 +159,13 @@
   },
   {
     "id": "P6",
-    "title": "Textumbruch und Mitbewegen",
-    "time": "12 Min.",
-    "goal": "Text fliesst lesbar am Bild vorbei. Das Bild bleibt bei seinem Textabschnitt.",
+    "title": "Zwei Bilder – zwei Textumbrüche",
+    "time": "10–12 Min.",
+    "goal": "Im Übungsblatt bleiben zwei Bilder zum Vergleichen sichtbar. Auf Ihrem Infoblatt steht Ihr Foto rechts neben dem Text.",
     "steps": [
-      "Klicken Sie auf das Bild und danach auf das kleine Symbol <strong>Layoutoptionen</strong> direkt neben dem Bild. Wählen Sie zuerst <strong>Mit Text in Zeile</strong>. Betrachten Sie, welchen Platz das Bild im Absatz einnimmt.",
-      "Öffnen Sie die <strong>Layoutoptionen</strong> erneut und wählen Sie unter <strong>Mit Textumbruch</strong> die Einstellung <strong>Quadrat</strong>. Der Text kann nun neben dem rechteckigen Bild weiterlaufen.",
-      "Wählen Sie im selben Menü <strong>Mit Text verschieben</strong>. Damit kann das Bild zusammen mit dem Absatz nach unten oder oben rücken, wenn sich der Text davor verändert.",
-      "Ziehen Sie das Bild vorsichtig an die <strong>rechte Seite des zugehörigen Absatzes</strong>. Lassen Sie es innerhalb der Seitenränder und ungefähr auf Höhe dieses Absatzes. Ziehen Sie es nicht in einen anderen Abschnitt.",
-      "Klicken Sie neben das Bild und lesen Sie die umgebenden Zeilen. Es darf kein Text verdeckt sein. Die Zeilen neben dem Bild müssen breit genug bleiben. Falls sie sehr schmal sind, verkleinern Sie das Bild etwas.",
-      "Klicken Sie nochmals auf das Bild und kontrollieren Sie: <strong>Quadrat</strong> und <strong>Mit Text verschieben</strong> sind eingestellt. Speichern Sie. In P7 testen Sie das Verhalten mit einem zusätzlichen Absatz."
+      "Öffnen Sie das <b>Übungsblatt «Bildvergleich»</b> in Word. Kopieren Sie das Foto aus Ihrem Infoblatt einmal.",
+      "Im Übungsblatt: Fügen Sie das Foto <b>zweimal</b> ein. Bild A erhält <b>Mit Text in Zeile</b>, Bild B erhält <b>Quadrat</b>.",
+      "Wechseln Sie zu <b>Word_KW49…</b>. Stellen Sie hier Ihr Foto auf <b>Quadrat</b> und <b>Mit Text verschieben</b>."
     ],
     "check": "Mein Bild steht rechts beim passenden Absatz. Text fliesst lesbar daran vorbei. «Quadrat» und «Mit Text verschieben» sind eingestellt.",
     "help": [
@@ -211,14 +198,11 @@
     "id": "P7",
     "title": "Ändern, kontrollieren und abgeben",
     "time": "13 Min. am Schluss",
-    "goal": "Sie prüfen Ihre Datei nach einer Änderung und geben die richtige Version in Teams ab.",
+    "goal": "Bild und Text bleiben zusammen, wenn sich das Dokument ändert. Ihre gespeicherte DOCX ist bereit für Teams.",
     "steps": [
-      "Testen Sie das Mitbewegen: Klicken Sie <strong>vor den ersten Buchstaben der zweiten Zwischenüberschrift</strong> und drücken Sie <kbd>Enter</kbd>. Klicken Sie in den neu entstandenen leeren Absatz darüber. Wählen Sie unter <strong>Start → Formatvorlagen</strong> die Vorlage <strong>Standard</strong>.",
-      "Schreiben Sie dort einen zusätzlichen Satz zum Thema. Beispiele finden Sie in der Hilfe unten. Beobachten Sie: Die zweite Überschrift, ihr Text und das Bild sollten gemeinsam nach unten rücken. Falls das Bild stehen bleibt oder Text verdeckt, korrigieren Sie es mit der Hilfe aus P6.",
-      "Lesen Sie Ihr Dokument von oben nach unten. Prüfen Sie Titel, zwei Zwischenüberschriften, Hervorhebungen, Absätze, Liste, Bild und Bildnachweis. Ihr Blatt soll auf <strong>eine A4-Seite</strong> passen. Den zusätzlichen Testsatz dürfen Sie mitsamt seinem Absatz wieder entfernen, wenn er inhaltlich nicht nötig ist.",
-      "Prüfen Sie die Sprache: Klicken Sie in den Text, drücken Sie <kbd>ctrl + A</kbd> und wählen Sie <strong>Überprüfen → Sprache → Sprache für die Korrekturhilfen festlegen → Deutsch (Schweiz)</strong>. Bestätigen Sie mit <strong>OK</strong>. Lesen Sie Hinweise der Rechtschreibprüfung und entscheiden Sie selbst, ob eine Änderung richtig ist.",
-      "Drücken Sie <kbd>ctrl + S</kbd> und schliessen Sie die DOCX. Bei einer lokalen Ersatzkopie laden Sie jetzt die neueste Fassung in <strong>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</strong> hoch. Prüfen Sie den Namen und die Änderungszeit. Öffnen Sie die Arbeitsdatei nochmals in Word für Windows. Kontrollieren Sie Ihre Änderungen und das Bild.",
-      "Geben Sie die fertige <strong>.docx-Datei in der Teams-Aufgabe «Woche 49 · Word: Text und Bild gestalten»</strong> ab. Folgen Sie den Schritten im Bereich <a href=\"#abgabe\">Abgabe in Teams</a>. Erst der Klick auf <strong>Abgeben</strong> schliesst die Abgabe ab; die Häkchen auf dieser Webseite ersetzen sie nicht."
+      "Fügen Sie vor der zweiten Zwischenüberschrift einen Absatz mit einem Testsatz ein. Beobachten Sie das Bild.",
+      "Prüfen Sie die ganze A4-Seite und die Korrektursprache <b>Deutsch (Schweiz)</b>.",
+      "Warten Sie, bis Word <b>Gespeichert</b> anzeigt. Öffnen Sie Ihre Datei zur Kontrolle nochmals aus OneDrive."
     ],
     "check": "Ich habe die Bildbewegung getestet, die gespeicherte Datei wieder geöffnet und die .docx-Datei in der Teams-Aufgabe mit «Abgeben» eingereicht.",
     "help": [

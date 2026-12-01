@@ -62,14 +62,14 @@ def list_sample(doc, after):
 def heading_sample(doc, after):
     doc.add_paragraph(TOPIC["title"], "Title" if after else "Normal")
     doc.add_paragraph(BLOCKS[0].partition(" Ein Gegenstand")[0])
-    doc.add_paragraph(BLOCKS[1], "Heading 1" if after else "Normal")
+    doc.add_paragraph(BLOCKS[1], "Überschrift" if after else "Normal")
     doc.add_paragraph(BLOCKS[2].partition(". ")[0] + ".")
 
 
 def layout_sample(doc, layout, added):
     if added:
         doc.add_paragraph("Vergleichen Sie mehrere Aufnahmen desselben Motivs.")
-    doc.add_paragraph(BLOCKS[4], "Heading 1")
+    doc.add_paragraph(BLOCKS[4], "Überschrift")
     para = doc.add_paragraph()
     if layout == "inline":
         para.add_run().add_picture(str(PHOTO), width=Cm(5.5))

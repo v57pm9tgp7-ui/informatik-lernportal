@@ -8,7 +8,7 @@ const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.doc
 const documents = [
   'A_Smartphonefotos_Start', 'B_Tagesausflug_Start', 'C_Gericht_Start',
   'D_Zeichnen_Start', 'E_Eigenes_Thema_Start', 'A_Smartphonefotos_Beispiel',
-  'W5_Formatierung_pruefen',
+  'W5_Formatierung_pruefen', 'P6_Bildvergleich',
 ];
 const photos = [
   'smartphone-fotografieren', 'smartphone-park', 'bern-aare', 'bern-altstadt',

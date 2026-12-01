@@ -10,7 +10,7 @@
       "Wechseln Sie zu Ihrem Word-Dokument. Klicken Sie ans Ende eines normalen Textabsatzes und drücken Sie <kbd>Enter</kbd>.",
       "Öffnen Sie unter <strong>Start</strong> den kleinen Pfeil bei <strong>Einfügen</strong>. Wählen Sie <strong>Nur den Text übernehmen</strong> – das Symbol mit dem Buchstaben A. Halten Sie bei Bedarf den Mauszeiger über das Symbol, bis sein Name erscheint.",
       "Vergleichen Sie: Der Satz soll zur Schrift Ihres Dokuments passen. Die auffällige Farbe und der gelbe Hintergrund aus dem Kasten sollen verschwunden sein.",
-      "Löschen Sie den Testsatz und den dafür ergänzten leeren Absatz wieder. Speichern Sie Ihr Dokument mit <kbd>ctrl + S</kbd>."
+      "Löschen Sie den Testsatz und den dafür ergänzten leeren Absatz wieder. Prüfen Sie in Word, ob Ihre letzte Änderung gespeichert ist."
     ],
     "check": "Ich kann Text übernehmen, ohne die Gestaltung der Webseite mitzukopieren.",
     "help": [
@@ -35,7 +35,7 @@
       "Klicken Sie auf <strong>Start</strong> und dann auf <strong>Format übertragen</strong>. Das ist das Pinselsymbol in der Gruppe <strong>Zwischenablage</strong>.",
       "Ziehen Sie den Mauszeiger über einen zweiten wichtigen Begriff in Ihrem Text. Sobald Sie loslassen, übernimmt er die Formatierung des ersten Wortes.",
       "Prüfen Sie die beiden Begriffe: Schrift, Grösse und Hervorhebung sollen übereinstimmen. Der Textinhalt bleibt gleich.",
-      "Speichern Sie mit <kbd>ctrl + S</kbd>. Falls die zweite Hervorhebung nicht sinnvoll ist, machen Sie sie mit <kbd>ctrl + Z</kbd> rückgängig."
+      "Prüfen Sie in Word, ob Ihre letzte Änderung gespeichert ist. Falls die zweite Hervorhebung nicht sinnvoll ist, machen Sie sie mit <kbd>ctrl + Z</kbd> rückgängig."
     ],
     "check": "Ich habe eine passende Hervorhebung auf einen zweiten Begriff übertragen.",
     "help": [
@@ -60,7 +60,7 @@
       "Öffnen Sie die Registerkarte <strong>Bildformat</strong>. Klicken Sie auf <strong>Zuschneiden</strong>. Schwarze Markierungen erscheinen am Bildrand.",
       "Ziehen Sie eine schwarze Markierung am Rand vorsichtig nach innen. Der abgedunkelte Bereich wird ausgeblendet.",
       "Klicken Sie ausserhalb des Bildes, um den Ausschnitt zu übernehmen.",
-      "Prüfen Sie Motiv und Textumbruch. Ist das Bild jetzt zu klein, passen Sie anschliessend seine Grösse an einem Eckpunkt an. Speichern Sie mit <kbd>ctrl + S</kbd>."
+      "Prüfen Sie Motiv und Textumbruch. Ist das Bild jetzt zu klein, passen Sie anschliessend seine Grösse an einem Eckpunkt an. Prüfen Sie in Word, ob Ihre letzte Änderung gespeichert ist."
     ],
     "check": "Der Ausschnitt zeigt das wichtige Motiv vollständig. Das Bild ist nicht verzerrt und verdeckt keinen Text.",
     "help": [
@@ -81,7 +81,7 @@
     "time": "6–8 Minuten",
     "goal": "Sie erkennen, welche Anordnung Text neben dem Bild erlaubt und welche dem Bild eine eigene Zeile gibt.",
     "steps": [
-      "Speichern Sie Ihr fertiges Dokument zuerst mit <kbd>ctrl + S</kbd>.",
+      "Prüfen Sie in Word, ob Ihre letzte Änderung gespeichert ist.",
       "Klicken Sie auf Ihr Bild und öffnen Sie <strong>Bildformat → Textumbruch</strong>. Wählen Sie <strong>Mit Text in Zeile</strong>. Beobachten Sie, wie sich das Bild wie ein grosses Zeichen in den Absatz einordnet.",
       "Öffnen Sie <strong>Textumbruch</strong> erneut und wählen Sie <strong>Quadrat</strong>. Platzieren Sie das Bild neben dem passenden Text. Beobachten Sie, wie der Text seitlich am Bild vorbeiläuft.",
       "Probieren Sie nun <strong>Oben und unten</strong>. Prüfen Sie: Bleibt neben dem Bild Platz frei? Wie verändert sich die Seitenlänge?",
@@ -132,7 +132,7 @@
     "time": "5–7 Minuten",
     "goal": "Sie erstellen zusätzlich eine PDF-Datei und prüfen, ob die fertige Seite richtig dargestellt wird.",
     "steps": [
-      "Speichern Sie Ihr fertiges Word-Dokument mit <kbd>ctrl + S</kbd>.",
+      "Prüfen Sie in Word, ob Ihre letzte Änderung gespeichert ist.",
       "Wählen Sie <strong>Datei → Exportieren → PDF/XPS-Dokument erstellen → PDF/XPS erstellen</strong>.",
       "Wählen Sie <b>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</b>. Nennen Sie die Datei <strong>Word_KW49_Nachname_Vorname.pdf</strong>. Lassen Sie den Dateityp <strong>PDF</strong> ausgewählt und klicken Sie auf <strong>Veröffentlichen</strong>.",
       "Öffnen Sie die gespeicherte PDF-Datei. Falls sie nicht automatisch erscheint, öffnen Sie Ihren Ordner und doppelklicken Sie auf die PDF-Datei.",

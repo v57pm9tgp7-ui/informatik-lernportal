@@ -17,14 +17,14 @@ const env = {ASSETS: {fetch: async request => {
 }}};
 const fetch = (pathname, method = 'GET') => worker.fetch(new Request(origin + pathname, {method}), env);
 
-test('each of the seven DOCX and eight photos downloads with its filename and exact bytes', async () => {
+test('each of the eight DOCX and eight photos downloads with its filename and exact bytes', async () => {
   for (const [folder, ext, mime] of [
     ['materials', '.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
     ['media', '.jpg', 'image/jpeg'],
   ]) {
     const dir = path.join(root, 'assets/week49', folder);
     const files = (await fs.readdir(dir)).filter(name => name.endsWith(ext));
-    assert.equal(files.length, ext === '.docx' ? 7 : 8);
+    assert.equal(files.length, 8);
     for (const name of files) {
       const routes = ['/download/woche49/' + path.basename(name, ext)];
       if (ext === '.docx') routes.push('/assets/week49/materials/' + name);

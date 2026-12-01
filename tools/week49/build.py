@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from folder import render_folder
+from guides import action_guides, render_submission
 from choices import render_optional, render_topics
 from workcards import render_step
 
@@ -28,7 +29,7 @@ def video(clip):
 
 
 def nav_steps():
-    labels = ['Datei speichern', 'Schrift gestalten', 'Absätze und Liste', 'Überschriften setzen', 'Bild einfügen', 'Textumbruch wählen', 'Datei prüfen']
+    labels = ['Dateien hochladen', 'Schrift gestalten', 'Absätze und Liste', 'Überschriften setzen', 'Bild einfügen', 'Zwei Bilder vergleichen', 'Datei prüfen']
     links = ''.join(f'<a href="#P{i}" data-step-link="P{i}"><span class="step-code49">P{i}</span>{label}<span class="done-mark49" aria-hidden="true">✓</span></a>' for i, label in enumerate(labels, 1))
     options = ''.join(f'<option value="P{i}">P{i} · {label}</option>' for i, label in enumerate(labels, 1))
     return f'<nav class="step-nav49" aria-label="Sieben Pflichtschritte">{links}</nav><label class="step-picker49">Schritt wechseln<select id="step-picker49">{options}</select></label>'
@@ -39,7 +40,7 @@ def final_checks():
         ('datei', 'Datei', 'Eine A4-Seite als DOCX mit meinem Namen. Sie liegt im Schul-OneDrive unter Informatik › Textverarbeitung › Woche 49.', 'P1'),
         ('schrift', 'Schrift', 'Fliesstext in Aptos 11. Zwei wichtige Stellen sind fett.', 'P2'),
         ('absatz', 'Absätze', 'Zeilenabstand 1,5. Gleichmässige Abstände und eine echte Liste.', 'P3'),
-        ('titel', 'Gliederung', 'Ein «Titel» und zwei Zwischenüberschriften mit «Überschrift 1».', 'P4'),
+        ('titel', 'Gliederung', 'Ein «Titel» und zwei Zwischenüberschriften mit «Überschrift».', 'P4'),
         ('bild', 'Bild', 'Das Bild behält seine Form. Der Text fliesst daneben. Die Bildquelle ist angegeben.', 'P6'),
         ('test', 'Änderungstest', 'Das Bild ist beim Einfügen eines Absatzes mitgewandert. Die gespeicherte Datei lässt sich wieder öffnen.', 'P7'),
     ]
@@ -52,10 +53,12 @@ def render():
     media = read_json(SOURCE / 'media-sources.json')
     media['photos'].sort(key=lambda photo: (photo['topic'], photo['topic'] == 'C' and photo['id'] != 'gemuese-wrap'))
     credits = ''.join(f'<li><a href="{E(p["sourceUrl"])}">{E(p["title"])}</a> · {E(p["author"])} · <a href="{E(p["licenseUrl"])}">{E(p["license"])}</a></li>' for p in media['photos'])
+    guides = action_guides(topics, media)
     inserts = {
+        'SUBMISSION': render_submission(),
         'FOLDER': render_folder(),
         'TOPICS': render_topics(topics, media),
-        'STEPS': ''.join(render_step(step, video) for step in read_json(SOURCE / 'steps.json')),
+        'STEPS': ''.join(render_step(step, video, guides) for step in read_json(SOURCE / 'steps.json')),
         'OPTIONAL': render_optional(read_json(SOURCE / 'optional.json')),
         'STEP_NAV': nav_steps(),
         'FINAL_CHECKS': final_checks(),

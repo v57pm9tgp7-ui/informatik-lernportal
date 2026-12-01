@@ -13,10 +13,12 @@ import re
 from pathlib import Path
 
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn, nsdecls
 from docx.shared import Cm, Pt, RGBColor
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "dist/assets/week49/materials"
@@ -97,8 +99,8 @@ TOPICS = [
 ]
 
 
-def set_font(style, size=11, bold=False):
-    style.font.name = "Aptos"
+def set_font(style, size=11, bold=False, family="Aptos"):
+    style.font.name = family
     style.font.size = Pt(size)
     style.font.bold = bold
     style.font.color.rgb = RGBColor(0, 0, 0)
@@ -108,7 +110,7 @@ def set_font(style, size=11, bold=False):
         fonts = OxmlElement("w:rFonts")
         rpr.append(fonts)
     for name in ("ascii", "hAnsi", "eastAsia", "cs"):
-        fonts.set(qn(f"w:{name}"), "Aptos")
+        fonts.set(qn(f"w:{name}"), family)
     for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
         fonts.attrib.pop(qn(f"w:{attr}"), None)
     lang = rpr.find(qn("w:lang"))
@@ -145,6 +147,22 @@ def base_document(formatted=False):
     doc.styles["Heading 1"].paragraph_format.space_before = Pt(10)
     doc.styles["Heading 1"].paragraph_format.space_after = Pt(4)
     doc.styles["Heading 1"].paragraph_format.keep_with_next = True
+    # A named paragraph style keeps the exercise identical on German Word installations.
+    heading = doc.styles.add_style("Überschrift", WD_STYLE_TYPE.PARAGRAPH)
+    heading.base_style = doc.styles["Heading 1"]
+    heading.next_paragraph_style = doc.styles["Normal"]
+    heading.quick_style = True
+    heading.hidden = False
+    heading.priority = 2
+    set_font(heading, 13, True)
+    heading.paragraph_format.line_spacing = 1.5
+    outline = OxmlElement("w:outlineLvl")
+    outline.set(qn("w:val"), "0")
+    heading.element.get_or_add_pPr().append(outline)
+    if not formatted:
+        normal = doc.styles["Normal"]
+        set_font(normal, 13, family="Times New Roman")
+        normal.paragraph_format.line_spacing = 1.0
     if formatted:
         doc.styles["Normal"].paragraph_format.space_after = Pt(6)
         doc.styles["List Bullet"].paragraph_format.space_after = Pt(2)
@@ -203,6 +221,16 @@ def add_square_picture(paragraph, image_path, width_cm=6.0):
     inline.getparent().replace(inline, anchor)
 
 
+def add_credit_link(paragraph, label, url):
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    run = paragraph.add_run(label)
+    run.underline = True
+    run.font.color.rgb = RGBColor.from_string("175B65")
+    link.append(run._r)
+    paragraph._p.append(link)
+
+
 def build_topic(topic, formatted=False, image_path=None, credit=None, broken=False):
     doc = base_document(formatted=formatted)
     bullet_numbering(doc)
@@ -217,7 +245,7 @@ def build_topic(topic, formatted=False, image_path=None, credit=None, broken=Fal
         if kind == "heading":
             heading_index += 1
             body_after_heading = True
-            p = doc.add_paragraph(text, "Heading 1" if formatted else "Normal")
+            p = doc.add_paragraph(text, "Überschrift" if formatted else "Normal")
         elif kind == "list":
             p = doc.add_paragraph(("- " if broken else "") + text,
                                   "List Bullet" if formatted and not broken else "Normal")
@@ -241,7 +269,15 @@ def build_topic(topic, formatted=False, image_path=None, credit=None, broken=Fal
                     run.font.size = Pt(15)
             body_after_heading = False
     if formatted and image_path and credit:
-        p = doc.add_paragraph("Bild: " + credit, "Caption")
+        p = doc.add_paragraph(style="Caption")
+        if isinstance(credit, dict):
+            p.add_run("Bild: " + credit["author"] + " · ")
+            add_credit_link(p, "Wikimedia Commons", credit["sourceUrl"])
+            p.add_run(" · ")
+            add_credit_link(p, credit["license"], credit["licenseUrl"])
+            p.add_run(".")
+        else:
+            p.add_run("Bild: " + credit)
         p.paragraph_format.space_before = Pt(8)
     return doc
 
@@ -268,6 +304,17 @@ def own_topic_scaffold():
     return doc
 
 
+def layout_practice():
+    doc = base_document(formatted=True)
+    doc.core_properties.title = "P6 · Zwei Bilder, zwei Textumbrüche"
+    doc.add_paragraph("Zwei Bilder, zwei Textumbrüche", "Title")
+    doc.add_paragraph("Verwenden Sie für beide Abschnitte dasselbe Foto. Dann sehen Sie, welchen Unterschied der Textumbruch macht.")
+    for title in ("Bild A · Mit Text in Zeile", "Bild B · Quadrat"):
+        doc.add_paragraph(title, "Überschrift")
+        doc.add_paragraph("Dieses Foto zeigt ein Detail aus meinem Thema. Ich setze mein Bild direkt vor das erste Wort dieses Absatzes. Beim Lesen achte ich darauf, wo die erste Zeile beginnt und ob mehrere Zeilen neben dem Bild Platz haben. Unter dem Foto nutzt der Text wieder die ganze Breite der Seite.")
+    return doc
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--image", type=Path)
@@ -282,12 +329,15 @@ def main():
             raise ValueError(f"Topic {topic['id']}: {count} words; expected 180–220")
         build_topic(topic).save(OUT / topic["filename"])
         metadata.append({**topic, "wordCount": count, "plainText": plain})
+    layout_practice().save(OUT / "P6_Bildvergleich.docx")
     own_topic_scaffold().save(OUT / "E_Eigenes_Thema_Start.docx")
     build_topic(TOPICS[0], formatted=True, broken=True).save(OUT / "W5_Formatierung_pruefen.docx")
     if args.image:
         if not args.image.is_file():
             raise FileNotFoundError(args.image)
-        build_topic(TOPICS[0], formatted=True, image_path=args.image, credit=args.credit).save(OUT / "A_Smartphonefotos_Beispiel.docx")
+        photos = json.loads((Path(__file__).with_name("media-sources.json")).read_text())["photos"]
+        credit = args.credit or next((p for p in photos if Path(p["file"]).name == args.image.name), "")
+        build_topic(TOPICS[0], formatted=True, image_path=args.image, credit=credit).save(OUT / "A_Smartphonefotos_Beispiel.docx")
     payload = {
         "submissionFilename": "Word_KW49_Nachname_Vorname.docx",
         "language": "de-CH", "topics": metadata,
