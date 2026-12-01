@@ -173,12 +173,12 @@ def task_actions(task):
         return [
             'Speichern Sie Ihre Arbeit. Laden Sie die separate Fehlerdatei herunter. Öffnen Sie sie im Datei-Explorer mit Rechtsklick und <b>Öffnen mit › Word</b>.' + f'<a class="cx-file" href="{download_url(task["download"])}" download="{escape(PurePosixPath(task["download"]).name)}"><span class="cx-file-type" aria-hidden="true">W</span><span>Fehlerdatei laden<small>Word · .docx</small></span></a>',
             'Suchen Sie vier Abweichungen. Prüfen Sie <b>Titelvorlage, Ausrichtung, Schriftgrösse und Liste</b>. Korrigieren Sie die Stellen.' + hints + helper(1),
-            'Prüfen Sie beide Textabsätze (linksbündig, Aptos 11) und die vier Listeneinträge. Speichern Sie als <b>W5_Repariert_Nachname.docx</b> im OneDrive-Ordner <b>Woche 49</b>. Arbeiten Sie danach in Ihrer eigenen Datei weiter.',
+            'Prüfen Sie beide Textabsätze (linksbündig, Aptos 11) und die vier Listeneinträge. Speichern Sie als <b>W5_Repariert_Nachname.docx</b> im OneDrive-Ordner <b>Woche 49</b>.',
         ]
     return [
         'Speichern Sie Ihr Word-Dokument. Öffnen Sie <b>Datei</b>, <b>Exportieren</b> und <b>PDF/XPS-Dokument erstellen</b>.' + helper(0),
         'Klicken Sie auf <b>PDF/XPS erstellen</b>. Wählen Sie <b>Schul-OneDrive › Informatik › Textverarbeitung › Woche 49</b> und den Dateityp <b>PDF</b>. Speichern Sie mit <b>Veröffentlichen</b> unter <b>Word_KW49_Nachname_Vorname.pdf</b>.' + helper(1),
-        'Öffnen Sie die PDF im Wochenordner und prüfen Sie sie. Nutzen Sie den Ersatzweg über OneDrive online, laden Sie auch die PDF in diesen Ordner hoch. Geben Sie in Teams die <b>DOCX-Datei</b> ab. Die PDF dürfen Sie zusätzlich anhängen.',
+        'Öffnen Sie die PDF im Wochenordner und prüfen Sie sie. Nutzen Sie den Ersatzweg über OneDrive online, laden Sie auch die PDF in diesen Ordner hoch. Ihre PDF bleibt als Zusatzübung im Wochenordner.',
     ]
 
 
@@ -219,7 +219,8 @@ def task_card(task):
       <summary><span class="cx-code">{code}</span><span class="cx-task-description">
       <span class="cx-task-title">{title}</span><span class="cx-time">{escape(task["time"])}</span></span>
       <span class="cx-chevron" aria-hidden="true"></span></summary>
-      <div class="cx-task-body"><p class="cx-goal"><b>Ihr Ergebnis</b>{goal}</p>
+      <div class="cx-task-body"><p class="small49">Freiwillig nach der Teams-Abgabe.</p><p class="cx-goal"><b>Ihr Ergebnis</b>{goal}</p>
+        {('<p class="cx-doclink">Öffnen Sie Ihre DOCX und wählen Sie <b>Datei › Speichern unter</b> oder <b>Kopie speichern</b>. Geben Sie der Kopie im Wochenordner einen neuen Namen. Arbeiten Sie hier in dieser Kopie weiter.</p>' if code in ("W1", "W2", "W3", "W4") else "")}
         {task_preview(code)}<ol class="cx-steps">{actions}</ol>
         <div class="cx-test"><h4>Am Ergebnis prüfen</h4><p>{check}</p>
         <label><input type="checkbox" data-check="{code}"> <span>Ausprobiert und selbst geprüft</span></label></div>
@@ -234,6 +235,6 @@ def render_optional(optional):
         groups.append(f'<div class="cx-group"><h3>{name}</h3>{"".join(cards[c] for c in codes)}</div>')
     return f'''<section id="wahl" class="section49 cx">
       <header class="section-head49"><div><h2>Eine Funktion vertiefen</h2>
-      <p>Haben Sie P1–P6 geprüft? Wählen Sie bei Zeit eine Aufgabe. Ab Minute 77 beginnen alle mit P7.</p></div></header>
+      <p>P1–P7 erledigt und in Teams steht «Abgegeben»? Wenn Sie noch Zeit haben, wählen Sie eine der sechs Aufgaben.</p></div></header>
       <div class="cx-groups">{"".join(groups)}</div>
-      <a class="button49" href="#P7" data-step-link="P7">Zu P7 und zur Abgabe</a></section>'''
+      <a class="button49" href="#auftraege">Meinen Arbeitsstand ansehen</a></section>'''

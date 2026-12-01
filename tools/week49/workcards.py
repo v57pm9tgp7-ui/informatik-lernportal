@@ -273,10 +273,8 @@ def step_navigation(step_id):
         back = '<a class="button49 quiet" href="#thema">Zum Material</a>'
     else:
         back = f'<a class="button49 quiet" href="#P{number-1}" data-step-link="P{number-1}">Zurück zu P{number-1}</a>'
-    if number < 6:
+    if number < 7:
         forward = f'<a class="button49" href="#P{number+1}" data-step-link="P{number+1}">Weiter mit P{number+1}</a>'
-    elif number == 6:
-        forward = '<a class="button49 light" href="#wahl">Eine Wahlaufgabe machen</a><a class="button49" href="#P7" data-step-link="P7">Weiter mit P7</a>'
     else:
         forward = '<a class="button49" href="#abgabe">Zur Teams-Abgabe</a>'
     return '<nav class="step-controls49" aria-label="Weiter im Lernweg">' + back + forward + '</nav>'

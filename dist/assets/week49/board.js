@@ -4,7 +4,7 @@
 
   const groups = [
     {
-      kind: 'required', name: 'Pflichtaufgaben', help: 'P1 bis P7 gehören zu Ihrer Abgabe.',
+      kind: 'required', name: 'Pflichtaufgaben', help: 'P1 bis P7 bearbeiten und die Word-Datei bis 12.05 Uhr in Teams abgeben.',
       tasks: [
         ['P1', 'Eigene Arbeitskopie speichern'],
         ['P2', 'Wichtige Wörter hervorheben'],
@@ -12,11 +12,11 @@
         ['P4', 'Überschriften formatieren'],
         ['P5', 'Bild einfügen und verkleinern'],
         ['P6', 'Text um das Bild fliessen lassen'],
-        ['P7', 'Datei für die Abgabe testen']
+        ['P7', 'Datei testen und in Teams abgeben']
       ]
     },
     {
-      kind: 'optional', name: 'Wahlaufgaben', help: 'Bei Zeit wählen Sie eine Aufgabe.',
+      kind: 'optional', name: 'Wahlaufgaben', help: 'Erst wenn Teams «Abgegeben» zeigt: bei Zeit eine der sechs Aufgaben wählen.',
       tasks: [
         ['W1', 'Text passend einfügen'],
         ['W2', 'Format übertragen'],
@@ -50,7 +50,11 @@
     if (!/^[A-E]$/.test(state.theme || '')) return ['thema', 'Thema und Startdatei wählen'];
     const next = groups[0].tasks.find(([id]) => taskStatus(state, id) !== 'checked');
     if (next) return [next[0], 'Weiter mit ' + next[0]];
-    return ['abgabe', 'Zur Teams-Abgabe'];
+    if (state.checks?.['teams-confirmed'] !== true) return ['abgabe', 'Zur Teams-Abgabe'];
+    if (groups[1].tasks.some(([id]) => taskStatus(state, id) === 'checked')) return ['auftraege', 'Meinen Arbeitsstand ansehen'];
+    const started = groups[1].tasks.find(([id]) => taskStatus(state, id) === 'started');
+    if (started) return [started[0], 'Wahlaufgabe ' + started[0] + ' fortsetzen'];
+    return ['wahl', 'Bei Zeit eine Wahlaufgabe wählen'];
   }
 
   function groupMarkup(group) {
