@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 320 267" width="320" height="267"><title>Beispiel für einen ganzen Schultag</title>
+<rect x="0" y="0" width="320" height="267" rx="0" fill="#f1f6f6" stroke="none" stroke-width="1"/>
+<text x="13" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#0e625f">Beispiel für einen ganzen Schultag</text>
+<rect x="13" y="31" width="294" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="22" y="52.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Montag</text>
+<rect x="13" y="63" width="294" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="22" y="84.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Deutsch</text>
+<rect x="13" y="95" width="294" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="22" y="116.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Englisch</text>
+<rect x="13" y="127" width="294" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="22" y="148.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Mathematik</text>
+<rect x="13" y="159" width="294" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="22" y="180.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Mittagspause</text>
+<rect x="13" y="191" width="294" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="22" y="212.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Informatik</text>
+<rect x="13" y="223" width="294" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="22" y="244.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Sport</text>
+</svg>

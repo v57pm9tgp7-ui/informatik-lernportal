@@ -4,13 +4,12 @@
   const rows = Array.from(document.querySelectorAll('[data-week50-task]'));
   const required = rows.filter(row => row.dataset.week50Task.startsWith('P'));
   const optional = rows.filter(row => row.dataset.week50Task.startsWith('W'));
-  const labels = {open: 'Offen', started: 'Begonnen', checked: 'Geprüft'};
 
   function readState() {
     try {
       const identity = JSON.parse(localStorage.getItem('mediainfolab_student_access_v1'));
       const account = String(identity?.email || '').trim().toLowerCase() || 'gast';
-      return JSON.parse(localStorage.getItem('mediainfolab_w50_v1:' + account)) || {};
+      return window.Word50Progress.current(JSON.parse(localStorage.getItem('mediainfolab_w50_v1:' + account)));
     } catch { return {}; }
   }
 
@@ -20,7 +19,7 @@
       const task = state.tasks?.[row.dataset.week50Task];
       const status = task?.done ? 'checked' : task?.started ? 'started' : 'open';
       row.dataset.status = status;
-      row.querySelector('[data-week50-status]').textContent = labels[status];
+      row.querySelector('[data-week50-status]').textContent = window.Word50Progress.label(task);
     }
     for (const [kind, group] of [['required', required], ['optional', optional]]) {
       const done = group.filter(row => row.dataset.status === 'checked').length;
@@ -52,5 +51,7 @@
   document.addEventListener('submit', event => {
     if (event.target.matches('.student-access-form')) refresh();
   });
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',refresh);
   refresh();
 })();

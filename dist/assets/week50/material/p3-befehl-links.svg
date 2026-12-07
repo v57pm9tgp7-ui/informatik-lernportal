@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 443 96" width="443" height="96"><title>In der linken oberen Zelle steht Das möchte ich tun.</title>
+<rect x="0" y="0" width="443" height="96" rx="0" fill="#f1f6f6" stroke="none" stroke-width="1"/>
+<rect x="12" y="12" width="236" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="35.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40">Das möchte ich tun</text>
+<rect x="248" y="12" width="183" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="257" y="35.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="12" y="48" width="236" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="71.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="248" y="48" width="183" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="257" y="71.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+</svg>

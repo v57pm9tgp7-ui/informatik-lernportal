@@ -13,6 +13,7 @@
   let progress = {tasks:{}};
   let zoomSources = [];
   let focusReturn = null;
+  let singleInstruction = read('mediainfolab_w50_single') === true;
   const sources49 = {
     upload:'https://support.microsoft.com/de-de/onedrive/upload-photos-and-files-to-onedrive',
     open:'https://support.microsoft.com/de-de/sharepoint/sync/open-a-onedrive-or-sharepoint-file-in-the-desktop-app-instead-of-the-browser',
@@ -49,7 +50,7 @@
     'zeile-spalte.webp':'Eingefügte Zeile und Spalte im Stundenplan','tipp-zeile.webp':'Die neue Tabellenzeile vor dem Einfügen des Tipps',
     'suchtreffer.webp':'Die drei Fundstellen im Dokument','zellen-verbinden.webp':'Die gemeinsame Hinweiszeile unter den Wochentagen',
     'zellen-teilen.webp':'Die Hinweiszeile mit fünf einzelnen Feldern','adressblock-vorher.webp':'Die ursprüngliche Adresszeile',
-    'adressblock.webp':'Eine Adresse mit drei Zeilen', 'absatz.webp':'Absatz und Abstand in der Word-Hilfe',
+    'adressblock.webp':'Eine Adresse mit drei Zeilen', 'absatz.webp':'Einleitung und Abschnitt über Tabellen',
     'seitenumbruch.webp':'Seitenumbruch im Übungsdokument', 'a4-quer.webp':'Das Übungsblatt im A4-Querformat',
     'a3-quer.webp':'Das Übungsblatt im A3-Querformat','tabelle.webp':'Eine formatierte Tabelle',
     'stundenplan.webp':'Beispiel für einen fertigen Stundenplan','kopfzeile.webp':'Die Kopfzeile der Word-Hilfe',
@@ -67,14 +68,14 @@
   function loadProgress() {
     identity=account();
     const raw = read('mediainfolab_w50_v1:'+identity) || memory.get(identity);
-    progress = raw && raw.tasks && typeof raw.tasks === 'object' ? raw : {tasks:{}};
+    progress = window.Word50Progress.current(raw);
   }
   function stored(card) { return progress.tasks[card.id] || {checks:[],block:0}; }
   function update(mutator) {
     if (identity!==account()) loadProgress();
     const key='mediainfolab_w50_v1:'+identity;
     const latest=read(key);
-    if (latest?.tasks && !document.querySelector('#storage-note:not([hidden])')) progress=latest;
+    if (latest?.tasks && !document.querySelector('#storage-note:not([hidden])')) progress=window.Word50Progress.current(latest);
     mutator(progress);
     memory.set(identity,progress);
     try {localStorage.setItem(key,JSON.stringify(progress));}
@@ -83,14 +84,14 @@
   }
   function writeCard(card, changes) {
     update(p=>{
-      p.tasks[card.id]=Object.assign({started:true,checks:[],block:0,done:false},p.tasks[card.id],changes);
+      p.tasks[card.id]=Object.assign({started:true,checks:[],block:0,done:false,revision:2},p.tasks[card.id],changes);
       p.last=card.id;
     });
   }
   function statusNode(card) {
     const state=stored(card);
-    const [sty,label,mark] = state.done ? ['done','Geprüft','check'] : state.started ? ['doing','Begonnen','doing'] : ['open','Offen','circle'];
-    return `<span class="status ${sty}">${icon(mark)}${label}</span>`;
+    const [sty,mark] = state.done ? ['done','check'] : state.started ? ['doing','doing'] : ['open','circle'];
+    return `<span class="status ${sty}">${icon(mark)}${window.Word50Progress.label(state)}</span>`;
   }
   function row(card) {
     return `<a class="task-row${card.id[0]==='W'?' optional':''}" href="#${esc(card.id)}"><span class="task-id">${esc(card.id)}</span><span class="task-label">${esc(card.title)}</span>${statusNode(card)}${icon('next')}</a>`;
@@ -143,52 +144,28 @@
     const allDone=cards.filter(c=>c.id[0]==='P').every(c=>stored(c).done);
     const topAction=resume ? linkButton('#'+next.id,'Bei '+next.id+' weiterarbeiten') : allDone ? linkButton('#wahl','Wahlaufgaben öffnen') : linkButton('#start','Arbeitsplatz vorbereiten');
     return `<section class="hero50"><div class="hero-copy"><p class="kicker">Woche 50 · Word für Windows</p><h1 tabindex="-1">Word im Schulalltag</h1><p class="hero-summary">Sie gestalten Ihren eigenen Stundenplan und schreiben eine zweiseitige Word-Hilfe. Am Schluss geben Sie beide Dokumente als PDF in Teams ab.</p><div class="actions">${topAction}</div></div><div class="hero-visual">${[['wordhilfe-s1.webp','Wordhilfe_Muster.pdf','Word-Hilfe'],['stundenplan.webp','Stundenplan_Muster.pdf','Stundenplan']].map(([img,pdf,title])=>`<a class="example-tile" target="_blank" rel="noopener" href="${materialPath+pdf}" aria-label="${title} · vollständiges Muster-PDF in neuem Tab öffnen"><img src="${materialPath+img}" alt=""><span>${title} ansehen ${icon('open')}</span></a>`).join('')}</div></section>
-    <section class="board" aria-labelledby="board-title"><div class="section-line"><h2 id="board-title">Mein Arbeitsstand</h2><span class="small">Ihre Selbstkontrollen werden in diesem Browser gespeichert.</span></div><div class="board-grid">${boardPanel(cards.filter(c=>c.id[0]==='P'),'Pflichtaufgaben')}<div class="home-side">${boardPanel(cards.filter(c=>c.id[0]==='W'),'Wahlaufgaben')}<div class="home-help"><h3>So arbeiten Sie</h3><p>Öffnen Sie die Aufträge der Reihe nach. Vergleichen Sie Ihren Stand mit dem Muster. Haken Sie bei jeder Selbstkontrolle ab, was bereits stimmt.</p><a href="#start">Dateien und OneDrive-Ordner öffnen →</a></div></div></div></section>`;
+    <section class="board" aria-labelledby="board-title"><div class="section-line"><h2 id="board-title">Mein Arbeitsstand</h2><span class="small">Ihre Selbstkontrollen werden in diesem Browser gespeichert.</span></div><div class="board-grid">${boardPanel(cards.filter(c=>c.id[0]==='P'),'Pflichtaufgaben')}<div class="home-side">${boardPanel(cards.filter(c=>c.id[0]==='W'),'Wahlaufgaben')}<div class="home-help"><h3>So arbeiten Sie</h3><p>Beginnen Sie mit P1. Das Bild bei einem Schritt zeigt, wo Sie klicken oder was in Word entstehen soll. Haken Sie bei der Selbstkontrolle ab, was Sie an Ihrer Datei zeigen können.</p><a href="#start">Dateien und OneDrive-Ordner öffnen</a></div></div></div></section>`;
   }
   function prep() {
-    return `${pageHead('Arbeitsplatz · Vorbereitung','In OneDrive starten','Legen Sie die drei Arbeitsdateien einmal in Ihrem Schul-OneDrive ab. Anschliessend öffnen Sie sie direkt von dort in der Word-App.')}
-    <div class="prep-blocks"><section class="panel prep-block"><div class="subhead"><span class="count">1</span><h2>Dateien herunterladen</h2></div><p class="flow-text">Klicken Sie jede der drei Dateien einmal an. Der Browser legt sie im Ordner <strong>Downloads</strong> ab.</p>${downloadList(starterFiles)}<details class="help50"><summary>Wo sind meine Downloads?</summary><p>Öffnen Sie mit <kbd>Ctrl + J</kbd> die Downloadliste des Browsers. Wählen Sie bei der Datei «In Ordner anzeigen».</p></details></section>
-    <section class="panel prep-block"><div class="subhead"><span class="count">2</span><h2>Wochenordner anlegen</h2></div><p class="flow-text">Öffnen Sie ${external('https://www.microsoft365.com/','Microsoft 365')} mit Ihrem Schulkonto. Wählen Sie im App-Menü <strong>OneDrive</strong>, dann <strong>Meine Dateien</strong>.</p><p class="folder-path">${icon('folder')} Informatik › Textverarbeitung › <strong>Woche 50</strong></p><p>Öffnen Sie «Informatik», dann «Textverarbeitung». Wählen Sie <strong>Neu hinzufügen › Ordner</strong>, schreiben Sie <strong>Woche 50</strong> und klicken Sie auf <strong>Erstellen</strong>. Öffnen Sie den Ordner. Fehlt einer der übergeordneten Ordner, erstellen Sie ihn auf dieselbe Weise.</p></section>
-    <section class="panel prep-block"><div class="subhead"><span class="count">3</span><h2>Hochladen und benennen</h2></div><p class="flow-text">Wählen Sie im Ordner «Woche 50» <strong>Neu hinzufügen › Dateien hochladen</strong>. Öffnen Sie «Downloads». Halten Sie <kbd>Ctrl</kbd> gedrückt und klicken Sie die drei DOCX an. Bestätigen Sie mit <strong>Öffnen</strong>.</p><p>Wählen Sie bei jeder hochgeladenen Datei <strong>… › Umbenennen</strong>. Ersetzen Sie <strong>Start</strong> durch <strong>KW50_Nachname_Vorname</strong> mit Ihrem eigenen Namen. Behalten Sie die Dateiendung .docx.</p><div class="shots">${figure(guide49('onedrive-upload-neu','OneDrive-Menü mit Add new und Files upload','«Add new › Files upload» entspricht «Neu hinzufügen › Dateien hochladen».',sources49.upload))}${figure(guide49('onedrive-umbenennen','Dateimenü in OneDrive mit Umbenennen','Das Menü der gewünschten Datei öffnen und «Umbenennen» wählen.',sources49.open))}</div><details class="help50"><summary>Mein Menü heisst «Hochladen».</summary>${figure(guide49('onedrive-upload','OneDrive-Menü Hochladen','Wählen Sie «Hochladen › Dateien».',sources49.upload))}</details></section>
-    <section class="panel prep-block"><div class="subhead"><span class="count">4</span><h2>Word-App öffnen</h2></div><p class="flow-text">Wählen Sie bei Ihrer <strong>Wordhilfe_KW50_…</strong> im OneDrive-Ordner <strong>… › Öffnen › In App öffnen</strong>. Bestätigen Sie bei der Rückfrage <strong>Microsoft Word öffnen</strong>.</p><p>Oben im eigenen Word-Fenster stehen Ihr Dateiname und <strong>Automatisches Speichern</strong>. Schalten Sie es ein. In der Windows-App sehen Sie dieselben Menüs für Papierformat, Tabellen und Fusszeilen wie in der Werkstatt.</p><div class="shots">${figure(guide49('onedrive-app','OneDrive mit Öffnen und In App öffnen','Öffnen Sie die umbenannte Datei in der Desktop-App.',sources49.open))}</div><details class="help50"><summary>Die Datei ist im Browser geöffnet.</summary><p>Kehren Sie zum OneDrive-Ordner zurück. Klicken Sie auf die drei Punkte neben dem Dateinamen und wählen Sie «Öffnen › In App öffnen». Auf die gleiche Weise öffnen Sie später Ihren Stundenplan und die Layout-Datei.</p></details></section></div><div class="section-end">${linkButton('#P1','P1 beginnen')}</div>`;
+    return `${pageHead('Arbeitsplatz · Vorbereitung','Ihre drei Dateien in OneDrive','Sie brauchen Ihre Word-Hilfe, Ihren Stundenplan und einen Raumplan zum Üben. Zu Beginn liegen alle drei Dateien im gleichen Ordner.')}
+    <div class="prep-blocks"><section class="panel prep-block"><div class="subhead"><span class="count">1</span><h2>Dateien herunterladen</h2></div><p class="flow-text">Klicken Sie jede Datei einmal an. Sie finden sie anschliessend in Ihrem Ordner <strong>Downloads</strong>.</p>${downloadList(starterFiles)}<div class="prep-key"><p><b>Wordhilfe</b> für die Adresse und die Word-Befehle</p><p><b>Stundenplan</b> für Ihren eigenen Wochenplan</p><p><b>Layout</b> für den Raumplan und die Suchübung</p></div><details class="help50"><summary>Wo sind meine Downloads?</summary><p>Öffnen Sie mit <kbd>Ctrl + J</kbd> die Downloadliste des Browsers. Wählen Sie bei einer Datei «In Ordner anzeigen».</p></details></section>
+    <section class="panel prep-block"><div class="subhead"><span class="count">2</span><h2>Wochenordner anlegen</h2></div><ol class="prep-list"><li>Öffnen Sie ${external('https://www.microsoft365.com/','Microsoft 365')} mit Ihrem Schulkonto.</li><li>Öffnen Sie im App-Menü <b>OneDrive</b>.</li><li>Wählen Sie «Meine Dateien».</li><li>Öffnen Sie den Ordner «Informatik» und darin «Textverarbeitung».</li><li>Klicken Sie auf «Neu hinzufügen». Wählen Sie «Ordner».</li><li>Geben Sie <b>Woche 50</b> ein und bestätigen Sie mit «Erstellen».</li></ol><p class="folder-path">${icon('folder')} Informatik › Textverarbeitung › <strong>Woche 50</strong></p><details class="help50"><summary>Ein Ordner fehlt oder ist schon vorhanden.</summary><p>Erstellen Sie fehlende Ordner auf dieselbe Weise. Einen vorhandenen Ordner öffnen Sie einfach.</p></details></section>
+    <section class="panel prep-block"><div class="subhead"><span class="count">3</span><h2>In OneDrive hochladen</h2></div><ol class="prep-list"><li>Öffnen Sie in OneDrive «Woche 50».</li><li>Klicken Sie auf «Neu hinzufügen».</li><li>Wählen Sie «Dateien hochladen».</li><li>Öffnen Sie im nächsten Fenster «Downloads».</li><li>Halten Sie <kbd>Ctrl</kbd> gedrückt und klicken Sie nacheinander auf die drei Startdateien.</li><li>Bestätigen Sie mit «Öffnen».</li></ol>${figure(guide49('onedrive-upload-neu','OneDrive-Menü mit Add new und Files upload','«Files upload» heisst in Ihrem deutschen OneDrive «Dateien hochladen».',sources49.upload))}<details class="help50"><summary>Bei mir steht «Hochladen».</summary><p>Wählen Sie darunter «Dateien».</p>${figure(guide49('onedrive-upload','OneDrive-Menü Hochladen','Über «Hochladen» geht es zur Dateiauswahl.',sources49.upload))}</details></section>
+    <section class="panel prep-block"><div class="subhead"><span class="count">4</span><h2>Den eigenen Namen einsetzen</h2></div><ol class="prep-list"><li>Klicken Sie bei der Word-Hilfe in OneDrive auf die drei Punkte.</li><li>Wählen Sie «Umbenennen».</li><li>Ersetzen Sie <b>Start</b> durch <b>KW50_Nachname_Vorname</b>. Verwenden Sie Ihre eigenen Namen.</li><li>Machen Sie dasselbe beim Stundenplan und bei der Layout-Datei.</li></ol><p class="folder-path">So sieht ein Dateiname aus. <strong>Wordhilfe_KW50_Beispiel_Mira.docx</strong></p>${figure(guide49('onedrive-umbenennen','Dateimenü mit Umbenennen','Die Endung .docx bleibt erhalten. Blendet OneDrive sie aus, müssen Sie sie nicht eintippen.',sources49.open))}</section>
+    <section class="panel prep-block"><div class="subhead"><span class="count">5</span><h2>Word auf dem Computer öffnen</h2></div><ol class="prep-list"><li>Klicken Sie bei Ihrer umbenannten Word-Hilfe auf die drei Punkte.</li><li>Wählen Sie «Öffnen».</li><li>Klicken Sie auf <b>«In App öffnen»</b>.</li></ol>${figure(guide49('onedrive-app','OneDrive mit dem Eintrag In App öffnen','Bestätigen Sie bei einer Rückfrage «Microsoft Word öffnen».',sources49.open))}<p class="flow-text">In der Windows-App finden Sie die Menüs für Tabellen, A3 und Seitenzahlen, die auf den Bildern zu sehen sind.</p><details class="help50"><summary>Mein Dokument ist im Browser geöffnet.</summary><p>Gehen Sie zurück zu Ihrem OneDrive-Ordner. Verwenden Sie dort die drei Punkte neben dem Dateinamen. Über «Öffnen» finden Sie «In App öffnen».</p></details></section>
+    <section class="panel prep-block"><div class="subhead"><span class="count">6</span><h2>Bereit für P1?</h2></div><ol class="prep-list"><li>Oben im Word-Fenster steht Ihr eigener Dateiname.</li><li>«Automatisches Speichern» ist eingeschaltet.</li><li>Auf dem Blatt sehen Sie die Überschrift «Adresse schreiben».</li></ol>${linkButton('#P1/1','Mit P1 beginnen')}</section></div>`;
+
   }
 
 
-  function allCardShots(card,idx) {
-    const assigned = Object.values(shots).filter(item=>{
-      const tasks=Array.isArray(item.task)?item.task:[item.task];
-      return tasks.includes(card.id) && (item.block ? Number(item.block)===idx+1 : idx===0);
-    });
-    const specified = card.blocks[idx].shots || [];
-    const list = [...(Array.isArray(specified)?specified:[specified]), ...assigned].map(asShot).filter(Boolean);
-    if(card.id==='P7' && idx===2) {
-      list.push(
-        guide49('teams-anhaengen','Unter Meine Arbeit die Büroklammer wählen','1 · «Meine Arbeit › Anfügen» bzw. «Arbeit hinzufügen».',sources49.teams),
-        guide49('teams-clouddateien','Wolkensymbol beim Eintrag Clouddateien','2 · Wählen Sie «Clouddateien». Im englischen Menü heisst der Eintrag «Cloud files».',sources49.cloud),
-        guide49('teams-onedrive','OneDrive in der Teams-Dateiauswahl','3 · Öffnen Sie Ihr OneDrive und wählen Sie beide eigenen PDFs.',sources49.teams),
-        guide49('teams-abgeben','Abgeben-Schaltfläche in Teams','4 · Kontrollieren Sie beide Anhänge und wählen Sie «Abgeben».',sources49.teams)
-      );
-    }
-    return [...new Map(list.map(s=>[s.src,s])).values()];
-  }
-  function fallbackSample(id,n) {
-    const map = {'P3-3':'stundenplan-raster.webp','P5-1':'einfuegen.webp','P6-1':'ersetzen.webp','W1-2':'stundenplan.webp','W2-1':{src:'versionstest.webp',alt:'Vergleich der beiden Fassungen',caption:'Nach dem zweiten Upload gilt Version 2 mit der Zeile «Meine neue Fassung.».'}};
-    return map[id+'-'+(n+1)];
-  }
-  function samples(card,idx) {
-    const item = card.blocks[idx].image || fallbackSample(card.id,idx);
-    if(!item) return '';
-    const list = Array.isArray(item)?item:[item];
-    return `<section class="example-panel"><h2>So sieht es aus</h2>${list.map(figure).join('')}</section>`;
-  }
   function copyBox(spec) {
-    if(!spec)return '';
-    const value = typeof spec==='string'?{text:spec}:spec;
-    const content = value.html ? `<span style="font: bold 20pt Georgia,serif;color:#86385e">${esc(value.text)}</span>` : esc(value.text);
-    return `<section class="copy-box"><h3>Text für Ihre Word-Datei</h3><div class="copy-source" tabindex="0" data-copy-source>${content}</div><button class="quiet" type="button" data-copy>${icon('copy')} Tipp kopieren</button><span class="small" role="status" data-copy-status></span></section>`;
+    if(!spec) return '';
+    const value = typeof spec==='string' ? {text:spec} : spec;
+    const content = value.html ? `<span class="foreign-type">${esc(value.text)}</span>` : esc(value.text);
+    return `<section class="copy-box"><h3>${esc(value.title || 'Text zum Kopieren')}</h3><div class="copy-source" tabindex="0" data-copy-source>${content}</div><button class="quiet" type="button" data-copy>${icon('copy')} ${esc(value.label || 'Text kopieren')}</button> <span class="small" role="status" data-copy-status></span></section>`;
   }
   function helpDetails(block) {
-    return (block.help||[]).map(h=>`<details class="help50"><summary>${esc(h.q)}</summary><p>${rich(h.a)}</p></details>`).join('');
+    return (block.help||[]).map(h=>`<details class="help50"><summary>${esc(h.q)}</summary><p>${rich(h.a)}</p>${h.download ? resource(h.download) : ''}</details>`).join('');
   }
   function time(t) {return `${Math.floor(t/3600)?Math.floor(t/3600)+':':''}${String(Math.floor(t%3600/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;}
   function videoHelp(id) {
@@ -197,46 +174,115 @@
     const [start,end,topic]=info;
     return `<details class="compact-guide"><summary>Ausschnitt ansehen · ${esc(topic)} (${Math.floor((end-start)/60)}:${String((end-start)%60).padStart(2,'0')} min)</summary><p>Im Word-Tutorial von Peter Biet, ${time(start)}–${time(end)}.</p><div data-player><button type="button" class="quiet" data-video="${id}">${icon('play')} YouTube-Ausschnitt laden</button></div><p class="small">${external('https://www.youtube.com/watch?v=EbJdD68sv5M&t='+start+'s','Auf YouTube ab '+time(start)+' öffnen')}</p></details>`;
   }
-  function aside(card,idx) {
-    const self=idx===card.blocks.length;
-    return `<aside class="sheet-aside">${self?'':samples(card,idx)}<section class="aside50"><h2>In diesem Auftrag</h2><ol class="side-route">${[...card.blocks.map(b=>b.title),'Selbstkontrolle'].map((title,n)=>`<li><button type="button" data-stage="${n}" ${n===idx?'aria-current="step"':''}><span>${n===card.blocks.length?'✓':n+1}</span><span>${esc(title)}</span></button></li>`).join('')}</ol>${videoHelp(card.id)}</section></aside>`;
+  function stageUrl(card,n) {
+    return '#'+card.id+'/'+(n+1);
   }
-  function stageButtons(idx,length) {
-    return `<nav class="stage-nav" aria-label="Arbeitsschritte">${idx>0?`<button type="button" class="quiet" data-stage="${idx-1}">${icon('back')} Zurück</button>`:`<a href="#uebersicht" class="textlink">Übersicht</a>`}<span class="stage-count">Schritt ${idx+1} von ${length}</span><button type="button" class="button" data-stage="${idx+1}">${idx===length-1?'Zur Selbstkontrolle':'Nächster Schritt'} ${icon('arrow')}</button></nav>`;
+  function stageLabel(card,n) {
+    return n===card.blocks.length ? 'Selbstkontrolle' : 'Schritt '+(n+1)+' von '+card.blocks.length;
+  }
+  function checkpoint(card) {
+    const done=card.checks.filter((_,i)=>stored(card).checks?.[i]).length;
+    return `${done} von ${card.checks.length} geprüft`;
+  }
+  function chooseTask(card) {
+    return `<label class="task-picker"><span>Auftrag wechseln</span><select data-jumptask aria-label="Auftrag direkt öffnen">${['P','W'].map(group=>`<optgroup label="${group==='P'?'Pflichtaufgaben':'Wahlaufgaben'}">${cards.filter(c=>c.id[0]===group).map(c=>`<option value="${c.id}" ${c===card?'selected':''}>${c.id} · ${esc(c.title)}${stored(c).done?' · geprüft':''}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+  }
+  function neighbours(card) {
+    const i=cards.indexOf(card);
+    const prev=i ? cards[i-1] : null;
+    const next=cards[i+1];
+    const prevText=prev?'Vorheriger Auftrag · '+prev.id:'Zum Arbeitsplatz';
+    const nextText=card.id==='P7'?'Wahlaufgaben ansehen':next?'Nächster Auftrag · '+next.id:'Zur Wahlübersicht';
+    return `<a class="jump-prev" href="#${prev?prev.id:'start'}">${esc(prevText)}</a><a class="jump-next" href="#${card.id==='P7'?'wahl':next?next.id:'wahl'}">${esc(nextText)}</a>`;
+  }
+  function workbar(card,idx) {
+    return `<nav class="workbar" aria-label="Zwischen Aufträgen wechseln"><div class="work-position"><b>${card.id}</b><span>${stageLabel(card,idx)}</span></div>${chooseTask(card)}<div class="work-neighbours">${neighbours(card)}</div></nav>`;
+  }
+  function stepIndex(card,idx) {
+    const titles=[...card.blocks.map(b=>b.title),'Selbstkontrolle'];
+    return `<nav class="step-index" aria-label="Schritte dieses Auftrags"><h2>Schritte in ${card.id}</h2><ol>${titles.map((t,n)=>`<li><a href="${stageUrl(card,n)}" ${n===idx?'aria-current="step"':''}><span>${n===card.blocks.length?'✓':n+1}</span>${esc(t)}</a></li>`).join('')}</ol></nav>`;
+  }
+  function stageButtons(card,idx) {
+    const first=idx===0, last=idx===card.blocks.length;
+    const previous=first?'':`<a class="quiet" href="${stageUrl(card,idx-1)}">Schritt zurück</a>`;
+    const forward=last?'':`<a class="button" href="${stageUrl(card,idx+1)}">${idx===card.blocks.length-1?'Zur Selbstkontrolle':'Nächster Schritt'}</a>`;
+    return `<nav class="stage-nav" aria-label="Schritt wechseln">${previous}<span class="stage-count">${stageLabel(card,idx)}</span>${forward}</nav>`;
+  }
+  function taskFooter(card) {
+    return `<nav class="task-footer" aria-label="Auftrag wechseln am Seitenende"><span>Auftrag wechseln</span><div>${neighbours(card)}</div></nav>`;
+  }
+  function questionBox(q) {
+    if(!q) return '';
+    return `<fieldset class="quick-question"><legend>Kurz entscheiden</legend><p>${esc(q.prompt)}</p><div class="answers">${q.answers.map((a,i)=>`<button type="button" class="quiet" data-answer="${i}" aria-pressed="false">${esc(a.text)}</button>`).join('')}</div><p class="feedback" role="status" aria-live="polite"></p></fieldset>`;
+  }
+  function action(s,b,number,current) {
+    const a=typeof s==='string'?{text:s}:s;
+    let visual='';
+    if(a.visual) {
+      const chosen=asShot(a.visual);
+      if(chosen) {
+        const caption = a.caption || chosen.caption;
+        visual=figure({...chosen,caption,alt:shots[a.visual]?chosen.alt:caption});
+      }
+    }
+    return `<li data-line="${number}" style="--line-number:'${number+1}'" ${singleInstruction&&number!==current?'hidden':''}><div class="action-body"><p class="action-text">${rich(a.text)}</p>${a.copyHere?copyBox(b.copy):''}${visual}${a.hint?`<details class="line-hint"><summary>Hilfe dazu</summary><p>${rich(a.hint)}</p></details>`:''}</div></li>`;
   }
   function blockView(card,idx) {
-    const b = card.blocks[idx];
-    const pictures=allCardShots(card,idx);
-    const example=b.image || fallbackSample(card.id,idx);
-    const smallExample=example?`<details class="mobile-example compact-guide"><summary>Muster zu diesem Schritt ansehen</summary>${(Array.isArray(example)?example:[example]).map(figure).join('')}</details>` : '';
-    const sim=card.id==='P1'&&idx===0?'<details class="help50"><summary>Was ändert sich bei den drei Tastenbefehlen?</summary><w50-umbrueche></w50-umbrueche></details>':'';
-    return `<article class="exercise"><header class="exercise-head"><p class="kicker">Schritt ${idx+1} von ${card.blocks.length}</p><h2 tabindex="-1" data-stage-title>${esc(b.title)}</h2></header><div class="step-body">${smallExample}
-    ${card.id==='W2'&&idx===0?downloadList(['Versionstest_Start.docx','Versionstest_Stand2.docx']):''}
-    <ol class="step-list">${b.steps.map(s=>`<li><span>${rich(s)}</span></li>`).join('')}</ol>
-    ${copyBox(b.copy)}
-    ${pictures.length?`<section class="guides"><h3 class="gallery-title">Hier klicken Sie</h3><div class="shots">${pictures.map(figure).join('')}</div></section>`:''}
-    <div class="result-box"><h3>${icon('see')} Daran erkennen Sie das Ergebnis</h3><p>${rich(b.result)}</p></div>
-    ${b.help?.length||sim?`<section class="help-stack"><h3>Hilfe zu diesem Schritt</h3>${helpDetails(b)}${sim}</section>`:''}
-    </div>${stageButtons(idx,card.blocks.length)}</article>`;
+    const b=card.blocks[idx];
+    const state=stored(card);
+    const current=Math.min(Math.max(state.lineStage===idx?Number(state.line)||0:0,0),b.steps.length-1);
+    const images=b.image?(Array.isArray(b.image)?b.image:[b.image]):[];
+    const sample=images.map(img=>{const s=asShot(img);return figure({...s,caption:b.imageCaption||b.result,alt:s.alt==='Muster zum Arbeitsschritt'?b.result:s.alt});}).join('');
+    const sim=card.id==='P1' && idx===0 ? '<details class="help50"><summary>Was bewirken die drei Tastenbefehle?</summary><w50-umbrueche></w50-umbrueche></details>' : '';
+    return `<article class="exercise"><header class="exercise-head"><p class="kicker">${esc(card.id)} · ${stageLabel(card,idx)}</p><h2 tabindex="-1" data-stage-title>${esc(b.title)}</h2>${b.why?`<p class="lesson-why">${rich(b.why)}</p>`:''}<p class="active-file">${icon('file')} Datei <strong>${esc(b.file||fileName(card.file))}</strong></p></header>
+      <div class="step-body">${b.downloads?downloadList(b.downloads):''}<div class="reading-tools"><span>Anleitung lesen</span><div role="group" aria-label="Anzeige der Anweisungen"><button type="button" data-mode="all" aria-pressed="${!singleInstruction}">Alle</button><button type="button" data-mode="single" aria-pressed="${singleInstruction}">Einzeln</button></div></div><ol class="step-list action-list" data-lines>${b.steps.map((s,n)=>action(s,b,n,current)).join('')}</ol>
+      <div class="line-controls" data-line-controls ${singleInstruction?'':'hidden'}><span role="status" data-line-count>Anweisung ${current+1} von ${b.steps.length}</span><button class="quiet" type="button" data-line-move="-1" ${current===0?'disabled':''}>Eine zurück</button><button class="quiet" type="button" data-line-move="1" ${current===b.steps.length-1?'disabled':''}>Eine weiter</button></div>
+      ${b.copy && !b.steps.some(s=>s.copyHere)?copyBox(b.copy):''}
+      <section class="result-box"><h3>${icon('see')} Prüfen Sie Ihr Ergebnis</h3><p>${rich(b.result)}</p>${sample}</section>
+      ${b.practice?`<section class="transfer"><h3>Jetzt selbst anwenden</h3><p>${rich(b.practice)}</p></section>`:''}${questionBox(b.question)}
+      ${b.help?.length||sim?`<section class="help-stack"><h3>Falls Sie feststecken</h3>${helpDetails(b)}${sim}</section>`:''}
+      </div>${stageButtons(card,idx)}</article>`;
   }
-  function nextLink(card) {
-    const i=cards.indexOf(card);
-    if(card.id==='P7')return linkButton('#wahl','Wahlaufgabe auswählen');
-    if(card.id[0]==='W')return linkButton('#wahl','Zur Wahlübersicht');
-    return cards[i+1]?linkButton('#'+cards[i+1].id,'Weiter mit '+cards[i+1].id):linkButton('#uebersicht','Zur Übersicht');
+  function updateReading(mode,offset=0) {
+    const card=cardMap.get(view);
+    const block=card?.blocks[activeBlock];
+    if(!block)return;
+    const state=stored(card);
+    const previous=state.lineStage===activeBlock ? Number(state.line)||0 : 0;
+    const line=Math.max(0,Math.min(previous+offset,block.steps.length-1));
+    if(mode) {
+      singleInstruction=mode==='single';
+      try{localStorage.setItem('mediainfolab_w50_single',JSON.stringify(singleInstruction));}catch{}
+    }
+    if(offset)writeCard(card,{lineStage:activeBlock,line});
+    book.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String((el.dataset.mode==='single')===singleInstruction)));
+    book.querySelectorAll('[data-line]').forEach(el=>{el.hidden=singleInstruction&&Number(el.dataset.line)!==line;});
+    book.querySelector('[data-line-controls]').hidden=!singleInstruction;
+    book.querySelector('[data-line-count]').textContent='Anweisung '+(line+1)+' von '+block.steps.length;
+    book.querySelector('[data-line-move="-1"]').disabled=line===0;
+    book.querySelector('[data-line-move="1"]').disabled=line===block.steps.length-1;
+    if(offset)book.querySelector('[data-lines]').scrollIntoView({block:'start',behavior:'instant'});
   }
   function checksView(card) {
     const st=stored(card);
-    const n=card.checks.filter((_,i)=>st.checks?.[i]).length;
-    return `<section class="checks50"><p class="kicker">Auftrag ${esc(card.id)}</p><h2 tabindex="-1" data-stage-title>Ergebnis selbst prüfen</h2><p>Vergleichen Sie Ihr Dokument mit den Aussagen. Setzen Sie bei jeder erfüllten Aussage ein Häkchen.</p>
+    return `<section class="checks50"><p class="kicker">Auftrag ${esc(card.id)} · Selbstkontrolle</p><h2 tabindex="-1" data-stage-title>Prüfen Sie Ihre Arbeit</h2><p>Öffnen Sie Ihr Ergebnis in Word oder im PDF. Haken Sie ab, was Sie darin zeigen können.</p>
     <div class="check-list">${card.checks.map((c,i)=>`<label><input type="checkbox" data-check="${i}"${st.checks?.[i]?' checked':''}><span>${rich(c)}</span></label>`).join('')}</div>
-    <p class="check-summary" data-check-summary>${n} von ${card.checks.length} geprüft${st.done?' · Auftrag abgeschlossen':''}</p><div class="actions"><button type="button" class="quiet" data-stage="${card.blocks.length-1}">${icon('back')} Zum letzten Schritt</button><span data-next ${st.done?'':'hidden'}>${nextLink(card)}</span></div></section>`;
+    <p class="check-summary" data-check-summary>${checkpoint(card)}${st.done?' · Auftrag abgeschlossen':''}</p>
+    <div class="actions"><a href="${stageUrl(card,0)}" class="quiet">Ersten Schritt öffnen</a><span data-next>${card.id==='P7'?linkButton('#wahl','Wahlaufgabe auswählen'):card.id[0]==='W'?linkButton('#wahl','Weitere Wahlaufgaben'):linkButton('#P'+(Number(card.id.slice(1))+1),'Weiter mit P'+(Number(card.id.slice(1))+1))}</span></div>
+    ${stageButtons(card,card.blocks.length)}</section>`;
   }
   function task(card,idx) {
-    return `<header class="page-header"><p class="kicker">${card.id[0]==='W'?'Wahlaufgabe':'Pflichtaufgabe'} ${esc(card.id)}</p><h1 tabindex="-1">${esc(card.title)}</h1><p class="work-intro">${rich(card.goal)}</p><div class="mini-meta"><span>${icon('file')} ${esc(fileName(card.file))}</span><span aria-hidden="true">·</span>${statusNode(card)}</div></header><div class="task-layout"><div class="sheet-main">${idx===card.blocks.length?checksView(card):blockView(card,idx)}</div>${aside(card,idx)}</div>`;
+    const index=stepIndex(card,idx);
+    const legacy=stored(card).previousChecks ? '<div class="prior-work">Ihr früherer Arbeitsstand ist gespeichert. Prüfen Sie die neuen Übungen mit der Selbstkontrolle.</div>' : '';
+    return `${workbar(card,idx)}<header class="page-header lesson-title"><div><p class="kicker">${card.id[0]==='W'?'Wahlaufgabe':'Pflichtaufgabe'} ${esc(card.id)}${card.duration?' · '+esc(card.duration):''}</p><h1 tabindex="-1">${esc(card.title)}</h1><p class="work-intro">${rich(card.goal)}</p></div><div class="mini-meta">${statusNode(card)}</div></header>${legacy}
+    <details class="mobile-route"><summary>${stageLabel(card,idx)} · Schritte anzeigen</summary>${index}</details>
+    <div class="task-layout"><div class="sheet-main">${idx===card.blocks.length?checksView(card):blockView(card,idx)}${taskFooter(card)}</div><aside class="sheet-aside"><div class="side-card">${index}${videoHelp(card.id)}</div></aside></div>`;
   }
   function optional() {
-    return `${pageHead('Nach der Teams-Abgabe','Wahlaufgaben','Wählen Sie eine Vertiefung, die Sie brauchen können. Für Ihre Änderungen verwenden Sie eine Übungskopie oder die bereitgestellten Testdateien.')}<div class="board-grid">${boardPanel(cards.filter(c=>c.id[0]==='W'),'Vertiefungen')}<div class="home-help"><h3>Abgabe kontrolliert?</h3><p>In Teams sehen Sie bei Ihrer Aufgabe die beiden PDFs und eine Bestätigung der Abgabe.</p><a href="#abgabe">Zur Anleitung für die Abgabe →</a></div></div>`;
+    const photos={W1:'zellen-verbinden.webp',W2:'versionstest.webp',W3:'wahl-weg-seiten.svg',W4:'wahl-tausch.svg',W5:'wahl-raumhinweis.svg',W6:'wahl-ausleihe-endstand.svg'};
+    const hints={W1:'Zellen verbinden und teilen',W2:'Eine frühere Dateifassung zurückholen',W3:'Absätze, Seitenumbruch und Fusszeile',W4:'Zeilen, Spalten und Fachfarben',W5:'A3, Schriftgrösse und Lesbarkeit',W6:'Mehrere Word-Funktionen ohne Vorlage anwenden'};
+    return `${pageHead('Wahlaufgaben · nach der Abgabe','Was möchten Sie vertiefen?','Wählen Sie nach der Teams-Abgabe einen Auftrag. Wenn Sie fertig sind, dürfen Sie einen weiteren wählen. Sie arbeiten an Übungskopien oder neuen Dokumenten.')}<div class="choice-grid">${cards.filter(c=>c.id[0]==='W').map(c=>`<a class="choice-card" href="#${c.id}"><div class="choice-preview"><img loading="lazy" src="${materialPath+photos[c.id]}" alt=""></div><div class="choice-line"><span class="task-id opt">${c.id}</span><span class="small">${esc(c.duration||'')}</span></div><h2>${esc(c.title)}</h2><p>${esc(hints[c.id])}</p>${statusNode(c)}</a>`).join('')}</div><div class="task-footer"><span>Ihre zwei PDFs</span><div><a href="#abgabe">Teams-Abgabe nachsehen</a><a href="#uebersicht">Mein Arbeitsstand</a></div></div>`;
+
   }
   function sourceView() {
     const urls = new Map();
@@ -244,21 +290,23 @@
     return `${pageHead('Nachschlagen','Bildnachweise und Hilfen','Die Dokumentmuster zeigen die Ergebnisse der Werkstatt. Bei den Klickwegen können Beschriftungen je nach Sprache, Fensterbreite und Microsoft-365-Version etwas abweichen.')}<div class="prep-blocks"><section class="panel prep-block"><h2>Word für Windows</h2><ul class="source-list">${[...urls.entries()].map(([url,title])=>`<li>${external(url,title)}</li>`).join('')}<li>${external('https://www.youtube.com/watch?v=EbJdD68sv5M','Word-Tutorial von Peter Biet')}</li></ul></section><section class="panel prep-block"><h2>OneDrive und Teams</h2><ul class="source-list">${Object.entries({upload:'Microsoft · Dateien hochladen',open:'Microsoft · In der Desktop-App öffnen',turnin:'Microsoft · Teams-Aufgabe abgeben',teams:'IGS Kathi · Teams für Lernende',cloud:'StrikePlagiarism · Teams-Menü «Cloud files»'}).map(([key,title])=>`<li>${external(sources49[key],title)}</li>`).join('')}</ul></section></div>`;
   }
   function routeName() {
-    const hash=location.hash.slice(1);
-    if(cardMap.has(hash.toUpperCase())) return hash.toUpperCase();
-    return ['start','abgabe','wahl','quellen'].includes(hash.toLowerCase())?hash.toLowerCase():'uebersicht';
+    const top=location.hash.slice(1).split('/')[0];
+    if(cardMap.has(top.toUpperCase())) return top.toUpperCase();
+    return ['start','abgabe','wahl','quellen'].includes(top.toLowerCase())?top.toLowerCase():'uebersicht';
   }
   function announce(msg) {document.getElementById('work-status').textContent=msg;}
   function render(resetFocus=false,register=true) {
     if(!cards.length) {book.innerHTML='<p>Die Aufträge konnten nicht geladen werden. Laden Sie die Seite neu.</p>';return;}
-    const route=routeName();
-    const previous=view;
+    const route=routeName(), previous=view, previousBlock=activeBlock;
     view=route==='abgabe'?'P7':route;
     const card=cardMap.get(view);
     zoomSources=[];
     if(card) {
-      const end=card.blocks.length;
-      activeBlock=route==='abgabe'?end-1:Math.max(0,Math.min(Number(stored(card).block)||0,end));
+      const end=card.blocks.length, part=location.hash.split('/')[1];
+      const specified=/^[1-9]\d*$/.test(part||'');
+      const position=specified?Number(part)-1:Number(stored(card).block)||0;
+      activeBlock=route==='abgabe'?end-1:Math.max(0,Math.min(position,end));
+      if(route===view && !specified)history.replaceState(null,'',stageUrl(card,activeBlock));
       if(register && (stored(card).block!==activeBlock||!stored(card).started||progress.last!==view))writeCard(card,{block:activeBlock});
       book.innerHTML=task(card,activeBlock);
     } else if(view==='start') book.innerHTML=prep();
@@ -268,20 +316,12 @@
     document.querySelectorAll('.week-nav nav a').forEach(a=>{if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     document.title=(card?card.id+' · '+card.title:'Woche 50 · Word im Schulalltag')+' · MedienInfoLab';
     if(resetFocus && previous) {
-      book.querySelector('h1')?.focus({preventScroll:true});
-      document.getElementById('main').scrollIntoView({block:'start',behavior:'instant'});
+      const within=previous===view && previousBlock!==activeBlock;
+      const target=within ? book.querySelector('[data-stage-title]') : book.querySelector('h1');
+      target?.focus({preventScroll:true});
+      const scrollTarget=within ? book.querySelector('.exercise-head,.checks50') : document.getElementById('main');
+      scrollTarget?.scrollIntoView({block:'start',behavior:'instant'});
     }
-  }
-  function changeStage(n) {
-    const c=cardMap.get(view);
-    if(!c || n<0||n>c.blocks.length||!Number.isInteger(n))return;
-    if(routeName()==='abgabe' && n!==c.blocks.length-1)history.replaceState(null,'','#P7');
-    activeBlock=n;
-    writeCard(c,{block:n});
-    render();
-    const title=book.querySelector('[data-stage-title]');
-    title?.focus({preventScroll:true});
-    title?.scrollIntoView({block:'start',behavior:'instant'});
   }
   function markCheck(input) {
     const card=cardMap.get(view);
@@ -292,14 +332,14 @@
       const checks=Array.isArray(current.checks)?current.checks.slice():[];
       checks[idx]=input.checked;
       const done=card.checks.every((_,i)=>!!checks[i]);
-      p.tasks[card.id]={...current,started:true,block:card.blocks.length,checks,done};
+      p.tasks[card.id]={...current,revision:2,rechecked:true,started:true,block:card.blocks.length,checks,done};
       p.last=card.id;
     });
     const st=stored(card);
     const n=card.checks.filter((_,i)=>st.checks[i]).length;
     const text=`${n} von ${card.checks.length} geprüft${st.done?' · Auftrag abgeschlossen':''}`;
     book.querySelector('[data-check-summary]').textContent=text;
-    book.querySelector('[data-next]').hidden=!st.done;
+
     book.querySelector('.mini-meta .status').outerHTML=statusNode(card);
     announce(text);
   }
@@ -322,7 +362,7 @@
       try{ok=document.execCommand('copy');}catch{}
       if(ok)selection.removeAllRanges();
     }
-    status.textContent=ok?' Kopiert. Wechseln Sie nun in Word.':' Der Tipp ist markiert. Drücken Sie Ctrl + C.';
+    status.textContent=ok?' Kopiert. Wechseln Sie nun in Word.':' Der Text ist markiert. Drücken Sie Ctrl + C.';
   }
   function enlarge(i) {
     const shot=zoomSources[i];
@@ -338,7 +378,17 @@
   book.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button) return;
-    if(button.hasAttribute('data-stage'))changeStage(Number(button.dataset.stage));
+    if(button.hasAttribute('data-mode'))updateReading(button.dataset.mode);
+    else if(button.hasAttribute('data-line-move'))updateReading(null,Number(button.dataset.lineMove));
+    else if(button.hasAttribute('data-answer')){
+      const q=cardMap.get(view)?.blocks[activeBlock]?.question;
+      const chosen=q?.answers[Number(button.dataset.answer)];
+      if(!chosen)return;
+      const group=button.closest('.quick-question');
+      group.querySelectorAll('[data-answer]').forEach(b=>{b.setAttribute('aria-pressed',String(b===button));b.classList.remove('correct','retry');});
+      button.classList.add(chosen.right?'correct':'retry');
+      group.querySelector('.feedback').textContent=chosen.feedback;
+    }
     else if(button.hasAttribute('data-copy'))copyText();
     else if(button.hasAttribute('data-zoom'))enlarge(Number(button.dataset.zoom));
     else if(button.hasAttribute('data-video')){
@@ -348,7 +398,7 @@
       button.closest('[data-player]').innerHTML=`<iframe class="chapter-video" title="${esc(title)} · Word-Tutorial" src="https://www.youtube-nocookie.com/embed/EbJdD68sv5M?start=${from}&amp;end=${to}&amp;autoplay=1&amp;rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
     }
   });
-  book.addEventListener('change',event=>{if(event.target.matches('[data-check]'))markCheck(event.target);});
+  book.addEventListener('change',event=>{if(event.target.matches('[data-check]'))markCheck(event.target); else if(event.target.matches('[data-jumptask]') && cardMap.has(event.target.value))location.hash=event.target.value;});
   dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   dialog.addEventListener('close',()=>focusReturn?.focus());

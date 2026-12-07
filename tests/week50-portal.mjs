@@ -16,7 +16,7 @@ try {
   await page.locator('.student-access-form button').click();
   await page.locator('.hero-week a[href="#woche-50"]').click();
   await page.locator('#week50-title').waitFor();
-  assert.equal(await page.locator('[data-week50-task]').count(), 9);
+  assert.equal(await page.locator('[data-week50-task]').count(), 13);
   assert.equal(await page.locator('[data-week50-next]').getAttribute('href'), 'woche50.html#start');
   const state = {last: 'P2', tasks: {P1: {started: true, done: true}, P2: {started: true, done: false}}};
   async function updateState(value) {
@@ -27,7 +27,7 @@ try {
   }
   await updateState(state);
   const status = id => page.locator(`[data-week50-task="${id}"] [data-week50-status]`).textContent();
-  assert.equal(await status('P1'), 'Geprüft');
+  assert.equal(await status('P1'), 'Früher geprüft');
   assert.equal(await status('P2'), 'Begonnen');
   assert.equal(await status('P3'), 'Offen');
   assert.equal(await page.locator('[data-week50-next]').getAttribute('href'), 'woche50.html#P2');
@@ -51,7 +51,7 @@ try {
   await page.locator('.student-access-form button').click();
   assert.equal(await status('P1'), 'Offen');
   assert.equal(await page.locator('[data-week50-group="required"]').textContent(), '0 von 7 geprüft');
-  console.log('Woche 50: Startseite, Archiv, Schulkonten, neun Aufträge und mobile Ansicht geprüft.');
+  console.log('Woche 50: Startseite, Archiv, Schulkonten, dreizehn Aufträge und mobile Ansicht geprüft.');
 } finally {
   await browser.close();
 }

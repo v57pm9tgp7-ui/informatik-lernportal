@@ -17,7 +17,7 @@ const load = (pathname, method = 'GET') => worker.fetch(new Request('https://med
 
 test('week 50 downloads serve the original file under its correct name', async () => {
   const names = (await fs.readdir(path.join(dist, dir))).filter(name => /\.(docx|pdf)$/.test(name));
-  assert.equal(names.filter(name => name.endsWith('.docx')).length, 5);
+  assert.equal(names.filter(name => name.endsWith('.docx')).length, 6);
   assert.equal(names.filter(name => name.endsWith('.pdf')).length, 4);
   for (const name of names) {
     const ext = path.extname(name);

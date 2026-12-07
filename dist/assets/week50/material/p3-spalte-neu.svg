@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 350 132" width="350" height="132"><title>Rechts von Freitag ist eine ganze, noch leere Spalte entstanden.</title>
+<rect x="0" y="0" width="350" height="132" rx="0" fill="#f1f6f6" stroke="none" stroke-width="1"/>
+<rect x="12" y="12" width="124" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="35.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40">Donnerstag</text>
+<rect x="136" y="12" width="97" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="145" y="35.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40">Freitag</text>
+<rect x="233" y="12" width="105" height="36" rx="0" fill="#dfebff" stroke="#92a8ae" stroke-width="1"/>
+<text x="242" y="35.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="12" y="48" width="124" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="71.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="136" y="48" width="97" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="145" y="71.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="233" y="48" width="105" height="36" rx="0" fill="#dfebff" stroke="#92a8ae" stroke-width="1"/>
+<text x="242" y="71.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="12" y="84" width="124" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="107.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="136" y="84" width="97" height="36" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="145" y="107.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="233" y="84" width="105" height="36" rx="0" fill="#dfebff" stroke="#92a8ae" stroke-width="1"/>
+<text x="242" y="107.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="234.5" y="13.5" width="102" height="105" rx="0" fill="none" stroke="#205bb4" stroke-width="3"/>
+</svg>

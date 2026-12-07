@@ -5,7 +5,7 @@ const WEEK50_MATERIAL = '/assets/week50/material/';
 const docxType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const files = [
   'Wordhilfe_Start.docx', 'Stundenplan_Start.docx', 'Layout_Start.docx',
-  'Versionstest_Start.docx', 'Versionstest_Stand2.docx', 'Wordhilfe_Muster.pdf',
+  'wahl-Infoblatt_Start.docx', 'Versionstest_Start.docx', 'Versionstest_Stand2.docx', 'Wordhilfe_Muster.pdf',
   'Stundenplan_Muster.pdf', 'Layout_A4_Quer.pdf', 'Layout_A3_Quer.pdf',
 ];
 

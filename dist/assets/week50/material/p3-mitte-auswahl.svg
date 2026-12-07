@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 332 144" width="332" height="144"><title>Im Ausschnitt ist Mittwoch als ganze Spalte gewählt.</title>
+<rect x="0" y="0" width="332" height="144" rx="0" fill="#f1f6f6" stroke="none" stroke-width="1"/>
+<rect x="12" y="12" width="154" height="30" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="32.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172f40">Dienstag</text>
+<rect x="166" y="12" width="154" height="30" rx="0" fill="#dfebff" stroke="#92a8ae" stroke-width="1"/>
+<text x="243.0" y="32.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#172f40">Mittwoch</text>
+<rect x="12" y="42" width="154" height="30" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="62.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172f40">Mathematik</text>
+<rect x="166" y="42" width="154" height="30" rx="0" fill="#dfebff" stroke="#92a8ae" stroke-width="1"/>
+<text x="243.0" y="62.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#172f40">Englisch</text>
+<rect x="12" y="72" width="154" height="30" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="92.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172f40">Mathematik</text>
+<rect x="166" y="72" width="154" height="30" rx="0" fill="#dfebff" stroke="#92a8ae" stroke-width="1"/>
+<text x="243.0" y="92.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#172f40">Informatik</text>
+<rect x="12" y="102" width="154" height="30" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="122.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#172f40">Sport</text>
+<rect x="166" y="102" width="154" height="30" rx="0" fill="#dfebff" stroke="#92a8ae" stroke-width="1"/>
+<text x="243.0" y="122.25" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#172f40">Informatik</text>
+<rect x="167.5" y="13.5" width="151" height="117" rx="0" fill="none" stroke="#205bb4" stroke-width="3"/>
+</svg>

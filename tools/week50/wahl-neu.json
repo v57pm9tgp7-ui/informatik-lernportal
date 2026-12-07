@@ -1,0 +1,361 @@
+[
+  {
+    "id": "W3",
+    "title": "Eine Wegbeschreibung auf zwei Seiten setzen",
+    "file": "Neue Datei Wegbeschreibung.docx",
+    "duration": "20–30 Min.",
+    "goal": "Wer den Hinweg braucht, nimmt Blatt 1. Der Rückweg steht auf Blatt 2. Verwenden Sie die Beispieldaten oder beschreiben Sie einen Weg, den Sie selbst gut kennen.",
+    "blocks": [
+      {
+        "title": "Den Hinweg schreiben",
+        "steps": [
+          "Öffnen Sie in der Word-App ein leeres Dokument.",
+          {
+            "text": "Speichern Sie es als «Wegbeschreibung.docx» in Ihrem OneDrive-Ordner «Woche 50».",
+            "hint": "Öffnen Sie unter «Datei» den Punkt «Speichern unter». Wählen Sie Ihr Schul-OneDrive."
+          },
+          {
+            "text": "Fügen Sie den Text für den Hinweg in Word ein. Wenn Sie einen eigenen Weg beschreiben, ersetzen Sie die Beispieldaten durch Ihre Angaben.",
+            "copyHere": true
+          },
+          {
+            "text": "Schreiben Sie den Namen, die Strasse und den Ort untereinander.",
+            "visual": "wahl-weg-adresse.svg",
+            "caption": "Bei eingeschaltetem ¶ sehen Sie zwei Zeilenwechsel und am Ende ein Absatzzeichen.",
+            "hint": "Entfernen Sie den ersten Schrägstrich mit seinen Leerzeichen. Drücken Sie dort Shift + Enter. Wiederholen Sie es beim zweiten Schrägstrich."
+          },
+          "Machen Sie «Hinweg» zu einer gut sichtbaren Überschrift.",
+          {
+            "text": "Schreiben Sie die drei Wegabschnitte als nummerierte Liste.",
+            "hint": "Markieren Sie nur die drei Absätze mit den Wegschritten. Klicken Sie unter «Start» auf «Nummerierung»."
+          }
+        ],
+        "result": "Die Zieladresse lässt sich als ein Block lesen. Darunter stehen drei nummerierte Wegschritte.",
+        "copy": {
+          "text": "Hinweg\nWerkraum / Musterweg 4 / 3000 Bern\nGehen Sie vom Haupteingang geradeaus bis zur Treppe.\nSteigen Sie ein Stockwerk hoch.\nGehen Sie oben nach rechts durch die blaue Tür. Dahinter liegt der Werkraum."
+        }
+      },
+      {
+        "title": "Den Rückweg auf Blatt 2 setzen",
+        "steps": [
+          "Klicken Sie ans Ende des letzten Wegschritts.",
+          {
+            "text": "Beenden Sie die Liste.",
+            "hint": "Drücken Sie nach dem letzten Wort zweimal Enter. Der Cursor steht jetzt in einer normalen Zeile."
+          },
+          "Drücken Sie Ctrl + Enter. Der Cursor springt auf die nächste Seite.",
+          {
+            "text": "Fügen Sie den Text für den Rückweg dort ein.",
+            "copyHere": true
+          },
+          "Gestalten Sie «Rückweg» wie die Überschrift auf Blatt 1.",
+          "Nummerieren Sie die drei Schritte für den Rückweg."
+        ],
+        "result": "Beide Wege haben einen eigenen Titel. Die Nummerierung auf Blatt 2 beginnt bei 1.",
+        "copy": {
+          "text": "Rückweg\nVerlassen Sie den Werkraum durch die blaue Tür.\nGehen Sie nach links zur Treppe und ein Stockwerk hinunter.\nFolgen Sie dem Gang bis zum Haupteingang."
+        },
+        "help": [
+          {
+            "q": "Die Liste auf Blatt 2 beginnt bei 4.",
+            "a": "Klicken Sie mit der rechten Maustaste auf diese Zahl. Wählen Sie «Neu beginnen mit 1» oder «Neu starten bei 1»."
+          }
+        ]
+      },
+      {
+        "title": "Prüfen, was bei einer Änderung passiert",
+        "steps": [
+          {
+            "text": "Setzen Sie «Orientierung im Schulhaus» in die Kopfzeile.",
+            "hint": "Doppelklicken Sie in den oberen Seitenrand. Tippen Sie den Text einmal. Word zeigt ihn auf beiden Seiten."
+          },
+          {
+            "text": "Schreiben Sie in die Fusszeile Ihren Namen und dahinter « · Seite ».",
+            "hint": "Doppelklicken Sie in den unteren Seitenrand."
+          },
+          {
+            "text": "Fügen Sie dahinter eine automatische Seitenzahl ein.",
+            "visual": "wahl-weg-seiten.svg",
+            "caption": "Beide Seiten tragen die gleiche Kopfzeile. Der Rückweg hat die Seitenzahl 2.",
+            "hint": "Klicken Sie auf «Einfügen». Öffnen Sie «Seitenzahl». Wählen Sie «Aktuelle Position», dann «Einfache Zahl»."
+          },
+          "Ergänzen Sie auf Seite 1 einen eigenen Hinweis zur Orientierung. Schreiben Sie ihn vor den nummerierten Wegschritten.",
+          "Öffnen Sie die Druckvorschau mit Ctrl + P.",
+          "Lesen Sie beide Seiten. Könnte jemand den Weg allein anhand Ihrer Anleitung gehen?"
+        ],
+        "result": "Der neue Hinweis steht auf Seite 1. «Rückweg» beginnt weiterhin oben auf Seite 2.",
+        "practice": "Schliessen Sie die Vorschau. Ergänzen Sie bei einem Wegschritt ein gut sichtbares Merkmal. Prüfen Sie nochmals den Seitenanfang auf Blatt 2."
+      }
+    ],
+    "checks": [
+      "Meine Adresse enthält zwei Zeilenwechsel. In der Ansicht mit ¶ sehe ich dafür zweimal ↵.",
+      "Jeder Weg hat drei nummerierte Schritte. Beide Listen beginnen bei 1.",
+      "Auch nach einer Ergänzung auf Blatt 1 beginnt der Rückweg oben auf Blatt 2.",
+      "Die Fusszeilen zeigen meinen Namen sowie Seite 1 und Seite 2."
+    ]
+  },
+  {
+    "id": "W4",
+    "title": "Den Stundenplan für eine geänderte Woche anpassen",
+    "file": "Kopie Ihres Stundenplans",
+    "duration": "20–25 Min.",
+    "goal": "In Ihrem Plan tauschen zwei Fächer, ein Lernatelier kommt dazu und ein Termin fällt wieder weg. Spielen Sie die Änderungen an einer Kopie Ihres eigenen Plans durch.",
+    "blocks": [
+      {
+        "title": "Zwei Lektionen tauschen",
+        "steps": [
+          {
+            "text": "Speichern Sie Ihren Stundenplan in Word als eigene Kopie «Stundenplan_Aenderungen.docx».",
+            "hint": "Öffnen Sie «Datei» und wählen Sie «Kopie speichern» oder «Speichern unter». Nutzen Sie Ihren Ordner «Woche 50»."
+          },
+          "Kontrollieren Sie den Dateinamen oben im Word-Fenster.",
+          "Wählen Sie an einem Tag zwei Zeitblöcke mit unterschiedlichen Fächern. Notieren Sie beide ursprünglichen Fachnamen kurz auf Papier.",
+          "Schreiben Sie in das obere Feld den Fachnamen aus dem unteren Feld.",
+          "Schreiben Sie in das untere Feld den Fachnamen aus dem oberen Feld.",
+          {
+            "text": "Geben Sie beiden Fächern ihre bisherigen Fachfarben.",
+            "visual": "wahl-tausch.svg",
+            "caption": "Beispiel am Montag. Deutsch und Englisch wechseln die Zeit. Die Farben gehören weiterhin zu ihren Fächern.",
+            "hint": "Klicken Sie in ein Fachfeld. Öffnen Sie «Tabellenentwurf» und wählen Sie unter «Schattierung» seine Fachfarbe."
+          }
+        ],
+        "result": "Die Uhrzeiten sind gleich geblieben. In den zwei ausgewählten Feldern stehen die Fächer in umgekehrter Reihenfolge.",
+        "help": [
+          {
+            "q": "Mein Plan hat an diesem Tag nur ein Fach.",
+            "a": "Nehmen Sie einen anderen Tag oder zwei gleich lange Zeitblöcke an unterschiedlichen Tagen."
+          }
+        ]
+      },
+      {
+        "title": "Einen zusätzlichen Block eintragen",
+        "steps": [
+          {
+            "text": "Fügen Sie unter der letzten Zeitzeile eine neue Zeile ein.",
+            "hint": "Klicken Sie in die letzte Zeitzeile. Öffnen Sie «Tabellenlayout». Wählen Sie «Darunter einfügen»."
+          },
+          "Tragen Sie links «16.00–16.30» ein. Ist diese Zeit in Ihrem Plan schon belegt? Wählen Sie die nächste freie halbe Stunde nach Unterrichtsschluss.",
+          "Schreiben Sie bei Donnerstag in der neuen Zeile «Lernatelier».",
+          "Tragen Sie an den vier anderen Tagen in dieser Zeile «frei» ein.",
+          {
+            "text": "Geben Sie dem Lernatelier eine gut lesbare Fachfarbe.",
+            "visual": "wahl-zusatzblock.svg",
+            "caption": "Ausschnitt der neuen Zeile. Nur beim Donnerstag steht «Lernatelier»."
+          },
+          {
+            "text": "Markieren Sie die ganze Zeitspalte. Richten Sie die Uhrzeiten mittig aus.",
+            "hint": "Klicken Sie auf eine Uhrzeit. Öffnen Sie «Tabellenlayout» und dann «Auswählen». Wählen Sie «Spalte auswählen». Zentrieren Sie unter «Start»."
+          }
+        ],
+        "result": "Die neue Zeit steht in derselben Spalte wie die anderen Zeiten. Beim Donnerstag erscheint ein zusätzlicher Termin."
+      },
+      {
+        "title": "Eine Änderung selbständig einarbeiten",
+        "steps": [
+          "Ergänzen Sie unter dem Lernatelier eine weitere Zeile für «Sprechstunde». Wählen Sie dafür einen neuen Zeitblock.",
+          "Tragen Sie die Sprechstunde beim Dienstag ein.",
+          {
+            "text": "Die Sprechstunde fällt nun ganz weg. Entfernen Sie ihre ganze Tabellenzeile.",
+            "hint": "Klicken Sie in «Sprechstunde». Öffnen Sie unter «Tabellenlayout» den Punkt «Löschen». Wählen Sie «Zeilen löschen»."
+          },
+          {
+            "text": "Öffnen Sie mit Ctrl + P die Vorschau.",
+            "hint": "Das Blatt soll im A3-Querformat auf eine Seite passen. Wächst der Plan über den Rand, verringern Sie die Höhe besonders hoher Tabellenzeilen oder die Schriftgrösse in der Tabelle leicht."
+          },
+          "Lesen Sie den geänderten Tag mit den getauschten Fächern.",
+          "Lesen Sie am Donnerstag den letzten Termin."
+        ],
+        "result": "Ihr Plan passt auf eine Seite. Beide getauschten Fächer und das Lernatelier sind sichtbar. Die Zeile «Sprechstunde» ist entfernt.",
+        "practice": "Prüfen Sie Ihre Überarbeitung wie eine andere Person. Zu welcher Zeit findet das erste getauschte Fach jetzt statt? Wann endet das Lernatelier? Beantworten Sie beide Fragen nur mit der Vorschau."
+      }
+    ],
+    "checks": [
+      "Die Kopie enthält den Tausch. Die Fachfarben passen weiterhin zu den Fachnamen.",
+      "Das Lernatelier steht an genau einem Tag. Alle Uhrzeiten sind gleich ausgerichtet.",
+      "Die kurzfristig gestrichene Sprechstunde hinterlässt keine leere Zeile.",
+      "In der Vorschau ist der ganze Plan auf einer A3-Seite im Querformat lesbar."
+    ]
+  },
+  {
+    "id": "W5",
+    "title": "Einen A3-Aushang für einen Raumwechsel gestalten",
+    "file": "Neue Datei Raumwechsel.docx",
+    "duration": "15–25 Min.",
+    "goal": "Ein Hinweis an einer Tür muss aus einigen Schritten Entfernung lesbar sein. Gestalten Sie einen Aushang, auf dem Fach, neuer Raum und Zeit sofort auffallen.",
+    "blocks": [
+      {
+        "title": "Ein A3-Blatt vorbereiten",
+        "steps": [
+          "Öffnen Sie in der Word-App ein leeres Dokument.",
+          "Speichern Sie es als «Raumwechsel.docx» im Ordner «Woche 50».",
+          {
+            "text": "Stellen Sie das Papierformat A3 ein.",
+            "hint": "Klicken Sie oben auf «Layout». Öffnen Sie «Format» oder «Grösse». Wählen Sie «A3»."
+          },
+          {
+            "text": "Drehen Sie das Blatt ins Querformat.",
+            "hint": "Bleiben Sie bei «Layout». Klicken Sie auf «Ausrichtung». Wählen Sie «Querformat»."
+          },
+          {
+            "text": "Lesen Sie die Mitteilung. Entscheiden Sie, welche Information man von der Tür aus zuerst erkennen soll.",
+            "copyHere": true
+          }
+        ],
+        "result": "Das Blatt liegt quer. A3 im Querformat misst 42 × 29,7 cm.",
+        "copy": {
+          "text": "Am Dienstag findet Mathematik von 10.30 bis 11.15 Uhr in Raum 214 statt. Der Unterricht wurde von Raum 203 verlegt."
+        },
+        "help": [
+          {
+            "q": "A3 fehlt in der Liste.",
+            "a": "Öffnen Sie unter «Datei» die Druckansicht. Wählen Sie dort «Microsoft Print to PDF», falls dieser Drucker angeboten wird. Kehren Sie dann zum Papierformat zurück. Weitere Hilfe finden Sie bei P2."
+          }
+        ]
+      },
+      {
+        "title": "Einen Hinweis gestalten, den man im Vorbeigehen lesen kann",
+        "steps": [
+          "Schreiben Sie eine Überschrift mit höchstens fünf Wörtern. Nennen Sie darin das Fach und den neuen Raum. Sie dürfen auch eine echte aktuelle Raumänderung verwenden.",
+          "Setzen Sie darunter den Wochentag.",
+          "Setzen Sie die Uhrzeit in eine eigene Zeile.",
+          "Markieren Sie die Überschrift. Wählen Sie eine grosse, fette Schrift. Beginnen Sie zum Ausprobieren mit 72 Pt.",
+          {
+            "text": "Geben Sie Wochentag und Uhrzeit Platz unter dem Titel.",
+            "visual": "wahl-raumhinweis.svg",
+            "caption": "Beispiel. «Mathematik heute in Raum 214» ist grösser als Wochentag und Uhrzeit.",
+            "hint": "Beginnen Sie für die Zusatzangaben mit 36 Pt. Sie können den Titel über zwei Zeilen verteilen."
+          },
+          "Öffnen Sie die Druckvorschau. Gehen Sie einige Schritte vom Bildschirm weg. Welche Angabe lesen Sie zuerst?"
+        ],
+        "result": "Fach und neuer Raum sind sofort zu erkennen. Alle Angaben passen auf ein einziges A3-Blatt.",
+        "practice": "Verkleinern Sie die Vorschau. Lesen Sie den Raum, ohne näher an den Bildschirm zu rücken. Vergrössern Sie die Raumnummer oder kürzen Sie den Titel, falls Sie suchen müssen."
+      },
+      {
+        "title": "Den Aushang für eine zweite Mitteilung überarbeiten",
+        "steps": [
+          {
+            "text": "Speichern Sie eine Kopie namens «Raumwechsel_neu.docx».",
+            "hint": "Unter «Datei» finden Sie «Kopie speichern» oder «Speichern unter»."
+          },
+          "Für die zweite Fassung gilt Raum 218. Ändern Sie den Titel.",
+          "Der Unterricht dauert jetzt von 11.20 bis 12.05 Uhr. Ändern Sie die Zeit.",
+          {
+            "text": "Vergleichen Sie Ihre zweite Fassung mit den neuen Angaben.",
+            "visual": "wahl-raumkorrektur.svg",
+            "caption": "Die zweite Fassung nennt Raum 218 und 11.20–12.05 Uhr.",
+            "hint": "Bei einem eigenen Aushang wählen Sie ebenfalls einen zweiten Raum und eine zweite gültige Zeit."
+          },
+          "Öffnen Sie in der zweiten Fassung die Druckvorschau. Lesen Sie Titel, Tag und Zeit laut."
+        ],
+        "result": "Die zweite Fassung zeigt die neuen Angaben auf einer A3-Seite. Für die frühere Mitteilung haben Sie weiterhin die erste Datei.",
+        "practice": "Prüfen Sie den Kontrast in beiden Fassungen. Können Sie die entscheidenden Wörter auch erkennen, wenn Sie nur auf die Schriftgrösse und die Anordnung achten?"
+      }
+    ],
+    "checks": [
+      "Das Blatt ist A3 und liegt quer.",
+      "Im Titel stehen in höchstens fünf Wörtern das Fach und der neue Raum.",
+      "Wochentag und Zeit sind auch in der Druckvorschau gut lesbar.",
+      "Die zweite Datei enthält den neuen Raum und die neue Zeit. Keine alte Zahl ist übrig."
+    ]
+  },
+  {
+    "id": "W6",
+    "title": "Ein fehlerhaftes Infoblatt selbständig reparieren",
+    "file": "Übungsdatei zur Geräteausleihe",
+    "duration": "25–30 Min.",
+    "goal": "Hier bekommen Sie ein echtes Word-Dokument zum Überarbeiten. Suchen Sie zuerst selbst nach Fehlern. Nachher vergleichen Sie Ihre Reparaturen mit den Beispielen.",
+    "blocks": [
+      {
+        "title": "Das Infoblatt untersuchen",
+        "steps": [
+          "Laden Sie «wahl-Infoblatt_Start.docx» herunter.",
+          "Laden Sie sie im Browser in Ihren OneDrive-Ordner «Woche 50» hoch.",
+          "Benennen Sie die Datei in «Geraeteausleihe_Pruefung.docx» um.",
+          {
+            "text": "Öffnen Sie die Datei in der Word-Desktop-App.",
+            "hint": "In OneDrive finden Sie am Dateinamen die drei Punkte. Klicken Sie dort auf «Öffnen» und dann auf «In App öffnen»."
+          },
+          "Schalten Sie unter «Start» das Zeichen ¶ ein.",
+          "Schauen Sie sich die Adresse, die Raumangaben, die Tabelle und den unteren Seitenrand an. Notieren Sie drei Stellen, die Sie prüfen möchten."
+        ],
+        "result": "Ihre eigene Arbeitsdatei ist offen. Sie haben drei Stellen gefunden, denen Sie genauer nachgehen wollen.",
+        "downloads": [
+          "wahl-Infoblatt_Start.docx"
+        ]
+      },
+      {
+        "title": "Adresse und Raumangaben berichtigen",
+        "steps": [
+          "Bringen Sie die Adresse unter «Ausgabestelle» in drei Zeilen. Die drei Zeilen sollen zusammen einen Absatz bilden.",
+          "Seit diesem Semester finden Abholung und Rückgabe in Raum 21 statt. Suchen Sie im Dokument alle Vorkommen von «Raum 12».",
+          "Entscheiden Sie für jeden Treffer, ob die Raumangabe geändert werden muss.",
+          {
+            "text": "Lesen Sie die drei Sätze nach der Änderung.",
+            "visual": "wahl-ausleihe-raeume.svg",
+            "caption": "Zwei aktuelle Einträge nennen Raum 21. Nur beim früheren Semester steht Raum 12.",
+            "hint": "Öffnen Sie «Ersetzen» mit Ctrl + H. Geben Sie die beiden Räume ein. Prüfen Sie jeden Treffer mit «Weitersuchen»."
+          }
+        ],
+        "result": "In der Adresse sehen Sie zwei Zeichen ↵ und ein ¶. Beim Suchen nach «Raum 12» bleibt genau ein Treffer.",
+        "help": [
+          {
+            "q": "Zwischen den Adresszeilen steht noch ¶.",
+            "a": "Klicken Sie vor das erste Zeichen der zweiten Adresszeile. Drücken Sie die Rücktaste und danach Shift + Enter. Wiederholen Sie das vor «3000 Bern»."
+          }
+        ]
+      },
+      {
+        "title": "Die Rückgabeliste druckfertig machen",
+        "steps": [
+          "Bringen Sie die Überschrift «Rückgabe prüfen» an den Anfang einer neuen Seite. Entfernen Sie dabei die drei leeren Absätze davor.",
+          {
+            "text": "Ergänzen Sie in der Tabelle das Gerät «Mikrofon» mit dem Hinweis «Kabel einrollen».",
+            "visual": "wahl-ausleihe-tabelle.svg",
+            "caption": "Die Rückgabeliste enthält jetzt drei Geräte.",
+            "hint": "Klicken Sie in die letzte Tabellenzeile. Wählen Sie unter «Tabellenlayout» den Befehl «Darunter einfügen»."
+          },
+          "Ersetzen Sie die von Hand getippte Zahl in der Fusszeile durch eine automatische Seitenzahl.",
+          {
+            "text": "Geben Sie Text und Zahl in der ganzen Fusszeile die gleiche Grösse von 9 Pt.",
+            "visual": "wahl-ausleihe-fuss.svg",
+            "caption": "Seite 1 und Seite 2 sind gleich gestaltet. Nur die Zahl wechselt.",
+            "hint": "Doppelklicken Sie unten in den Seitenrand. Markieren Sie den gesamten Fusszeilentext, auch die Zahl. Stellen Sie unter «Start» die Schriftgrösse auf 9."
+          }
+        ],
+        "result": "Die Liste beginnt oben auf Blatt 2. Beim Blättern ändern sich die Seitenzahlen automatisch.",
+        "help": [
+          {
+            "q": "Die Liste rutscht, wenn ich oben etwas ändere.",
+            "a": "Schalten Sie ¶ ein. Löschen Sie die leeren ¶ direkt über «Rückgabe prüfen». Setzen Sie den Cursor vor das R der Überschrift. Drücken Sie Ctrl + Enter."
+          },
+          {
+            "q": "Auf beiden Seiten steht noch Seite 1.",
+            "a": "Löschen Sie nur die getippte 1. Lassen Sie den Cursor dort. Wählen Sie «Einfügen», dann «Seitenzahl», dann «Aktuelle Position» und «Einfache Zahl»."
+          }
+        ]
+      },
+      {
+        "title": "Die Reparatur ohne Anleitung testen",
+        "steps": [
+          "Ergänzen Sie auf Blatt 1 einen eigenen Satz zur Abholung, zum Beispiel «Bringen Sie Ihre Ausleihbestätigung mit.»",
+          "Öffnen Sie mit Ctrl + P die Druckvorschau.",
+          {
+            "text": "Prüfen Sie oben auf Blatt 2 den Titel der Rückgabeliste.",
+            "visual": "wahl-ausleihe-endstand.svg",
+            "caption": "Auf Blatt 1 stehen Adresse und Räume. Blatt 2 beginnt mit der Rückgabeliste."
+          },
+          "Lesen Sie auf beiden Blättern die Fusszeile.",
+          "Kehren Sie zur Arbeitsdatei zurück. Erklären Sie bei zwei der reparierten Stellen in eigenen Worten, weshalb die Änderung nötig war."
+        ],
+        "result": "Die Rückgabeliste beginnt trotz zusätzlichem Satz oben auf Seite 2. Ihr Infoblatt ist weiterhin genau zwei Seiten lang.",
+        "practice": "Wählen Sie eine Stelle aus der Reparatur. Öffnen Sie bei Gelegenheit eine Kopie eines eigenen Dokuments. Suchen Sie dort dieselbe Art von Fehler und prüfen Sie den betreffenden Abschnitt."
+      }
+    ],
+    "checks": [
+      "Die drei Adresszeilen gehören zu einem einzigen Absatz.",
+      "Zwei Raumangaben wurden geändert. Der Satz über letztes Semester ist unverändert.",
+      "Die Rückgabeliste hat drei Geräte. Ihr Titel steht auch nach meiner Ergänzung am Anfang von Seite 2.",
+      "Die automatische Seitenzahl wechselt von 1 auf 2. Zahl und Text sind beide 9 Pt. gross."
+    ]
+  }
+]

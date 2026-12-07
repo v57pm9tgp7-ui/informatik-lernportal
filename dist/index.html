@@ -10,8 +10,9 @@
   <link rel="stylesheet" href="assets/portal.css?v=49">
   <link rel="stylesheet" href="assets/week49/board.css?v=1">
   <script defer src="assets/week49/board.js?v=3"></script>
-  <link rel="stylesheet" href="assets/week50/portal.css?v=1">
-  <script defer src="assets/week50/portal.js?v=1"></script>
+  <link rel="stylesheet" href="assets/week50/portal.css?v=2">
+  <script defer src="assets/week50/progress.js?v=2"></script>
+  <script defer src="assets/week50/portal.js?v=2"></script>
   <script defer src="assets/portal.js?v=50"></script>
   <link rel="stylesheet" href="assets/student-access.css">
   <script>document.documentElement.classList.add('student-access-check')</script>
@@ -96,15 +97,14 @@
         <div class="week50-intro">
           <p class="page-kicker">Woche 50 · Word-Werkstatt</p>
           <h1 class="page-title" id="week50-title">Word im Schulalltag</h1>
-          <p class="page-lead">Erstellen Sie Ihren Stundenplan und eine Wordhilfe mit den Befehlen, die Sie wieder brauchen. Beide Dokumente geben Sie als PDF in Teams ab.</p>
+          <p class="page-lead">Sie erstellen Ihren Stundenplan auf A3 und eine zweiseitige Word-Hilfe. Üben Sie in der Windows-App. Zeigen Sie am Schluss an beiden PDFs, was Sie können.</p>
           <a class="button primary" data-week50-next href="woche50.html#start">Arbeitsplatz vorbereiten</a>
+          <a class="week50-board-link" href="woche50.html#uebersicht">Zur Werkstattübersicht</a>
         </div>
-        <figure class="week50-example">
-          <a href="assets/week50/material/Stundenplan_Muster.pdf" target="_blank" rel="noopener" aria-label="Muster-Stundenplan als PDF in einem neuen Tab öffnen">
-            <img loading="lazy" src="assets/week50/material/stundenplan.webp" alt="Muster-Stundenplan mit fünf Wochentagen, farbigen Fächern und durchgehender Mittagspause">
-          </a>
-          <figcaption><span>So kann Ihr Stundenplan aussehen.</span><a href="assets/week50/material/Stundenplan_Muster.pdf" target="_blank" rel="noopener">Muster-PDF öffnen<span class="visually-hidden"> (neuer Tab)</span></a></figcaption>
-        </figure>
+        <div class="week50-products" aria-label="Die zwei fertigen Produkte als PDF">
+          <a href="assets/week50/material/Wordhilfe_Muster.pdf" target="_blank" rel="noopener"><img loading="lazy" src="assets/week50/material/wordhilfe-s1.webp" alt="Erste Seite der Word-Hilfe mit Adresse und zwei Absätzen"><strong>Meine Word-Hilfe</strong><span>2 Seiten A4 · Muster öffnen</span></a>
+          <a href="assets/week50/material/Stundenplan_Muster.pdf" target="_blank" rel="noopener"><img loading="lazy" src="assets/week50/material/stundenplan.webp" alt="Stundenplan mit farbigen Fächern, fünf Wochentagen und Mittagspause"><strong>Mein Stundenplan</strong><span>1 Seite A3 quer · Muster öffnen</span></a>
+        </div>
       </div>
       <section class="wb49 week50-board" aria-labelledby="week50-board-title">
         <div class="wb49-heading"><h2 id="week50-board-title">Mein Arbeitsstand</h2>
@@ -114,19 +114,23 @@
             <header><div class="wb49-group-heading"><h3 id="week50-required">Pflichtaufgaben</h3><span class="wb49-count" data-week50-group="required">0 von 7 geprüft</span></div><p>Bearbeiten Sie P1 bis P7 der Reihe nach.</p></header>
             <ol>
               <li><a class="wb49-row" data-week50-task="P1" data-status="open" href="woche50.html#P1"><span class="wb49-code">P1</span><span class="wb49-name">Adresse, Absätze und Seitenumbruch</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
-              <li><a class="wb49-row" data-week50-task="P2" data-status="open" href="woche50.html#P2"><span class="wb49-code">P2</span><span class="wb49-name">Querformat und A3 einstellen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
+              <li><a class="wb49-row" data-week50-task="P2" data-status="open" href="woche50.html#P2"><span class="wb49-code">P2</span><span class="wb49-name">Ein Blatt drehen und A3 einstellen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
               <li><a class="wb49-row" data-week50-task="P3" data-status="open" href="woche50.html#P3"><span class="wb49-code">P3</span><span class="wb49-name">Tabellen bauen und den eigenen Stundenplan gestalten</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
               <li><a class="wb49-row" data-week50-task="P4" data-status="open" href="woche50.html#P4"><span class="wb49-code">P4</span><span class="wb49-name">Kopfzeile, Fusszeile und Seitenzahl</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
-              <li><a class="wb49-row" data-week50-task="P5" data-status="open" href="woche50.html#P5"><span class="wb49-code">P5</span><span class="wb49-name">Kopierten Text passend einfügen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
-              <li><a class="wb49-row" data-week50-task="P6" data-status="open" href="woche50.html#P6"><span class="wb49-code">P6</span><span class="wb49-name">Wörter suchen und gezielt ersetzen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
-              <li><a class="wb49-row" data-week50-task="P7" data-status="open" href="woche50.html#P7"><span class="wb49-code">P7</span><span class="wb49-name">PDFs prüfen und in Teams abgeben</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
+              <li><a class="wb49-row" data-week50-task="P5" data-status="open" href="woche50.html#P5"><span class="wb49-code">P5</span><span class="wb49-name">Eine Tabellenzeile ergänzen und Text einfügen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
+              <li><a class="wb49-row" data-week50-task="P6" data-status="open" href="woche50.html#P6"><span class="wb49-code">P6</span><span class="wb49-name">Suchen und Ersetzen am Raumplan üben</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
+              <li><a class="wb49-row" data-week50-task="P7" data-status="open" href="woche50.html#P7"><span class="wb49-code">P7</span><span class="wb49-name">Zwei PDFs prüfen und in Teams abgeben</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
             </ol>
           </section>
           <section class="wb49-group wb49-optional" aria-labelledby="week50-optional">
-            <header><div class="wb49-group-heading"><h3 id="week50-optional">Wahlaufgaben</h3><span class="wb49-count" data-week50-group="optional">0 von 2 geprüft</span></div><p>Nach der Abgabe können Sie eine Aufgabe auswählen.</p></header>
+            <header><div class="wb49-group-heading"><h3 id="week50-optional">Wahlaufgaben</h3><span class="wb49-count" data-week50-group="optional">0 von 6 geprüft</span></div><p>Nach der Teams-Abgabe wählen Sie eine Vertiefung. Sie dürfen mehrere lösen.</p></header>
             <ol>
               <li><a class="wb49-row" data-week50-task="W1" data-status="open" href="woche50.html#W1"><span class="wb49-code">W1</span><span class="wb49-name">Tabellenzellen verbinden und teilen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
               <li><a class="wb49-row" data-week50-task="W2" data-status="open" href="woche50.html#W2"><span class="wb49-code">W2</span><span class="wb49-name">Eine frühere Fassung wiederherstellen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
+            <li><a class="wb49-row" data-week50-task="W3" data-status="open" href="woche50.html#W3"><span class="wb49-code">W3</span><span class="wb49-name">Eine Wegbeschreibung auf zwei Seiten setzen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
+            <li><a class="wb49-row" data-week50-task="W4" data-status="open" href="woche50.html#W4"><span class="wb49-code">W4</span><span class="wb49-name">Den Stundenplan für eine geänderte Woche anpassen</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
+            <li><a class="wb49-row" data-week50-task="W5" data-status="open" href="woche50.html#W5"><span class="wb49-code">W5</span><span class="wb49-name">Einen A3-Aushang für einen Raumwechsel gestalten</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
+            <li><a class="wb49-row" data-week50-task="W6" data-status="open" href="woche50.html#W6"><span class="wb49-code">W6</span><span class="wb49-name">Ein fehlerhaftes Infoblatt selbständig reparieren</span><span class="wb49-status"><span class="wb49-icon" aria-hidden="true"></span><span data-week50-status>Offen</span></span></a></li>
             </ol>
           </section>
         </div>

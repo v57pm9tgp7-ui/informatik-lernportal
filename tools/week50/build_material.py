@@ -26,14 +26,30 @@ RULE = "B6CFCD"
 MUTED = "435B64"
 WIDTHS = (4.5, 6.9, 6.9, 6.9, 6.9, 6.9)
 ADDRESS = ("Mira Beispiel", "Lindenweg 8", "3000 Bern")
-THOUGHTS = ("Ein Zeilenwechsel hält eine Adresse zusammen.", "Ein neuer Gedanke beginnt in einem neuen Absatz.")
+THOUGHTS = (
+    "Letzte Woche haben wir in der Schule den Umgang mit Word geübt. Ich kann jetzt einen Text übersichtlich gestalten.",
+    "Besonders praktisch finde ich die Arbeit mit Tabellen. Damit kann ich meinen Stundenplan selbst anpassen.",
+)
 CHECKS = ("In diesem Arbeitsblatt prüfe ich zuerst die unsichtbaren Zeichen.", "Am Ende exportiere ich mein Arbeitsblatt als PDF.")
+EXPANSION = "Meinen fertigen Plan speichere ich als PDF."
+ROOMS = (
+    "08.30 Uhr – Deutsch – Raum 203",
+    "09.30 Uhr – Mathematik – Raum 203",
+    "10.30 Uhr – Englisch – Raum 203",
+)
+LAST_WEEK = "Rückblick: Letzten Donnerstag war der Kurs in Raum 203."
+MEETINGS = (
+    "08.15 Uhr – Treffpunkt: Empfang",
+    "10.15 Uhr – Treffpunkt: Empfang",
+    "13.15 Uhr – Treffpunkt: Empfang",
+)
 COMMANDS = (
     ("Das möchte ich tun", "So geht es in Word"),
     ("Einen neuen Absatz beginnen", "Enter"),
     ("In demselben Absatz auf einer neuen Zeile weiterschreiben", "Shift + Enter"),
-    ("Auf einer neuen Seite beginnen", "ctrl + Enter"),
+    ("Auf einer neuen Seite beginnen", "Ctrl + Enter"),
     ("Formatierungszeichen anzeigen", "Klicken Sie unter «Start» auf ¶."),
+    ("Rückgängig machen", "Mit Ctrl + Z mache ich den letzten Schritt rückgängig."),
 )
 WEEK = (
     ("Zeit", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag"),
@@ -187,31 +203,29 @@ def wordhelp(stage='start'):
     heading(doc, 'Arbeitsblatt · Meine Word-Hilfe', 0)
     heading(doc, 'Adresse schreiben')
     if stage == 'start':
-        paragraph(doc,' · '.join(ADDRESS))
+        paragraph(doc,'   '.join(ADDRESS))
     else:
         p = paragraph(doc, ADDRESS[0])
         for part in ADDRESS[1:]:
-            p.add_run().add_break()
+            p.add_run('   ').add_break()
             p.add_run(part)
     heading(doc, 'Gedanken trennen')
-    for i, thought in enumerate(([' '.join(THOUGHTS)] if stage == 'start' else THOUGHTS)):
-        passage = paragraph(doc, thought)
-        passage.paragraph_format.space_after = Pt(0 if stage == 'start' or i == 1 else 6)
+    for thought in ([' '.join(THOUGHTS)] if stage == 'start' else THOUGHTS):
+        paragraph(doc, thought)
     heading(doc, 'Meine Kontrolle')
     for value in CHECKS:
         paragraph(doc, value.replace('Arbeitsblatt', 'Merkblatt') if stage == 'final' else value)
-    if stage == 'start':
-        for _ in range(3):
-            doc.add_paragraph()
-    else:
+    if stage not in ('start', 'before_expansion'):
+        paragraph(doc,EXPANSION)
+    if stage != 'start':
         doc.add_page_break()
     heading(doc,'Meine Word-Befehle')
-    if stage in ('start', 'p1'):
+    if stage in ('start', 'p1', 'before_expansion'):
         doc.add_paragraph()
     else:
-        vals = list(COMMANDS if stage in ('p5','final','tiprow') else COMMANDS[:-1])
+        vals = list(COMMANDS if stage in ('p5','final') else COMMANDS[:4])
         if stage == 'tiprow':
-            vals[-1] = (COMMANDS[-1][0], '')
+            vals.append((COMMANDS[4][0], ''))
         t = doc.add_table(rows=len(vals), cols=2)
         table_setup(t, [7.96, 7.96], (100,100,130,130))
         for r, row in enumerate(vals):
@@ -255,14 +269,16 @@ def timetable(stage='start'):
     return doc
 
 def layout(fmt='A4', landscape=False):
-    doc = base('Formatprobe',fmt=fmt,landscape=landscape)
-    heading(doc, 'Formatprobe',0)
-    p = paragraph(doc,'Wie viel Platz habe ich auf dem Blatt?')
-    text(p,'')
-    heading(doc, 'Ausrichtung')
-    paragraph(doc,'Ein Blatt im Hochformat ist höher als breit. Im Querformat ist es breiter als hoch.')
-    heading(doc, 'Papierformat')
-    paragraph(doc,'Ein A3-Blatt ist so gross wie zwei A4-Blätter nebeneinander.')
+    doc = base('Raumplan für Donnerstag',fmt=fmt,landscape=landscape)
+    heading(doc,'Raumplan für Donnerstag',0)
+    heading(doc, 'Unterricht heute')
+    for lesson in ROOMS:
+        paragraph(doc, lesson)
+    heading(doc,'Letzte Woche')
+    paragraph(doc,LAST_WEEK)
+    heading(doc,'Treffpunkte')
+    for appointment in MEETINGS:
+        paragraph(doc,appointment)
     return doc
 
 def version(second=False):
@@ -305,6 +321,45 @@ def marked_crop(page, rect, markers):
         draw.text(((end.x1-rect.x0)*scale+4, (end.y0-rect.y0)*scale-2),
                   symbol, fill='#29629C', font=font_for_image(32))
     return img
+
+def marked_address(page, start=False):
+    """Recreate Word's nonprinting marks over the text from the actual DOCX."""
+    scale = 4
+    first, street, town = [find(page,part) for part in ADDRESS]
+    bounds = inset_union(first,street,town,expand=11)
+    bounds.y0 = first.y0-5
+    if not start:
+        bounds.x1 += 19
+    img = as_image(page,bounds,scale)
+    draw = ImageDraw.Draw(img)
+    for before, after in ((first,street),(street,town)):
+        # In the completed address the three trailing spaces do not print.
+        stop = after.x0 if start else before.x1 + 9
+        step = (stop-before.x1) / 3
+        centre_y = ((before.y0 + before.height*.54)-bounds.y0)*scale
+        for i in range(3):
+            centre_x = (before.x1 + (i+.5)*step-bounds.x0)*scale
+            draw.ellipse((centre_x-1.5,centre_y-1.5,centre_x+1.5,centre_y+1.5),fill='#21558C')
+        if not start:
+            draw.text(((stop-bounds.x0)*scale+2,centre_y),'↵',font=font_for_image(33),anchor='lm',fill='#21558C')
+    if not start:
+        draw.text(((town.x1-bounds.x0)*scale+3,(town.y0+town.height*.52-bounds.y0)*scale),'¶',
+                  font=font_for_image(33),anchor='lm',fill='#21558C')
+    return img
+
+def room_matches(page):
+    hits = page.search_for('Raum 203')
+    assert len(hits) == 4
+    rect = inset_union(find(page,'Unterricht heute'),find(page,'Rückblick:'),*hits,expand=10)
+    scale = 2.8
+    img = as_image(page,rect,scale).convert('RGBA')
+    layer = Image.new('RGBA',img.size,(0,0,0,0))
+    draw = ImageDraw.Draw(layer)
+    for hit in hits:
+        draw.rounded_rectangle(((hit.x0-rect.x0)*scale-2,(hit.y0-rect.y0)*scale,
+                                 (hit.x1-rect.x0)*scale+2,(hit.y1-rect.y0)*scale),
+                                radius=4, fill=(255,200,57,72), outline=(133,76,9,220),width=2)
+    return Image.alpha_composite(img,layer).convert('RGB')
 
 def save_img(img, dest, min_width=0, max_width=1500):
     width = min(max(img.width,min_width),max_width)
@@ -349,6 +404,7 @@ def illustrate(render,out):
     word = fitz.open(render/'Wordhilfe_Muster.pdf')
     start = fitz.open(render/'Wordhilfe_Start.pdf')
     p1 = fitz.open(render/'Wordhilfe_P1.pdf')
+    before_expansion = fitz.open(render/'Wordhilfe_VorErweiterung.pdf')
     p3 = fitz.open(render/'Wordhilfe_P3.pdf')
     hours = fitz.open(render/'Stundenplan_Muster.pdf')
     raster = fitz.open(render/'Stundenplan_Raster.pdf')
@@ -358,29 +414,43 @@ def illustrate(render,out):
         save_img(img, out/(name+'.webp'))
     for n,p in enumerate(word):
         save('wordhilfe-s'+str(n+1),as_image(p,scale=1.7))
-    addr = inset_union(find(pg,ADDRESS[0]),find(pg,ADDRESS[-1]),x0=61,x1=269,expand=10)
-    before = inset_union(find(start[0],'Mira Beispiel ·'),x0=60,x1=385)
-    save('adressblock-vorher',as_image(start[0],before,2.7))
-    save('adressblock',marked_crop(pg,addr,[(ADDRESS[0],'↵'),(ADDRESS[1],'↵'),(ADDRESS[2],'¶')]))
-    th = inset_union(*[find(pg,x) for x in THOUGHTS],x0=61,x1=383)
-    save('absatz',marked_crop(pg,th,[(x,'¶') for x in THOUGHTS]))
-    lastline = find(p1[0],'Am Ende exportiere ich')
-    nexttitle = find(p1[1],'Meine Word-Befehle')
-    top=as_image(p1[0],inset_union(lastline,x0=60,x1=475,expand=12),2.3)
-    bottom=as_image(p1[1],inset_union(nexttitle,x0=60,x1=475,expand=10),2.3)
-    save('seitenumbruch',card([('Am Ende von Seite 1',top),('Am Anfang von Seite 2',bottom)],width=1015))
+    save('adressblock-vorher',marked_address(start[0],start=True))
+    save('adressblock',marked_address(pg))
+    thought_rect = inset_union(find(pg,'Letzte Woche'),find(pg,'selbst anpassen.'),x0=60,x1=537)
+    thought_rect.y0 = find(pg,'Letzte Woche').y0-5
+    save('absatz',marked_crop(pg,thought_rect,[('gestalten.','¶'),('anpassen.','¶')]))
+    before = start[0]
+    rect = inset_union(find(before,'Am Ende exportiere ich'),find(before,'Meine Word-Befehle'),x0=60,x1=500)
+    save('seitenumbruch-vorher',as_image(before,rect,2.4))
+    def excerpt(page, first, last):
+        rect = inset_union(find(page,first),find(page,last),x0=64,x1=398,expand=9)
+        return as_image(page,rect,2.5)
+    save('seitenumbruch',card([
+        ('Seite 1 vor der Ergänzung',excerpt(before_expansion[0],'Am Ende exportiere','als PDF.')),
+        ('Seite 1 mit dem zusätzlichen Satz',excerpt(p1[0],'Am Ende exportiere',EXPANSION)),
+        ('Seite 2 beginnt weiterhin mit dieser Überschrift',excerpt(p1[1],'Meine Word-Befehle','Meine Word-Befehle')),
+    ],width=900))
     for name,size,label in [('Layout_A4_Quer','a4-quer','A4 im Querformat   ·   29,7 × 21 cm'),
                             ('Layout_A3_Quer','a3-quer','A3 im Querformat   ·   42 × 29,7 cm')]:
         with fitz.open(render/(name+'.pdf')) as d:
             save(size,paper_thumbnail(d[0],label,1200))
+    with fitz.open(render/'Layout_Start.pdf') as d:
+        save('raumplan-start',room_matches(d[0]))
     page = p3[1]
     trect=inset_union(find(page,'Das möchte ich tun'),find(page,'ctrl + Enter'),x0=61,x1=537,expand=15)
     save('tabelle',as_image(page,trect,2.5))
     tpage=word[1]
-    r=inset_union(find(tpage,'Auf einer neuen Seite beginnen'),find(tpage,'Klicken Sie unter'),x0=61,x1=537,expand=14)
+    r=inset_union(find(tpage,'Formatierungszeichen anzeigen'),find(tpage,'rückgängig.'),x0=61,x1=537,expand=9)
     save('einfuegen',as_image(tpage,r,2.5))
-    pos=find(pg,'Medien und Informatik')
-    save('kopfzeile',as_image(pg,fitz.Rect(61,max(0,pos.y0-9),pg.rect.width-61,find(pg,'Arbeitsblatt · Meine Word-Hilfe').y1+9),3))
+    r=inset_union(find(tpage,'Rückgängig machen'),find(tpage,'rückgängig.'),x0=61,x1=537,expand=9)
+    save('tipp-transfer',as_image(tpage,r,2.5))
+    headers=[]
+    for i,page in enumerate(word):
+        top=find(page,'Medien und Informatik')
+        title=find(page,'Arbeitsblatt · Meine Word-Hilfe' if i==0 else 'Meine Word-Befehle')
+        clip=fitz.Rect(63,max(0,top.y0-9),page.rect.width-63,title.y1+3)
+        headers.append(('Seite '+str(i+1),as_image(page,clip,2)))
+    save('kopfzeile',card(headers,width=940))
     footers=[]
     for i, page in enumerate(word):
         foot = find(page,'Mira Beispiel · Seite '+str(i+1))
@@ -453,7 +523,7 @@ def illustrate(render,out):
         if which=='vorher': old=as_image(page,crop,2.5)
         else: new=as_image(page,crop,2.5)
     save('versionstest',card([('Version 1',old),('Version 2',new)],width=810))
-    for d in (word,start,p1,p3,hours,raster,v1,v2):
+    for d in (word,start,p1,before_expansion,p3,hours,raster,v1,v2):
         d.close()
 
 def run(out, scratch):
@@ -462,6 +532,7 @@ def run(out, scratch):
     docs = {
         'Wordhilfe_Start': wordhelp(), 'Stundenplan_Start': timetable(),
         'Layout_Start': layout(), 'Versionstest_Start': version(), 'Versionstest_Stand2': version(True),
+        'Wordhilfe_VorErweiterung': wordhelp('before_expansion'),
         'Wordhilfe_P1': wordhelp('p1'), 'Wordhilfe_P3': wordhelp('p3'), 'Wordhilfe_Muster': wordhelp('final'),
         'Wordhilfe_Tippzeile': wordhelp('tiprow'),
         'Stundenplan_Muster': timetable('final'),'Stundenplan_Raster': timetable('raster'),
@@ -475,17 +546,19 @@ def run(out, scratch):
         if stem.endswith(('_Start','_Stand2')):
             shutil.copyfile(target, out/target.name)
     profile=scratch/'lo-profile'
-    if not subprocess.run(['fc-list', ':', 'family'],capture_output=True,text=True).stdout.lower().count('aptos'):
+    fonts = subprocess.run(['fc-list', ':', 'family'],capture_output=True,text=True).stdout.lower()
+    if 'aptos' not in fonts:
         # On Linux, use the bundled sans-serif face for legible exports.
         # The actual Word documents retain their explicit Aptos font settings.
         user = profile/'user'
         user.mkdir(parents=True,exist_ok=True)
-        (user/'registrymodifications.xcu').write_text('''<?xml version="1.0" encoding="UTF-8"?>
+        substitute = 'Carlito' if 'carlito' in fonts else 'Liberation Sans'
+        (user/'registrymodifications.xcu').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <oor:items xmlns:oor="http://openoffice.org/2001/registry">
 <item oor:path="/org.openoffice.Office.Common/Font/Substitution"><prop oor:name="Replacement" oor:op="fuse"><value>true</value></prop></item>
 <item oor:path="/org.openoffice.Office.Common/Font/Substitution/FontPairs"><node oor:name="_0" oor:op="replace">
 <prop oor:name="ReplaceFont" oor:op="fuse"><value>Aptos</value></prop>
-<prop oor:name="SubstituteFont" oor:op="fuse"><value>Carlito</value></prop>
+<prop oor:name="SubstituteFont" oor:op="fuse"><value>{substitute}</value></prop>
 <prop oor:name="Always" oor:op="fuse"><value>true</value></prop>
 <prop oor:name="OnScreenOnly" oor:op="fuse"><value>false</value></prop>
 </node></item></oor:items>''', encoding='utf-8')

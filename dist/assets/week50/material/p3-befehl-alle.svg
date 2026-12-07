@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 487 224" width="487" height="224"><title>Die drei Tastenbefehle mit ihrem Zweck in einer Tabelle mit vier Zeilen.</title>
+<rect x="0" y="0" width="487" height="224" rx="0" fill="#f1f6f6" stroke="none" stroke-width="1"/>
+<rect x="12" y="12" width="285" height="50" rx="0" fill="#0e625f" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="42.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#ffffff">Das möchte ich tun</text>
+<rect x="297" y="12" width="178" height="50" rx="0" fill="#0e625f" stroke="#92a8ae" stroke-width="1"/>
+<text x="306" y="42.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#ffffff">So geht es in Word</text>
+<rect x="12" y="62" width="285" height="50" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="92.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Einen neuen Absatz beginnen</text>
+<rect x="297" y="62" width="178" height="50" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="306" y="92.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Enter</text>
+<rect x="12" y="112" width="285" height="50" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="133.1" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">In demselben Absatz auf einer</text>
+<text x="21" y="152.1" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">neuen Zeile weiterschreiben</text>
+<rect x="297" y="112" width="178" height="50" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="306" y="142.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Shift + Enter</text>
+<rect x="12" y="162" width="285" height="50" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="192.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Auf einer neuen Seite beginnen</text>
+<rect x="297" y="162" width="178" height="50" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="306" y="192.6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#172f40">Ctrl + Enter</text>
+</svg>

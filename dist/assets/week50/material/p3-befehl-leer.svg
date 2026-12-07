@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 443 152" width="443" height="152"><title>Vier leere Zeilen mit je zwei Zellen. Die Schreibmarke blinkt links oben.</title>
+<rect x="0" y="0" width="443" height="152" rx="0" fill="#f1f6f6" stroke="none" stroke-width="1"/>
+<rect x="12" y="12" width="236" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="33.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<line x1="22" y1="18" x2="22" y2="38" stroke="#205bb4" stroke-width="2"/>
+<rect x="248" y="12" width="183" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="257" y="33.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="12" y="44" width="236" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="65.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="248" y="44" width="183" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="257" y="65.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="12" y="76" width="236" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="97.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="248" y="76" width="183" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="257" y="97.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="12" y="108" width="236" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="21" y="129.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+<rect x="248" y="108" width="183" height="32" rx="0" fill="#ffffff" stroke="#92a8ae" stroke-width="1"/>
+<text x="257" y="129.95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172f40"></text>
+</svg>

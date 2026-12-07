@@ -1,0 +1,436 @@
+{
+  "id": "P3",
+  "title": "Tabellen bauen und den eigenen Stundenplan gestalten",
+  "file": "Word-Hilfe und Stundenplan",
+  "goal": "Sie bauen eine kleine Tabelle für drei Word-Befehle. Danach gestalten Sie Ihren eigenen Stundenplan für fünf Schultage.",
+  "blocks": [
+    {
+      "title": "In der Word-Hilfe eine Tabelle einsetzen",
+      "steps": [
+        "Öffnen Sie Ihre **Word-Hilfe** in der Word-App.",
+        "Klicken Sie auf Seite 2 in die leere Zeile unter **Meine Word-Befehle**.",
+        "Klicken Sie oben auf **Einfügen**.",
+        {
+          "text": "Klicken Sie auf **Tabelle**.",
+          "visual": "tabellenraster",
+          "caption": "Screenshot aus Word. Unter «Tabelle» öffnet sich das Raster."
+        },
+        {
+          "text": "Klicken Sie in der **vierten Zeile** auf das **zweite Kästchen von links**.",
+          "visual": "p3-raster.svg",
+          "caption": "Die blaue Fläche ist zwei Kästchen breit und vier Kästchen hoch. Das gelbe Feld ist Ihr Klickziel.",
+          "hint": "Beginnen Sie mit der Maus beim Kästchen ganz links oben. Fahren Sie ohne Drücken zum gelben Feld aus dem Bild."
+        },
+        {
+          "text": "Zählen Sie die Felder in Ihrer neuen Tabelle.",
+          "visual": "p3-befehl-leer.svg",
+          "caption": "Zwei Felder nebeneinander, vier Zeilen untereinander. In jedem Feld können Sie schreiben."
+        }
+      ],
+      "result": "Auf Seite 2 sehen Sie acht leere Felder. Ein einzelnes Feld heisst **Zelle**.",
+      "help": [
+        {
+          "q": "Meine Tabelle hat zu viele Felder.",
+          "a": "Drücken Sie einmal Ctrl + Z. Öffnen Sie das Tabellenraster erneut. Achten Sie auf die kleine Angabe «2 × 4», bevor Sie klicken."
+        }
+      ],
+      "file": "Word-Hilfe"
+    },
+    {
+      "title": "Die Word-Befehle eintragen",
+      "steps": [
+        {
+          "text": "Schreiben Sie links oben **Das möchte ich tun**.",
+          "visual": "p3-befehl-links.svg",
+          "caption": "Der erste Titel steht ganz links in der ersten Zeile."
+        },
+        {
+          "text": "Drücken Sie **Tab**.",
+          "visual": "p3-tab-sprung.svg",
+          "caption": "Die Schreibmarke blinkt jetzt im Feld rechts neben dem ersten Titel.",
+          "hint": "Tab ist die Taste links neben dem Q. Sie trägt oft zwei entgegengesetzte Pfeile."
+        },
+        {
+          "text": "Schreiben Sie rechts oben **So geht es in Word**.",
+          "visual": "p3-befehl-rechts.svg",
+          "caption": "Die oberste Zeile enthält jetzt beide Titel."
+        },
+        {
+          "text": "Tragen Sie die drei Zeilen aus dem Bild in Ihre Tabelle ein.",
+          "visual": "p3-befehl-alle.svg",
+          "caption": "Links steht jeweils das Ziel. Rechts stehen von oben nach unten Enter, Shift + Enter und Ctrl + Enter. Die Farbe kommt im nächsten Schritt.",
+          "hint": "Wechseln Sie mit Tab von Feld zu Feld. Schreiben Sie die Namen der Tasten als Text. Hören Sie im letzten Feld nach dem Wort Enter auf."
+        }
+      ],
+      "result": "Unter den zwei Titeln stehen drei verschiedene Befehle. Der Befehl zum Seitenumbruch steht ganz unten rechts.",
+      "help": [
+        {
+          "q": "Mit Tab ist eine fünfte Zeile entstanden.",
+          "a": "Drücken Sie sofort einmal Ctrl + Z, wenn die neue Zeile noch leer ist. Am Ende der letzten Zelle fügt Tab eine weitere Zeile an."
+        }
+      ],
+      "practice": "Decken Sie die rechte Spalte auf dem Bildschirm mit der Hand ab. Nennen Sie zu jedem Ziel die passenden Tasten. Vergleichen Sie Ihre drei Antworten mit der Tabelle.",
+      "file": "Word-Hilfe"
+    },
+    {
+      "title": "Die erste Tabellenzeile hervorheben",
+      "steps": [
+        "Klicken Sie in eine Zelle Ihrer Befehlstabelle.",
+        {
+          "text": "Klicken Sie oben auf **Tabellenentwurf**.",
+          "hint": "Der Reiter erscheint, sobald die Schreibmarke in einer Tabelle steht."
+        },
+        {
+          "text": "Wählen Sie im Feld **Tabellenformatvorlagen** ein Muster mit einer farbigen ersten Zeile.",
+          "hint": "Mit dem kleinen Pfeil rechts neben den Mustern sehen Sie mehr Farben."
+        },
+        {
+          "text": "Vergleichen Sie die erste Zeile mit den drei Zeilen darunter.",
+          "visual": "tabelle.webp",
+          "caption": "Muster aus der Word-Hilfe. Die Titel fallen sofort auf. Wählen Sie eine Farbe, auf der der Text gut lesbar ist.",
+          "hint": "Sind alle Zeilen gleich? Setzen Sie unter Tabellenentwurf bei den Tabellenformatoptionen das Häkchen für «Überschrift» bzw. «Überschriftenzeile»."
+        }
+      ],
+      "result": "Die zwei Titel heben sich vom Rest der Tabelle ab. Alle drei Befehle sind gut lesbar.",
+      "practice": "Probieren Sie eine zweite Vorlage aus. Behalten Sie die Vorlage, bei der Sie die beiden Spalten auf den ersten Blick unterscheiden.",
+      "file": "Word-Hilfe"
+    },
+    {
+      "title": "Das Blatt für Ihren Stundenplan einrichten",
+      "steps": [
+        "Öffnen Sie im OneDrive-Ordner **Woche 50** Ihren umbenannten **Stundenplan** in der Word-App.",
+        "Klicken Sie oben auf **Layout**.",
+        {
+          "text": "Öffnen Sie **Ausrichtung**.",
+          "visual": "querformat",
+          "caption": "Screenshot aus Word. Das liegende Blatt ist das Querformat."
+        },
+        "Klicken Sie auf **Querformat**.",
+        {
+          "text": "Öffnen Sie unter **Layout** die Schaltfläche **Format**.",
+          "hint": "Sehen Sie das Wort «Grösse», «Größe» oder «Papierformat»? Das ist in Ihrer Word-Version dieselbe Schaltfläche."
+        },
+        {
+          "text": "Klicken Sie auf **A3**.",
+          "visual": "a3-format",
+          "caption": "Screenshot aus Word. A3 ist das grosse Blatt mit den Massen 29,7 × 42 cm. Im Querformat ist es 42 cm breit.",
+          "hint": "Fehlt A3 in der Liste? Öffnen Sie «Weitere Papierformate». Wählen Sie dort A3, wenn es angeboten wird. Fragen Sie bei fehlendem A3 nach dem A3-fähigen Schuldrucker."
+        },
+        "Öffnen Sie unter **Layout** die **Seitenränder**.",
+        {
+          "text": "Wählen Sie **Schmal**.",
+          "visual": "p3-rand.svg",
+          "caption": "Blattansicht. Bei «Schmal» bleibt rundherum ein Rand von 1,27 cm."
+        }
+      ],
+      "result": "Ihr Stundenplan liegt auf einem A3-Blatt im Querformat. Die schmalen Ränder lassen mehr Platz für die fünf Schultage.",
+      "help": [
+        {
+          "q": "Habe ich die richtige Datei geöffnet?",
+          "a": "Oben im Word-Fenster beginnt der Dateiname mit «Stundenplan». Im Dokument steht «Mein Stundenplan»."
+        }
+      ],
+      "file": "Stundenplan"
+    },
+    {
+      "title": "Ein Raster für fünf Schultage anlegen",
+      "steps": [
+        "Legen Sie Ihren aktuellen Stundenplan neben den Computer.",
+        "Klicken Sie in Ihrer Datei in die freie Zeile unter **Mein Stundenplan**.",
+        "Klicken Sie oben auf **Einfügen**.",
+        "Öffnen Sie **Tabelle**.",
+        {
+          "text": "Wählen Sie unter dem Raster **Tabelle einfügen…**.",
+          "visual": "tabellen-dialog",
+          "caption": "Screenshot aus Word. Der Befehl unter den Kästchen öffnet ein Fenster für die genaue Anzahl."
+        },
+        "Schreiben Sie bei **Spaltenanzahl** eine **6**.",
+        "Schreiben Sie bei **Zeilenanzahl** eine **7**.",
+        "Bestätigen Sie mit **OK**.",
+        {
+          "text": "Beschriften Sie die erste Zeile von links nach rechts wie im Bild.",
+          "visual": "p3-wochenraster.svg",
+          "caption": "Zeit, Montag, Dienstag, Mittwoch, Donnerstag und Freitag. Darunter sind vorerst sechs Zeitblöcke frei.",
+          "hint": "Mit Tab springen Sie zur nächsten Zelle."
+        },
+        {
+          "text": "Tragen Sie die ersten zwei Zeitblöcke Ihres eigenen Plans unter **Zeit** ein.",
+          "visual": "p3-erste-zeiten.svg",
+          "caption": "Beispiel mit zwei Zeiten. Bei Ihnen stehen die Uhrzeiten Ihres Unterrichts."
+        }
+      ],
+      "result": "Oben stehen fünf Wochentage. Links darunter sehen Sie die ersten beiden Zeitblöcke Ihres eigenen Plans.",
+      "help": [
+        {
+          "q": "Was ist noch einmal eine Spalte?",
+          "a": "Lesen Sie unter dem Wort Montag von oben nach unten. Diese Felder bilden die Montagsspalte. Eine Zeile läuft quer von links nach rechts."
+        }
+      ],
+      "file": "Stundenplan"
+    },
+    {
+      "title": "Eine ganze Zeile einfügen und löschen",
+      "steps": [
+        {
+          "text": "Klicken Sie in das Feld mit Ihrem **ersten Zeitblock**.",
+          "visual": "p3-zeile-vorher.svg",
+          "caption": "Der blaue Rahmen zeigt, wo Sie beginnen. Ihre Uhrzeiten können anders sein."
+        },
+        "Öffnen Sie oben **Tabellenlayout**.",
+        {
+          "text": "Klicken Sie auf **Darunter einfügen**.",
+          "visual": "zeile-spalte-einfuegen",
+          "caption": "Screenshot aus Word. Der Pfeil nach unten fügt unter der gewählten Zelle eine ganze Zeile ein.",
+          "hint": "Der Befehl kann auch «Unterhalb einfügen» heissen. Sehen Sie nur «Layout»? Wählen Sie den Layout-Reiter direkt neben «Tabellenentwurf»."
+        },
+        {
+          "text": "Suchen Sie die neue leere Zeile zwischen Ihren beiden Zeiten.",
+          "visual": "p3-zeile-neu.svg",
+          "caption": "Alle sechs Felder der neuen Zeile sind leer. Das Bild zeigt die ersten zwei davon."
+        },
+        {
+          "text": "Schreiben Sie **Probe** in das leere Feld zwischen Ihren Zeiten.",
+          "visual": "p3-zeile-probe.svg",
+          "caption": "Das Wort Probe steht in der linken Zelle der neuen Zeile."
+        },
+        "Lassen Sie die Schreibmarke im Wort **Probe**.",
+        "Klicken Sie unter **Tabellenlayout** auf **Löschen**.",
+        {
+          "text": "Wählen Sie **Zeilen löschen**.",
+          "visual": "zeile-spalte-loeschen",
+          "caption": "Screenshot aus Word. «Zeilen löschen» entfernt die ausgewählte Tabellenzeile mit allen ihren Feldern."
+        },
+        {
+          "text": "Prüfen Sie Ihre beiden ursprünglichen Zeiten.",
+          "visual": "p3-zeile-entfernt.svg",
+          "caption": "Die zwei Zeiten stehen wieder direkt untereinander. Die Probezeile ist vollständig verschwunden."
+        }
+      ],
+      "result": "Beide Uhrzeiten sind erhalten. Sie wissen, wie Sie zwischen zwei bestehenden Lektionen Platz für einen weiteren Zeitblock schaffen.",
+      "help": [
+        {
+          "q": "Das Wort ist verschwunden, die leere Zeile ist noch da.",
+          "a": "Klicken Sie in die leere Zeile. Öffnen Sie unter Tabellenlayout das Menü «Löschen». Wählen Sie «Zeilen löschen». Die Taste Entf hat nur den Text aus der Zelle entfernt."
+        }
+      ],
+      "practice": "Versuchen Sie es aus dem Gedächtnis noch einmal unter der zweiten Uhrzeit. Tragen Sie «Zusatzlektion» ein. Entfernen Sie anschliessend nur diese Probezeile.",
+      "file": "Stundenplan"
+    },
+    {
+      "title": "Eine ganze Spalte einfügen und löschen",
+      "steps": [
+        {
+          "text": "Klicken Sie in das Wort **Freitag**.",
+          "visual": "p3-spalte-vorher.svg",
+          "caption": "Rechts endet Ihr Plan momentan mit der Freitagsspalte."
+        },
+        "Öffnen Sie oben **Tabellenlayout**.",
+        {
+          "text": "Klicken Sie auf **Rechts einfügen**.",
+          "visual": "zeile-spalte-einfuegen",
+          "caption": "Screenshot aus Word. Der Pfeil nach rechts fügt eine Spalte neben Freitag ein."
+        },
+        {
+          "text": "Klicken Sie in das **oberste leere Feld direkt rechts von Freitag**.",
+          "visual": "p3-spalte-neu.svg",
+          "caption": "Die blaue Markierung zeigt die neue Spalte. Klicken Sie in ihr oberstes Feld."
+        },
+        {
+          "text": "Schreiben Sie in dieses Feld **Probe**.",
+          "visual": "p3-spalte-probe.svg",
+          "caption": "Probe steht auf gleicher Höhe wie die Wochentage."
+        },
+        "Lassen Sie die Schreibmarke im Wort **Probe**.",
+        "Öffnen Sie unter **Tabellenlayout** das Menü **Löschen**.",
+        {
+          "text": "Klicken Sie auf **Spalten löschen**.",
+          "visual": "zeile-spalte-loeschen",
+          "caption": "Screenshot aus Word. «Spalten löschen» entfernt die ganze zusätzliche Spalte."
+        },
+        {
+          "text": "Lesen Sie die Wochentage noch einmal von links nach rechts.",
+          "visual": "p3-spalte-entfernt.svg",
+          "caption": "Freitag steht wieder am rechten Rand. Die fünf Schultage sind erhalten."
+        }
+      ],
+      "result": "Die Zeitspalte und alle fünf Schultage sind da. Ganz rechts steht Freitag.",
+      "help": [
+        {
+          "q": "Ich habe einen Wochentag gelöscht.",
+          "a": "Drücken Sie einmal Ctrl + Z. Klicken Sie in «Probe» und wählen Sie erneut «Spalten löschen»."
+        }
+      ],
+      "practice": "Fügen Sie links von Montag vorübergehend eine Spalte «Notiz» ein. Entfernen Sie diese wieder. Prüfen Sie, ob «Zeit» und «Montag» jetzt wieder nebeneinander stehen.",
+      "file": "Stundenplan"
+    },
+    {
+      "title": "Die Zeiten eintragen und die ganze Zeitspalte markieren",
+      "steps": [
+        {
+          "text": "Ergänzen Sie links alle Zeitblöcke Ihres Plans.",
+          "visual": "p3-zeit-eintraege.svg",
+          "caption": "Beispiel einer Zeitspalte. Auch die Mittagspause hat einen Platz auf der Zeitachse.",
+          "hint": "Brauchen Sie mehr Zeilen? Klicken Sie in die letzte Zeit und fügen Sie darunter eine Zeile ein. Entfernen Sie überzählige leere Zeilen wie in der Zeilenprobe."
+        },
+        "Klicken Sie ganz oben in das Wort **Zeit**.",
+        "Öffnen Sie oben **Tabellenlayout**.",
+        {
+          "text": "Öffnen Sie **Auswählen**.",
+          "visual": "spalte-auswaehlen",
+          "caption": "Screenshot aus Word. Die Liste enthält «Spalte auswählen»."
+        },
+        {
+          "text": "Klicken Sie auf **Spalte auswählen**.",
+          "visual": "p3-zeit-auswahl.svg",
+          "caption": "Die Auswahl reicht von «Zeit» bis zur letzten Uhrzeit. Die Montagsspalte liegt ausserhalb.",
+          "hint": "Die Markierung kann bei Ihnen grau sein. Ist nur ein Wort markiert? Klicken Sie wieder in die Zelle und wählen Sie erneut «Spalte auswählen»."
+        },
+        "Öffnen Sie oben **Start**. Ihre Auswahl bleibt bestehen.",
+        {
+          "text": "Schalten Sie **Fett** für die markierte Spalte ein.",
+          "visual": "p3-zeit-fett.svg",
+          "caption": "Mit einem Klick werden alle Uhrzeiten fett. Die übrigen Spalten bleiben so, wie sie waren.",
+          "hint": "Die Schaltfläche ist im deutschen Word mit F bezeichnet. Leuchtet sie bereits, ist Fett schon eingeschaltet."
+        },
+        "Klicken Sie in eine freie Fachzelle, um Ihre Arbeit ohne die Markierung zu sehen."
+      ],
+      "result": "Alle Zeitangaben sind auf einmal hervorgehoben. Eine ganze Spalte auszuwählen spart bei langen Tabellen viele einzelne Klicks.",
+      "help": [
+        {
+          "q": "Meine Unterrichtszeiten wechseln je nach Tag.",
+          "a": "Verwenden Sie links die Zeitblöcke, die am häufigsten vorkommen. Eine abweichende Zeit können Sie im Tagesfeld direkt über das Fach schreiben. Für die neue Zeile im gleichen Feld verwenden Sie Shift + Enter."
+        }
+      ],
+      "file": "Stundenplan"
+    },
+    {
+      "title": "Fächer und freie Zeiten eintragen",
+      "steps": [
+        {
+          "text": "Tragen Sie die Montagsfächer Ihres Plans unter **Montag** ein.",
+          "visual": "p3-montag.svg",
+          "caption": "Beispiel für eine ganze Spalte. Jede Zeile gehört zur Zeit links auf derselben Höhe.",
+          "hint": "Klicken Sie für das nächste Fach ins Feld darunter. Tab springt nach rechts zum nächsten Tag."
+        },
+        "Tragen Sie die Fächer der übrigen vier Tage ein.",
+        {
+          "text": "Schreiben Sie **Mittagspause** an die Stelle der jeweiligen Pause.",
+          "visual": "p3-montag.svg",
+          "caption": "Im Beispiel liegt die Pause zwischen Mathematik und Informatik. Ihr Montag kann anders aussehen."
+        },
+        {
+          "text": "Tragen Sie in unterrichtsfreie Zeitblöcke **frei** ein.",
+          "visual": "p3-freitag.svg",
+          "caption": "Unten sehen Sie einen freien Block. Das Wort «frei» zeigt, dass dort bewusst kein Fach steht."
+        },
+        {
+          "text": "Markieren Sie jetzt selbständig die ganze Spalte **Mittwoch**.",
+          "visual": "p3-mitte-auswahl.svg",
+          "caption": "Im Bild ist ein Ausschnitt der Mittwochsspalte markiert. In Ihrem Dokument muss die Markierung bis ganz unten reichen.",
+          "hint": "Beginnen Sie in einer Mittwochs-Zelle. Unter «Tabellenlayout» finden Sie «Auswählen»."
+        },
+        {
+          "text": "Richten Sie die markierte Mittwochsspalte unter **Start** mit **Zentriert** mittig aus.",
+          "hint": "Die Schaltfläche unter «Absatz» zeigt kurze Linien, die untereinander in der Mitte stehen. Die Fachnamen rücken damit alle gleichzeitig in die Mitte."
+        }
+      ],
+      "result": "Alle fünf Tage lassen sich lesen. In der Mittwochsspalte hat eine einzige Änderung sämtliche Einträge ausgerichtet.",
+      "practice": "Vergleichen Sie für jeden Tag das erste und das letzte Fach mit Ihrem Original. Schlagen Sie anschliessend die Unterrichtszeit eines Mittwochsfachs von rechts nach links nach.",
+      "file": "Stundenplan"
+    },
+    {
+      "title": "Die Zeile mit den Wochentagen hervorheben",
+      "file": "Stundenplan",
+      "steps": [
+        "Klicken Sie in einen Wochentag in der obersten Zeile.",
+        "Öffnen Sie oben **Tabellenlayout**.",
+        "Klicken Sie auf **Auswählen**.",
+        {
+          "text": "Wählen Sie **Zeile auswählen**.",
+          "hint": "Jetzt sind alle Felder in der obersten Zeile markiert, von «Zeit» bis «Freitag»."
+        },
+        {
+          "text": "Schalten Sie unter **Start** die Schaltfläche **Fett** ein.",
+          "visual": "p3-tage-titel.svg",
+          "caption": "Ausschnitt der Freitagsspalte. Der Wochentag ist jetzt fett.",
+          "hint": "Leuchtet das F schon, ist diese Zeile bereits fett."
+        }
+      ],
+      "result": "Die fünf Wochentage stehen gut lesbar in der oberen Tabellenzeile. Die Zeitwerte und Fächer darunter behalten ihre bisherige Schrift."
+    },
+    {
+      "title": "Fächer, Mittagspause und freie Zeiten gestalten",
+      "steps": [
+        "Klicken Sie in eine Zelle mit einem häufigen Fach.",
+        {
+          "text": "Öffnen Sie unter **Tabellenentwurf** den kleinen Pfeil bei **Schattierung**.",
+          "visual": "schattierung",
+          "caption": "Screenshot aus Word. Über den Pfeil beim Farbeimer öffnen Sie die Farben für den Hintergrund einer Zelle."
+        },
+        {
+          "text": "Wählen Sie für dieses Fach eine **helle Farbe**.",
+          "visual": "p3-fach-farbe.svg",
+          "caption": "Beispiel mit Mathematik in Hellblau. Der Fachname bleibt als dunkler Text lesbar."
+        },
+        {
+          "text": "Geben Sie jeder weiteren Zelle desselben Fachs dieselbe Farbe.",
+          "visual": "p3-fach-wiederholen.svg",
+          "caption": "Beispiel am Mittwoch. Beide Informatiklektionen tragen denselben Farbton."
+        },
+        "Wählen Sie für die übrigen Fächer je einen eigenen, gut unterscheidbaren Farbton.",
+        {
+          "text": "Färben Sie die Zellen mit **Mittagspause** einheitlich hellgrau.",
+          "visual": "p3-pause.svg",
+          "caption": "Ein fertiger Freitag als Beispiel. Die Pause ist grau, «frei» steht auf weissem Grund."
+        },
+        "Lassen Sie die unterrichtsfreien Felder mit **frei** weiss."
+      ],
+      "result": "Ein Fach trägt an allen Tagen dieselbe Farbe. Auch ohne Farben können Sie jedes Fach, jede Pause und jeden freien Block am Text erkennen.",
+      "help": [
+        {
+          "q": "Nur ein Wort hat einen farbigen Hintergrund.",
+          "a": "Drücken Sie Ctrl + Z. Klicken Sie einmal in die betroffene Zelle. Öffnen Sie unter «Tabellenentwurf» den Farbeimer «Schattierung»."
+        }
+      ],
+      "practice": "Zeigen Sie auf zwei Lektionen desselben Fachs an verschiedenen Tagen. Stimmen Name und Farbe überein? Prüfen Sie danach alle Mittagspausen.",
+      "file": "Stundenplan"
+    },
+    {
+      "title": "Den ganzen Stundenplan prüfen",
+      "steps": [
+        "Drücken Sie **Ctrl + P**. Die Druckvorschau öffnet sich.",
+        {
+          "text": "Prüfen Sie, ob der ganze Plan auf **einer A3-Seite im Querformat** Platz hat.",
+          "visual": "stundenplan.webp",
+          "caption": "Fertiges Beispiel aus der Word-Datei. Die Zeitspalte links und Freitag rechts sind vollständig zu sehen.",
+          "hint": "Prüfen Sie unten in der Vorschau die Seitenzahl. Eine zusätzliche leere Seite zählt mit."
+        },
+        "Suchen Sie den ersten Unterricht am Montag.",
+        "Vergleichen Sie Fach und Zeit mit Ihrem Original.",
+        "Prüfen Sie auf die gleiche Weise den letzten Eintrag am Freitag.",
+        "Drücken Sie **Esc**, um wieder zum Dokument zu gelangen."
+      ],
+      "result": "Ihre Zeiten, Fächer und Pausen stehen am richtigen Ort. Am linken und am rechten Rand ist nichts abgeschnitten.",
+      "help": [
+        {
+          "q": "Meine Tabelle ist zu breit.",
+          "a": "Klicken Sie in die Tabelle. Öffnen Sie «Tabellenlayout» und dort «AutoAnpassen». Mit «Fenster automatisch anpassen» passt die Tabelle zur Textbreite. Prüfen Sie die Vorschau erneut."
+        },
+        {
+          "q": "Word zeigt zwei Seiten.",
+          "a": "Prüfen Sie zuerst das Papierformat A3, das Querformat und die schmalen Ränder. Entfernen Sie leere Tabellenzeilen am Ende. Brauchen Sie jede Zeile? Verkleinern Sie die Höhe von zu hohen Zeilen. Öffnen Sie danach die Druckvorschau erneut."
+        }
+      ],
+      "practice": "Schliessen Sie für einen Moment die Anleitung. Finden Sie im Plan Ihren Unterricht direkt vor und nach einer Mittagspause. Öffnen Sie die Druckvorschau noch einmal aus dem Gedächtnis.",
+      "file": "Stundenplan"
+    }
+  ],
+  "checks": [
+    "In meiner Word-Hilfe stehen drei passende Tastenbefehle unter den zwei Spaltentiteln.",
+    "Ich habe in meinem Stundenplan eine ganze Zeile und eine ganze Spalte eingefügt und wieder gelöscht.",
+    "Ich habe alle Uhrzeiten mit einer einzigen Spaltenauswahl fett formatiert.",
+    "Mein Plan stimmt an allen fünf Tagen mit meinen Unterrichtszeiten überein.",
+    "Gleiche Fächer haben dieselbe Farbe. Pausen und freie Zeitblöcke sind beschriftet.",
+    "In der Druckvorschau sehe ich den ganzen Stundenplan auf einer A3-Seite im Querformat."
+  ]
+}
