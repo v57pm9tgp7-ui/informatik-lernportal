@@ -1,4 +1,4 @@
-import {DOWNLOAD_PREFIX, serveWeek49Download} from './week49-downloads.mjs';
+import {isWorkshopDownloadUrl, serveWorkshopDownload} from './workshop-downloads.mjs';
 
 const STUDENT_DOMAIN='stud.bffbern.ch';
 const TEACHER_EMAIL='christoph.marti@bffbern.ch';
@@ -517,8 +517,8 @@ async function serveAsset(request,env,path){
 export default {
   async fetch(request,env){
     const url=new URL(request.url),path=url.pathname;
-    if (path.startsWith(DOWNLOAD_PREFIX) || path.startsWith('/assets/week49/materials/')) {
-      const download = await serveWeek49Download(request, env.ASSETS, path);
+    if (isWorkshopDownloadUrl(path) || path.startsWith('/assets/week49/materials/') || path.startsWith('/assets/week50/material/')) {
+      const download = await serveWorkshopDownload(request, env.ASSETS, path);
       if (download) return download;
     }
     if(path==='/api/progress'&&request.method==='POST')return syncStudent(request,env);

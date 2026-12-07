@@ -1,0 +1,170 @@
+{
+  "absatzzeichen": {
+    "task": "P1",
+    "block": 1,
+    "src": "/assets/week50/shots/absatzzeichen.webp",
+    "alt": "Word-Gruppe Absatz mit Mauszeiger auf dem Absatzzeichen oben rechts.",
+    "caption": "Klicken Sie auf ¶. Wenn «Absatz» eingeklappt ist, öffnen Sie zuerst den Pfeil darunter.",
+    "source": "https://www.verwaltungsschule-saar.de/fileadmin/user_upload/SVS/Fortbildung/EDV_Skripte/Word/Word_2016.pdf#page=24"
+  },
+  "abstand-nach": {
+    "task": "P1",
+    "block": 2,
+    "src": "/assets/week50/shots/abstand-nach.webp",
+    "alt": "Ausschnitt aus Layout mit Abstand, Vor und Nach. Das untere Feld Nach ist umrandet.",
+    "caption": "Das untere Feld «Nach» bestimmt den Abstand unter dem Absatz. Geben Sie dort 6 Pt. ein.",
+    "source": "https://www.chip.de/ratgeber/software/querformat-in-word-einstellen_6b9409b3-a3b2-49fe-87ba-646083fac7b2.html"
+  },
+  "querformat": {
+    "task": "P2",
+    "block": 1,
+    "src": "/assets/week50/shots/querformat.webp",
+    "alt": "Im Word-Menüband sind Layout, Ausrichtung und danach Querformat rot umrahmt.",
+    "caption": "Öffnen Sie «Ausrichtung». Das liegende Blatt bezeichnet «Querformat».",
+    "source": "https://www.chip.de/ratgeber/software/querformat-in-word-einstellen_6b9409b3-a3b2-49fe-87ba-646083fac7b2.html"
+  },
+  "a3-format": {
+    "task": "P2",
+    "block": 2,
+    "src": "/assets/week50/shots/a3-format.webp",
+    "alt": "Originalmenü Format. Der Eintrag A3 mit 29,7 cm × 42 cm ist grün umrahmt.",
+    "caption": "Im Menü «Format» wählen Sie «A3». Die Reihenfolge der Formate kann bei Ihrem Drucker anders sein.",
+    "source": "https://wr.informatik.uni-hamburg.de/_media/teaching/sommersemester_2014/wwa14-wienrich-word-ausarbeitung.pdf#page=10"
+  },
+  "tabellenraster": {
+    "task": "P3",
+    "block": 1,
+    "src": "/assets/week50/shots/tabellenraster.webp",
+    "alt": "Im Menü Einfügen und Tabelle sind die ersten zwei Spalten und vier Zeilen des Rasters grün eingerahmt.",
+    "caption": "Fahren Sie vom ersten Feld bis in die zweite Spalte der vierten Zeile. Klicken Sie dort.",
+    "source": "https://office-lernen.com/tabelle-in-word-erstellen/"
+  },
+  "tabellen-dialog": {
+    "task": "P3",
+    "block": 2,
+    "src": "/assets/week50/shots/tabellen-dialog.webp",
+    "alt": "Am unteren Rand des Word-Tabellenrasters ist der Befehl Tabelle einfügen markiert.",
+    "caption": "Für den Stundenplan öffnen Sie unter dem Raster «Tabelle einfügen…». Im Dialog tragen Sie 6 Spalten und 7 Zeilen ein.",
+    "source": "https://office-lernen.com/tabelle-in-word-erstellen/"
+  },
+  "zeile-spalte-einfuegen": {
+    "task": "P3",
+    "block": 3,
+    "src": "/assets/week50/shots/zeile-spalte-einfuegen.webp",
+    "alt": "Vier Befehle unter Zeilen und Spalten: Darüber, Darunter, Links und Rechts einfügen.",
+    "caption": "Klicken Sie in eine Zelle. «Darunter einfügen» ergänzt eine Zeile. «Rechts einfügen» ergänzt eine Spalte.",
+    "source": "https://office-lernen.com/tabelle-in-word-erstellen/2/"
+  },
+  "zeile-spalte-loeschen": {
+    "task": "P3",
+    "block": 3,
+    "src": "/assets/week50/shots/zeile-spalte-loeschen.webp",
+    "alt": "In Word öffnet Löschen das Menü mit den Befehlen Spalten löschen, Zeilen löschen und Tabelle löschen.",
+    "caption": "Im Menü «Löschen» wählen Sie den passenden Eintrag. Prüfen Sie vorher die aktive Zelle.",
+    "source": "https://support.microsoft.com/de-de/word/delete-a-row-column-or-cell-from-a-table"
+  },
+  "schattierung": {
+    "task": "P3",
+    "block": 5,
+    "src": "/assets/week50/shots/schattierung.webp",
+    "alt": "Word-Schaltfläche Schattierung mit aufgeklappter Palette, Designfarben, Standardfarben und Keine Farbe.",
+    "caption": "Öffnen Sie den Pfeil unter «Schattierung». Wählen Sie für jedes Fach einen gut lesbaren, hellen Farbton.",
+    "source": "https://www.lernplattform.pro/assets/downloads/6888fd29/word-advanced-2019-skriptum.pdf#page=82"
+  },
+  "kopfzeile-bearbeiten": {
+    "task": "P4",
+    "block": 1,
+    "src": "/assets/week50/shots/kopfzeile-bearbeiten.webp",
+    "alt": "Im aktiven Kopfzeilenbereich blinkt der Cursor. Die gestrichelte Grenze ist mit Kopfzeile beschriftet.",
+    "caption": "Nach dem Doppelklick oben sehen Sie «Kopfzeile» an der gestrichelten Linie. Hier schreiben Sie den Text.",
+    "source": "https://www.verwaltungsschule-saar.de/fileadmin/user_upload/SVS/Fortbildung/EDV_Skripte/Word/Word_2016.pdf#page=117"
+  },
+  "seitenzahl-position": {
+    "task": "P4",
+    "block": 2,
+    "src": "/assets/week50/shots/seitenzahl-position.webp",
+    "alt": "Word-Menü Seitenzahl. Der Eintrag Aktuelle Position ist grün umrandet.",
+    "caption": "Wählen Sie «Aktuelle Position». Word fügt die Zahl dort ein, wo der Cursor hinter Ihrem Namen und «Seite» blinkt.",
+    "source": "https://www.fachkraft-leichte-sprache.de/fileadmin/fachkraft-leichte-sprache.de/downloads/informations-verarbeitung-und-medien-kompetenz/Text-Verarbeitung/Das%20Text-Programm%20Word/Uebungsblatt3_Word.pdf#page=16"
+  },
+  "schriftgrad": {
+    "task": "P4",
+    "block": 2,
+    "src": "/assets/week50/shots/schriftgrad.webp",
+    "alt": "Original der Schulversion: Neben dem Schriftfeld Aptos steht die umrandete Grössenauswahl.",
+    "caption": "Markieren Sie Name, «Seite» und Zahl zusammen. Ersetzen Sie den Wert rechts neben der Schriftart durch 9.",
+    "source": "https://mediainfolab.com/woche49.html#P2"
+  },
+  "text-uebernehmen": {
+    "task": "P5",
+    "block": 2,
+    "src": "/assets/week50/shots/text-uebernehmen.webp",
+    "alt": "Die Word-Einfügeoptionen. Der Mauszeiger zeigt auf das Symbol mit A, Nur Text beibehalten.",
+    "caption": "Das A steht für reinen Text. Der Befehl heisst je nach Word-Version «Nur den Text übernehmen» oder «Nur Text beibehalten».",
+    "source": "https://support.microsoft.com/de-de/word/control-the-formatting-when-you-paste-text"
+  },
+  "suchen-bearbeiten": {
+    "task": "P6",
+    "block": 1,
+    "src": "/assets/week50/shots/suchen-bearbeiten.webp",
+    "alt": "In der Gruppe Bearbeiten steht oben Suchen, darunter Ersetzen.",
+    "caption": "«Suchen» zeigt die Fundstellen. Mit «Ersetzen» öffnen Sie danach das zweite Werkzeug.",
+    "source": "https://www.verwaltungsschule-saar.de/fileadmin/user_upload/SVS/Fortbildung/EDV_Skripte/Word/Word_2016.pdf#page=49"
+  },
+  "suchen-ersetzen": {
+    "task": "P6",
+    "block": 2,
+    "src": "/assets/week50/shots/suchen-ersetzen.webp",
+    "alt": "Deutscher Word-Dialog Suchen und Ersetzen mit zwei Eingabefeldern und den Schaltflächen Ersetzen, Alle ersetzen und Weitersuchen.",
+    "caption": "Oben kommt «Arbeitsblatt» hinein, unten «Merkblatt». Mit «Weitersuchen» überspringen Sie den Titel, mit «Ersetzen» ändern Sie einen Treffer.",
+    "source": "https://www.verwaltungsschule-saar.de/fileadmin/user_upload/SVS/Fortbildung/EDV_Skripte/Word/Word_2016.pdf#page=49"
+  },
+  "pdf-dateityp": {
+    "task": "P7",
+    "block": 1,
+    "src": "/assets/week50/shots/pdf-dateityp.webp",
+    "alt": "Dateitypliste in Microsoft Office. Der Eintrag PDF ist blau markiert.",
+    "caption": "Öffnen Sie die Liste «Dateityp» und wählen Sie «PDF». Die bearbeitbare Word-Datei bleibt im Ordner.",
+    "source": "https://support.microsoft.com/de-de/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps"
+  },
+  "zellen-verbinden": {
+    "task": "W1",
+    "block": 1,
+    "src": "/assets/week50/shots/zellen-verbinden.webp",
+    "alt": "Der Befehl Zellen verbinden ist im Word-Menüband eingerahmt.",
+    "caption": "Markieren Sie zuerst die fünf Tagesfelder. «Zellen verbinden» macht daraus ein einzelnes Feld.",
+    "source": "https://office-lernen.com/tabelle-in-word-erstellen/2/"
+  },
+  "zellen-teilen-dialog": {
+    "task": "W1",
+    "block": 2,
+    "src": "/assets/week50/shots/zellen-teilen-dialog.webp",
+    "alt": "Word-Dialog Zellen teilen mit Eingabefeldern Spaltenanzahl und Zeilenanzahl.",
+    "caption": "Für fünf Tagesfelder stellen Sie die Spaltenanzahl auf 5 und die Zeilenanzahl auf 1.",
+    "source": "https://office-lernen.com/tabelle-in-word-erstellen/2/"
+  },
+  "onedrive-ersetzen": {
+    "task": "W2",
+    "block": 1,
+    "src": "/assets/week50/shots/onedrive-ersetzen.webp",
+    "alt": "OneDrive meldet einen bereits vorhandenen Dateinamen. Unter dem Hinweis stehen Ersetzen und beide beibehalten.",
+    "caption": "Bei Ihrer Übungsdatei wählen Sie «Ersetzen». Der zweite Upload aktualisiert die Datei mit demselben Namen.",
+    "source": "https://support.microsoft.com/de-de/onedrive/fix-problems-uploading-files-on-the-onedrive-website"
+  },
+  "onedrive-versionsverlauf": {
+    "task": "W2",
+    "block": 2,
+    "src": "/assets/week50/shots/onedrive-versionsverlauf.webp",
+    "alt": "Im OneDrive-Versionsverlauf erscheint neben der älteren Version der Eintrag Wiederherstellen.",
+    "caption": "Öffnen Sie das Menü der älteren Fassung. Wählen Sie «Wiederherstellen», wenn Sie den früheren Satz geprüft haben.",
+    "source": "https://support.microsoft.com/de-de/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive"
+  },
+  "spalte-auswaehlen": {
+    "task": "P3",
+    "block": 4,
+    "src": "/assets/week50/shots/spalte-auswaehlen.webp",
+    "alt": "Linker Rand des Word-Tabellenmenüs mit der grün umrandeten Schaltfläche Auswählen.",
+    "caption": "Klicken Sie in «Zeit». Öffnen Sie im Tabellenlayout links «Auswählen» und dann «Spalte auswählen». Die Markierung reicht bis zur letzten Zeit.",
+    "source": "https://www.gr.ch/DE/institutionen/verwaltung/staka/dmz/dokumentation/OnlineShopDokumentation/Handbuch%20Visitenkarten.pdf#page=4"
+  }
+}

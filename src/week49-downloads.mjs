@@ -28,26 +28,3 @@ photos.forEach(name => register(name, MEDIA, 'jpg', 'image/jpeg'));
 export function week49Download(pathname) {
   return routes.get(pathname);
 }
-
-export async function serveWeek49Download(request, assets, pathname) {
-  const file = week49Download(pathname);
-  if (!file) {
-    return pathname.startsWith(DOWNLOAD_PREFIX)
-      ? new Response('Download nicht gefunden.', {status: 404})
-      : null;
-  }
-  if (request.method !== 'GET' && request.method !== 'HEAD') {
-    return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
-  }
-  const url = new URL(file.assetPath, request.url);
-  const asset = await assets.fetch(new Request(url, {method: request.method, headers: request.headers}));
-  // Retain download metadata when a browser revalidates an older cached link.
-  if (!asset.ok && asset.status !== 304) return asset;
-  const headers = new Headers(asset.headers);
-  headers.set('Content-Type', file.contentType);
-  headers.set('Content-Disposition', `attachment; filename="${file.filename}"`);
-  headers.set('X-Content-Type-Options', 'nosniff');
-  return new Response(request.method === 'HEAD' ? null : asset.body, {
-    status: asset.status, headers,
-  });
-}

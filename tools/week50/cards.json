@@ -1,0 +1,626 @@
+[
+  {
+    "id": "P1",
+    "title": "Adresse, Absätze und Seitenumbruch",
+    "file": "Word-Hilfe",
+    "goal": "Sie setzen eine Adresse mit drei Zeilen und beginnen den zweiten Teil Ihrer Word-Hilfe auf einer neuen Seite.",
+    "blocks": [
+      {
+        "title": "Eine Adresse in drei Zeilen schreiben",
+        "steps": [
+          "Öffnen Sie Ihre Word-Hilfe in der Word-Desktop-App. Klicken Sie unter «Start» in der Gruppe «Absatz» auf ¶. Jetzt sehen Sie auch unsichtbare Zeichen.",
+          "Suchen Sie unter «Adresse schreiben» die Zeile mit «Mira Beispiel». Markieren Sie nur den Zwischenraum zwischen «Beispiel» und «Lindenweg». Bei eingeschaltetem ¶ sehen Sie dort drei Punkte nebeneinander. Die Buchstaben bleiben stehen.",
+          "Halten Sie Shift gedrückt und drücken Sie einmal Enter. Machen Sie dasselbe mit dem Punkt und den Leerzeichen zwischen «8» und «3000».",
+          "Lesen Sie die Adresse von oben nach unten. Name, Strasse und Ort stehen je auf einer eigenen Zeile."
+        ],
+        "result": "Mira Beispiel ↵ / Lindenweg 8 ↵ / 3000 Bern ¶. Im Dokument stehen die drei Teile untereinander. Am Ende der ersten beiden Zeilen sehen Sie je einen gebogenen Pfeil.",
+        "help": [
+          {
+            "q": "Wo ist die Shift-Taste?",
+            "a": "Shift heisst auch Umschalttaste. Sie erkennen sie am Pfeil ⇧. Halten Sie diese Taste fest, während Sie Enter drücken."
+          },
+          {
+            "q": "Ich sehe nach dem Namen ein ¶.",
+            "a": "Sie haben einen neuen Absatz begonnen. Machen Sie den Schritt mit ctrl + Z rückgängig und drücken Sie Shift + Enter."
+          },
+          {
+            "q": "Warum ist das für eine Adresse wichtig?",
+            "a": "Name, Strasse und Ort gehören zusammen. Der Abstand nach einem Absatz greift so nur unter der ganzen Adresse. Die kleinen Pfeile und ¶ werden beim Drucken ausgeblendet."
+          }
+        ],
+        "image": "adressblock.webp"
+      },
+      {
+        "title": "Einen neuen Gedanken als Absatz beginnen",
+        "steps": [
+          "Suchen Sie unter «Gedanken trennen» den Satz «Ein neuer Gedanke beginnt in einem neuen Absatz.»",
+          "Markieren Sie nur das Leerzeichen vor «Ein neuer Gedanke». Drücken Sie einmal Enter.",
+          "Klicken Sie in den ersten der beiden Sätze. Wählen Sie oben «Layout». Stellen Sie in der Gruppe «Absatz» bei «Abstand» im Feld «Nach» 6 Pt. ein."
+        ],
+        "result": "Der erste Satz endet mit ¶. Der zweite Satz beginnt darunter, mit etwas Abstand. Zwischen den Sätzen steht kein leeres ¶.",
+        "help": [
+          {
+            "q": "Was bedeutet «6 Pt.»?",
+            "a": "Das ist der Platz unter dem Absatz. «Pt.» steht für Punkt. Word hält diesen Abstand auch dann ein, wenn Sie den ersten Satz verlängern."
+          },
+          {
+            "q": "Die ganze Adresse hat sich verschoben.",
+            "a": "Klicken Sie in den Satz «Ein Zeilenwechsel hält eine Adresse zusammen.» und kontrollieren Sie dort unter «Layout» den Abstand «Nach»."
+          }
+        ],
+        "image": "absatz.webp"
+      },
+      {
+        "title": "«Meine Word-Befehle» auf Seite 2 beginnen",
+        "steps": [
+          "Suchen Sie die Überschrift «Meine Word-Befehle». Direkt darüber sehen Sie drei leere Zeilen mit je einem ¶.",
+          "Klicken Sie direkt hinter den Punkt im Satz «Am Ende exportiere ich mein Arbeitsblatt als PDF.». Drücken Sie dreimal Entf. Beobachten Sie, wie unter diesem Satz die drei leeren Zeilen verschwinden.",
+          "Klicken Sie jetzt unmittelbar vor das M von «Meine Word-Befehle». Halten Sie ctrl gedrückt und drücken Sie Enter. Damit setzen Sie einen Seitenumbruch.",
+          "Schalten Sie ¶ aus und blättern Sie kurz zurück. Die Adresse und «Meine Kontrolle» stehen auf Seite 1. «Meine Word-Befehle» steht oben auf Seite 2."
+        ],
+        "result": "Zwei Seiten. «Meine Word-Befehle» beginnt auf Seite 2, auch wenn Sie auf Seite 1 noch einen Satz ergänzen.",
+        "help": [
+          {
+            "q": "Wo ist der Seitenumbruch?",
+            "a": "Schalten Sie «Start» → ¶ wieder ein. Am Übergang sehen Sie «Seitenumbruch». Der Schriftzug ist nur bei eingeblendeten Formatierungszeichen sichtbar."
+          },
+          {
+            "q": "Bei mir steht die Überschrift auf Seite 3.",
+            "a": "Blenden Sie ¶ ein. Suchen Sie oberhalb der Überschrift nach einem zweiten Seitenumbruch oder übrig gebliebenen leeren Absätzen. Entfernen Sie nur den überzähligen Umbruch oder die leeren Absätze."
+          }
+        ],
+        "image": "seitenumbruch.webp"
+      }
+    ],
+    "checks": [
+      "Meine Adresse hat drei Zeilen. Die ersten beiden enden mit ↵, die dritte mit ¶.",
+      "Zwischen den beiden Gedanken steht ein Absatzwechsel.",
+      "«Meine Word-Befehle» beginnt auf Seite 2 mit einem Seitenumbruch."
+    ]
+  },
+  {
+    "id": "P2",
+    "title": "Querformat und A3 einstellen",
+    "file": "Formatprobe",
+    "goal": "Sie drehen zuerst ein A4-Blatt ins Querformat. In einer zweiten Übung machen Sie daraus ein A3-Blatt für einen Aushang.",
+    "blocks": [
+      {
+        "title": "Übung 1 · Ein A4-Blatt ins Querformat drehen",
+        "steps": [
+          "Öffnen Sie Ihre Formatprobe in der Word-Desktop-App. Das Startblatt steht hochkant.",
+          "Klicken Sie oben auf «Layout» → «Ausrichtung» → «Querformat».",
+          "Öffnen Sie «Datei» → «Drucken». Prüfen Sie die Vorschau und die Einstellungen für Ausrichtung und Papiergrösse. Mit dem Zurück-Pfeil oben links kommen Sie wieder zum Dokument."
+        ],
+        "result": "Das Blatt ist breiter als hoch. In der Druckansicht stehen «Querformat» und «A4». Das Blatt misst 29,7 × 21 cm.",
+        "help": [
+          {
+            "q": "Am Bildschirm sehe ich nur einen Ausschnitt.",
+            "a": "Öffnen Sie die Druckvorschau. Dort sehen Sie den Umriss des ganzen Blatts. Sie müssen nichts ausdrucken."
+          },
+          {
+            "q": "Der Plan soll später grösser werden. Reicht Querformat?",
+            "a": "Querformat dreht das Blatt. Die Papierfläche bleibt in dieser Übung A4. Die Papiergrösse ändern Sie in Übung 2."
+          }
+        ],
+        "image": "a4-quer.webp"
+      },
+      {
+        "title": "Übung 2 · Papierformat A3 für ein Plakat wählen",
+        "steps": [
+          "Bleiben Sie in der Formatprobe. Öffnen Sie «Layout» → «Format» → «A3». Je nach Word-Version heisst «Format» auch «Größe».",
+          "Öffnen Sie erneut «Datei» → «Drucken». Lesen Sie die eingestellte Papiergrösse und Ausrichtung ab.",
+          "Kehren Sie mit dem Zurück-Pfeil zum Dokument zurück. Lassen Sie es im Format A3 quer."
+        ],
+        "result": "Die Vorschau zeigt «A3» und «Querformat». Ein gedrucktes Blatt dieser Grösse misst 42 × 29,7 cm. Auf dem Bildschirm kann es gleich gross wirken wie zuvor.",
+        "help": [
+          {
+            "q": "Ich finde A3 nicht in der Liste.",
+            "a": "Öffnen Sie «Layout» → «Format» (auch «Größe») → «Weitere Papierformate». Stellen Sie unter «Papier» die Breite auf 42 cm und die Höhe auf 29,7 cm. Bestätigen Sie mit «OK»."
+          },
+          {
+            "q": "Word lässt die Grösse nicht zu.",
+            "a": "Wechseln Sie unter «Datei» → «Drucken» zu einem verfügbaren A3-fähigen Drucker oder PDF-Drucker. Kehren Sie zum Dokument zurück und wählen Sie A3 erneut. Falls auf dem Schulgerät kein A3-Format verfügbar ist, zeigen Sie der Lehrperson den geöffneten Dialog. Sie brauchen keinen Papierausdruck."
+          }
+        ],
+        "image": "a3-quer.webp"
+      }
+    ],
+    "checks": [
+      "Ich kann ein A4-Blatt ins Querformat drehen.",
+      "Ich kann A3 einstellen und die Blattgrösse in der Druckvorschau ablesen."
+    ]
+  },
+  {
+    "id": "P3",
+    "title": "Tabellen bauen und den eigenen Stundenplan gestalten",
+    "file": "Word-Hilfe und Stundenplan",
+    "goal": "Sie erstellen zuerst eine kleine Befehlstabelle. Danach bauen Sie einen Stundenplan, in dem Sie ein Fach und die Unterrichtszeit auf einen Blick finden.",
+    "blocks": [
+      {
+        "title": "Mit einer kleinen Befehlstabelle beginnen",
+        "steps": [
+          "Öffnen Sie Ihre Word-Hilfe. Klicken Sie auf Seite 2 in die leere Zeile direkt unter «Meine Word-Befehle».",
+          "Öffnen Sie «Einfügen» → «Tabelle». Fahren Sie im Raster zwei Kästchen nach rechts und vier nach unten. Klicken Sie, wenn «2 × 4» angezeigt wird.",
+          "Tippen Sie links oben «Das möchte ich tun». Drücken Sie Tab und tippen Sie rechts «So geht es in Word». Mit Tab springen Sie zur nächsten Zelle.",
+          "Übertragen Sie aus dem Muster die drei Befehle mit ihrer Erklärung. In der rechten Spalte stehen der Reihe nach «Enter», «Shift + Enter» und «ctrl + Enter».",
+          "Klicken Sie in die Tabelle. Wählen Sie unter «Tabellenentwurf» eine gut lesbare Tabellenformatvorlage mit hervorgehobener erster Zeile. Aktivieren Sie bei Bedarf links die Option für die Überschrift. Ihre Farbe dürfen Sie wählen."
+        ],
+        "result": "Auf Seite 2 steht eine Tabelle mit zwei Spalten und vier Zeilen. Links steht jeweils das Ziel, rechts die passende Tastenkombination.",
+        "help": [
+          {
+            "q": "Im Raster ist die falsche Anzahl Kästchen markiert.",
+            "a": "Wählen Sie stattdessen «Einfügen» → «Tabelle» → «Tabelle einfügen». Geben Sie bei Spalten 2 und bei Zeilen 4 ein."
+          },
+          {
+            "q": "Ich kann die linke Spalte des Musters schlecht lesen.",
+            "a": "Die drei Einträge lauten der Reihe nach: «Einen neuen Absatz beginnen», «In demselben Absatz auf einer neuen Zeile weiterschreiben», «Auf einer neuen Seite beginnen»."
+          },
+          {
+            "q": "Nach dem letzten Eintrag erschien eine leere Zeile.",
+            "a": "Tab in der letzten Tabellenzelle erzeugt eine weitere Zeile. Sie können sie für den Tipp in P5 stehen lassen."
+          }
+        ],
+        "image": "tabelle.webp"
+      },
+      {
+        "title": "Ein Raster für Ihren eigenen Stundenplan anlegen",
+        "steps": [
+          "Legen Sie Ihren aktuellen Stundenplan bereit. Öffnen Sie jetzt Ihre Datei «Stundenplan» in der Desktop-App.",
+          "Wählen Sie «Layout» → «Ausrichtung» → «Querformat», dann «Layout» → «Format» (auch «Größe») → «A3». Öffnen Sie «Layout» → «Seitenränder» → «Schmal».",
+          "Klicken Sie in die leere Zeile unter «Mein Stundenplan». Wählen Sie «Einfügen» → «Tabelle» → «Tabelle einfügen». Beginnen Sie mit 6 Spalten und 7 Zeilen.",
+          "Schreiben Sie in die erste Zeile, von links nach rechts: Zeit, Montag, Dienstag, Mittwoch, Donnerstag, Freitag. Springen Sie mit Tab zur nächsten Zelle."
+        ],
+        "result": "Unter dem Titel steht ein breites Raster. Links ist Platz für Zeiten, rechts steht jeder Wochentag über seiner eigenen Spalte.",
+        "help": [
+          {
+            "q": "Mein Originalplan hat mehr oder weniger Zeitblöcke.",
+            "a": "Die sieben Zeilen im Muster sind ein Startpunkt. Im nächsten Schritt lernen Sie, wie Sie das Raster für Ihre eigenen Zeiten ändern."
+          },
+          {
+            "q": "Ich habe den Originalplan gerade nicht zur Hand.",
+            "a": "Öffnen Sie Ihren Stundenplan in der Schulplattform oder bitten Sie eine Person mit demselben Stundenplan um die Zeiten. Für den Aufbau helfen diese Beispielzeiten: 08.00–08.45, 08.50–09.35, 09.55–11.30, 11.30–12.30 (Mittag), 12.30–14.00 und 14.15–15.45. Übertragen Sie Ihre eigenen Zeiten, sobald der Originalplan vorliegt."
+          }
+        ],
+        "image": "stundenplan-raster.webp"
+      },
+      {
+        "title": "Zeilen und Spalten einfügen und löschen",
+        "steps": [
+          "Klicken Sie in die erste Zelle unter «Zeit». Wählen Sie «Tabellenlayout» → «Darunter einfügen» (auch «Unterhalb einfügen»). Schreiben Sie in die erste Zelle der neuen Zeile «Probe».",
+          "Klicken Sie in «Probe». Wählen Sie «Tabellenlayout» → «Löschen» → «Zeilen löschen». Fügen Sie jetzt so viele echte Zeitzeilen ein, wie Ihr eigener Stundenplan braucht.",
+          "Klicken Sie in «Freitag». Wählen Sie «Tabellenlayout» → «Rechts einfügen». Schreiben Sie in die neue Kopfzelle «Probe».",
+          "Klicken Sie in die neue Kopfzelle. Wählen Sie «Tabellenlayout» → «Löschen» → «Spalten löschen». Prüfen Sie, dass «Freitag» und alle anderen Wochentage erhalten sind."
+        ],
+        "result": "Sie haben eine Zeile und eine Spalte selbst hinzugefügt und wieder entfernt. Ihr echtes Raster enthält die fünf Wochentage und die passenden Zeitzeilen.",
+        "help": [
+          {
+            "q": "Wo ist «Tabellenlayout»?",
+            "a": "Klicken Sie direkt in eine Zelle. Oben erscheinen «Tabellenentwurf» und «Tabellenlayout». In manchen Ansichten steht unter «Tabellentools» nur «Layout»."
+          },
+          {
+            "q": "Ich habe eine falsche Zeile oder Spalte gelöscht.",
+            "a": "Drücken Sie sofort ctrl + Z. Kontrollieren Sie den Text in der aktiven Zelle, bevor Sie das Löschen wiederholen."
+          },
+          {
+            "q": "Die Taste Entf leert nur meine Zelle.",
+            "a": "Um die Zeile oder Spalte mit ihrem Rahmen zu entfernen, verwenden Sie oben «Tabellenlayout» → «Löschen»."
+          }
+        ],
+        "image": "zeile-spalte.webp"
+      },
+      {
+        "title": "Zeitspalte markieren und Unterricht eintragen",
+        "steps": [
+          "Klicken Sie in die Zelle «Zeit». Wählen Sie «Tabellenlayout» → «Auswählen» → «Spalte auswählen». Prüfen Sie, ob die Spalte von oben bis unten markiert ist. Klicken Sie unter «Start» auf «Fett» (F), sofern es noch nicht aktiv ist.",
+          "Klicken Sie in die erste freie Zelle unter «Zeit». Tragen Sie pro Zeile Anfang und Ende eines Zeitblocks ein. Übernehmen Sie die Zeiten aus Ihrem eigenen Plan.",
+          "Markieren Sie jetzt nur die Zeitwerte: Zeigen Sie an den linken Innenrand der ersten Zelle mit einer Uhrzeit. Sobald ein schwarzer Pfeil erscheint, ziehen Sie nach unten bis zur letzten Uhrzeit. Die Kopfzelle «Zeit» und alle Fächer bleiben ausserhalb der Markierung. Klicken Sie anschliessend in die erste Fachzelle.",
+          "Tragen Sie die Fächer beim richtigen Tag und Zeitblock ein. Schreiben Sie «Mittagspause» in die passenden Zellen. Tragen Sie für freie Blöcke einen Strich (–) oder «frei» ein.",
+          "Weichen Zeiten an einem Tag ab? Schreiben Sie die genaue Zeit direkt in die betreffende Tageszelle, drücken Sie Shift + Enter und schreiben Sie darunter das Fach. Kontrollieren Sie jeden Tag mit Ihrem Original."
+        ],
+        "result": "Sie finden für jeden Schultag Fach und Zeit. Die Zeitangaben links sind fett. Mittagspausen und freie Blöcke stimmen mit Ihrem eigenen Stundenplan überein.",
+        "help": [
+          {
+            "q": "Ich möchte nur ein Wort markieren.",
+            "a": "Ziehen Sie die Maus direkt über die Buchstaben des Worts. So können Sie einen Fachnamen ändern, ohne die ganze Zelle oder Spalte zu markieren."
+          },
+          {
+            "q": "Ich möchte nur die unteren Zellen einer Spalte markieren.",
+            "a": "Setzen Sie den Mauszeiger knapp hinter den linken Rand der ersten gewünschten Zelle. Wenn er zum schwarzen Pfeil wird, ziehen Sie nach unten bis zur letzten gewünschten Zelle. Prüfen Sie vor dem Formatieren die Markierung."
+          },
+          {
+            "q": "Warum ist die ganze Tabelle fett geworden?",
+            "a": "Machen Sie den Schritt mit ctrl + Z rückgängig. Klicken Sie in «Zeit» und wählen Sie ausdrücklich «Spalte auswählen». Markiert sein soll nur die linke Spalte."
+          }
+        ],
+        "image": "tabellenspalte.webp"
+      },
+      {
+        "title": "Fächer erkennbar und Pausen lesbar gestalten",
+        "steps": [
+          "Markieren Sie die Zeile mit den Wochentagen. Klicken Sie dazu in die Kopfzeile der Tabelle und wählen Sie «Tabellenlayout» → «Auswählen» → «Zeile auswählen». Stellen Sie unter «Start» die Schrift fett ein.",
+          "Klicken Sie in eine Fachzelle. Öffnen Sie unter «Tabellenentwurf» den Pfeil bei «Schattierung» (Farbeimer). Wählen Sie einen hellen Farbton. Geben Sie allen Zellen desselben Fachs dieselbe Farbe.",
+          "Kennzeichnen Sie die Mittagspause einheitlich, zum Beispiel hellgrau. Lassen Sie die Fachnamen als gut lesbaren dunklen Text stehen.",
+          "Öffnen Sie «Datei» → «Drucken». Lesen Sie in der Vorschau den ersten Eintrag am Montag und den letzten Unterrichtsblock am Freitag. Vergleichen Sie beide mit Ihrem Original."
+        ],
+        "result": "Der Plan passt auf eine A3-Seite quer. Wochentage, Zeiten, Fächer und Mittagspause sind auch ohne Farberkennung lesbar. Ihre Fächer und Farben dürfen vom Muster abweichen.",
+        "help": [
+          {
+            "q": "Meine Tabelle endet ausserhalb der Seite.",
+            "a": "Klicken Sie in die Tabelle. Wählen Sie «Tabellenlayout» → «AutoAnpassen» → «Fenster automatisch anpassen». Prüfen Sie in der Druckvorschau erneut die Spalte «Freitag»."
+          },
+          {
+            "q": "Es entsteht eine zweite Seite.",
+            "a": "Prüfen Sie zuerst A3, Querformat und schmale Seitenränder. Kürzen Sie lange Fachnamen sinnvoll, entfernen Sie leere Zusatzzeilen und verkleinern Sie bei Bedarf den Absatzabstand der Tabelle."
+          },
+          {
+            "q": "Wann kann ich die Mittagspause zusammenfassen?",
+            "a": "Nur wenn sie an allen betroffenen Tagen gleich beginnt und endet. Sonst behalten Sie einzelne Tageszellen mit der tatsächlichen Zeit. Wie Sie passende Zellen verbinden, können Sie in W1 üben."
+          }
+        ],
+        "image": "stundenplan.webp"
+      }
+    ],
+    "checks": [
+      "Meine Befehlstabelle hat für jede Tastenkombination eine eigene Zeile.",
+      "Ich kann eine ganze Spalte und nur die Zeitwerte ohne Kopfzelle markieren.",
+      "Ich habe eine Zeile und eine Spalte eingefügt und wieder gelöscht.",
+      "Die Zeiten und Fächer stimmen mit meinem Original überein. Der Plan passt auf eine A3-Seite."
+    ]
+  },
+  {
+    "id": "P4",
+    "title": "Kopfzeile, Fusszeile und Seitenzahl",
+    "file": "Word-Hilfe",
+    "goal": "Sie versehen beide Seiten mit derselben Kopfzeile. Unten steht Ihr Name mit einer automatisch wechselnden Seitenzahl in einheitlicher Schrift.",
+    "blocks": [
+      {
+        "title": "Oben eine Kopfzeile für beide Seiten einsetzen",
+        "steps": [
+          "Öffnen Sie Ihre Word-Hilfe. Doppelklicken Sie auf Seite 1 in den freien oberen Seitenrand. Über dem Textbereich erscheint die Bezeichnung «Kopfzeile».",
+          "Tippen Sie «Medien und Informatik · Word-Werkstatt». Markieren Sie die ganze Zeile mit der Maus.",
+          "Wählen Sie «Start». Stellen Sie die Schriftart auf Aptos und die Grösse auf 9 Pt. Blättern Sie zu Seite 2 und suchen Sie die gleiche Kopfzeile."
+        ],
+        "result": "Oben auf beiden Seiten steht «Medien und Informatik · Word-Werkstatt» in Aptos 9 Pt.",
+        "help": [
+          {
+            "q": "Ich komme nicht in den oberen Rand.",
+            "a": "Wählen Sie «Ansicht» → «Drucklayout». Öffnen Sie dann «Einfügen» → «Kopfzeile» → «Kopfzeile bearbeiten»."
+          },
+          {
+            "q": "Der Text fehlt auf einer Seite.",
+            "a": "Klicken Sie in die Kopfzeile. Deaktivieren Sie im Register «Kopf- und Fusszeile» die Optionen «Erste Seite anders» sowie «Gerade & ungerade Seiten unterschiedlich», falls sie angehakt sind. Kontrollieren Sie den Text danach auf beiden Seiten."
+          },
+          {
+            "q": "Wie schreibe ich den kleinen Punkt?",
+            "a": "Sie dürfen den Titel aus diesem Schritt kopieren oder anstelle des Punkts einen Gedankenstrich mit Leerzeichen verwenden."
+          }
+        ],
+        "image": "kopfzeile.webp"
+      },
+      {
+        "title": "Unten den Namen und eine automatische Zahl einsetzen",
+        "steps": [
+          "Doppelklicken Sie auf Seite 1 in den freien unteren Seitenrand. Tippen Sie Ihren Vor- und Nachnamen, dann « · Seite » mit einem Leerzeichen am Schluss.",
+          "Lassen Sie den Cursor direkt hinter diesem Leerzeichen. Wählen Sie «Einfügen» → «Seitenzahl» → «Aktuelle Position». Klicken Sie auf «Einfache Zahl» oder die schlichteste Vorschau mit einer Zahl.",
+          "Markieren Sie die gesamte Fusszeile einschliesslich der Zahl. Bei einer einzeiligen Fusszeile geht das mit Pos1 und danach Shift + Ende.",
+          "Wählen Sie unter «Start» Aptos und 9 Pt. Doppelklicken Sie in den Haupttext. Vergleichen Sie die Fusszeilen auf Seite 1 und 2."
+        ],
+        "result": "Unten steht Ihr Name mit «Seite 1» bzw. «Seite 2». Name, Wort «Seite» und Zahl haben alle dieselbe Schrift und Grösse.",
+        "help": [
+          {
+            "q": "Die Zahl steht allein und der Name ist weg.",
+            "a": "Drücken Sie ctrl + Z. Klicken Sie hinter «Seite » und öffnen Sie «Seitenzahl» → «Aktuelle Position». Damit fügt Word die Zahl an der Schreibmarke ein."
+          },
+          {
+            "q": "Auf beiden Seiten steht «1».",
+            "a": "Öffnen Sie die Fusszeile. Löschen Sie nur die selbst getippte Ziffer. Fügen Sie über «Seitenzahl» → «Aktuelle Position» das automatische Seitenzahlfeld ein."
+          },
+          {
+            "q": "Wo sehe ich, ob die Zahl ebenfalls 9 Pt. hat?",
+            "a": "Doppelklicken Sie unten in die Fusszeile und markieren Sie mit der Maus nur die Zahl. Unter «Start» müssen «Aptos» und «9» stehen. Kontrollieren Sie danach ebenso ein Wort des Namens."
+          }
+        ],
+        "image": "fusszeilen.webp"
+      }
+    ],
+    "checks": [
+      "Auf Seite 1 und 2 steht oben derselbe Text.",
+      "Die Fusszeile zeigt meinen Namen und automatisch die Zahlen 1 und 2.",
+      "Ich habe Schriftart und Schriftgrösse auch an der Zahl geprüft."
+    ]
+  },
+  {
+    "id": "P5",
+    "title": "Kopierten Text passend einfügen",
+    "file": "Word-Hilfe",
+    "goal": "Sie ergänzen die Befehlstabelle. Ein Tipp von der Webseite übernimmt beim Einfügen die Schrift Ihrer Tabelle.",
+    "blocks": [
+      {
+        "title": "Eine Zeile für den neuen Tipp ergänzen",
+        "steps": [
+          "Öffnen Sie Ihre Word-Hilfe auf Seite 2. Klicken Sie in die letzte Tabellenzeile mit «ctrl + Enter».",
+          "Wählen Sie «Tabellenlayout» → «Darunter einfügen» (auch «Unterhalb einfügen»). Haben Sie bereits eine leere fünfte Tabellenzeile, verwenden Sie diese.",
+          "Schreiben Sie in die neue linke Zelle «Formatierungszeichen anzeigen». Klicken Sie einmal in die leere rechte Zelle dieser Zeile."
+        ],
+        "result": "Die Tabelle hat fünf Zeilen einschliesslich der Kopfzeile. In der letzten Zeile fehlt rechts noch der Tipp.",
+        "help": [
+          {
+            "q": "Wo soll der Cursor blinken?",
+            "a": "In der rechten Tabellenzelle direkt neben «Formatierungszeichen anzeigen». Klicken Sie innerhalb der Zellränder."
+          }
+        ],
+        "image": "tipp-zeile.webp"
+      },
+      {
+        "title": "Den Tipp ohne fremde Schrift einfügen",
+        "steps": [
+          "Kopieren Sie den farbigen Tipp mit der Kopierfunktion auf dieser Seite. Sie können auch nur den Satz mit der Maus markieren und ctrl + C drücken.",
+          "Wechseln Sie zur Word-App. Klicken Sie in die vorbereitete rechte Zelle.",
+          "Öffnen Sie unter «Start» den kleinen Pfeil bei «Einfügen». Zeigen Sie mit der Maus auf die Einfügeoptionen. Klicken Sie auf «Nur den Text übernehmen» (Zwischenablage mit A).",
+          "Vergleichen Sie den eingefügten Satz mit der Zelle darüber. Klicken Sie in beide Zellen und lesen Sie unter «Start» Schriftart und Grösse ab."
+        ],
+        "result": "In der rechten Zelle steht der kopierte Tipp mit dem Zeichen ¶. Der Tipp hat dieselbe Schriftart und -grösse wie die übrigen Befehle.",
+        "help": [
+          {
+            "q": "Der Einfügepfeil bleibt grau.",
+            "a": "Markieren Sie den vollständigen Tipp auf der Webseite mit der Maus. Drücken Sie ctrl + C, wechseln Sie zu Word und öffnen Sie den Einfügepfeil erneut."
+          },
+          {
+            "q": "Der Tipp sieht noch wie auf der Webseite aus.",
+            "a": "Drücken Sie ctrl + Z. Öffnen Sie unter «Start» beim Einfügen den kleinen Pfeil und wählen Sie die Option mit dem A."
+          },
+          {
+            "q": "Ist das ¶ am Satzende richtig?",
+            "a": "Ja. Dieses ¶ gehört zum kopierten Tipp. Wenn Sie die unsichtbaren Zeichen ausschalten, bleibt es sichtbar."
+          }
+        ],
+        "image": "einfuegen.webp",
+        "copy": {
+          "text": "Klicken Sie unter «Start» auf ¶.",
+          "html": "<span style=\"font-family:Georgia,serif;font-size:20pt;color:#86385e;font-weight:bold\">Klicken Sie unter «Start» auf ¶.</span>"
+        }
+      }
+    ],
+    "checks": [
+      "Die Befehlstabelle hat einen vierten Tipp in einer eigenen Datenzeile.",
+      "Der eingefügte Text passt zur rechten Spalte, auch wenn die Internetquelle anders aussieht."
+    ]
+  },
+  {
+    "id": "P6",
+    "title": "Wörter suchen und gezielt ersetzen",
+    "file": "Word-Hilfe",
+    "goal": "Drei Stellen enthalten «Arbeitsblatt». Sie ändern nur die zwei Stellen im Fliesstext zu «Merkblatt». Der Titel behält seinen Namen.",
+    "blocks": [
+      {
+        "title": "Die drei Stellen vor der Änderung finden",
+        "steps": [
+          "Klicken Sie in den Haupttext der Word-Hilfe. Öffnen Sie «Start» → «Suchen». Bei schmalem Fenster finden Sie «Suchen» unter «Start» → «Bearbeiten».",
+          "Tippen Sie «Arbeitsblatt» ins Suchfeld links. Klicken Sie die drei Treffer nacheinander an.",
+          "Prüfen Sie die Fundorte. Das Wort kommt einmal im Titel und zweimal unter «Meine Kontrolle» vor. Schliessen Sie den Navigationsbereich mit seinem ×."
+        ],
+        "result": "Sie haben genau drei Treffer gefunden und wissen, welcher davon gleich bleiben soll.",
+        "help": [
+          {
+            "q": "Ich finde nur zwei Treffer oder keinen.",
+            "a": "Geben Sie das ganze Wort ohne Anführungszeichen und ohne Leerzeichen ein. Prüfen Sie den Titel und die beiden Sätze unter «Meine Kontrolle» im Original."
+          }
+        ],
+        "image": "suchtreffer.webp"
+      },
+      {
+        "title": "Jeden Treffer einzeln entscheiden",
+        "steps": [
+          "Klicken Sie in den Haupttext und drücken Sie ctrl + Pos1 für den Dokumentanfang. Öffnen Sie «Start» → «Ersetzen» (gegebenenfalls unter «Bearbeiten»).",
+          "Tragen Sie bei «Suchen nach» Arbeitsblatt und bei «Ersetzen durch» Merkblatt ein. Klicken Sie «Weitersuchen», um den ersten Treffer zu sehen.",
+          "Lesen Sie die markierte Stelle. Steht sie im Titel, klicken Sie «Weitersuchen». Steht sie im ersten oder zweiten Satz unter «Meine Kontrolle», klicken Sie «Ersetzen». Word springt zur nächsten Fundstelle.",
+          "Schliessen Sie den Dialog, sobald beide Sätze geändert sind. Suchen Sie anschliessend nacheinander nach beiden Wörtern und lesen Sie die Trefferzahl ab."
+        ],
+        "result": "«Arbeitsblatt» steht noch einmal im Titel. «Merkblatt» steht genau zweimal im Fliesstext. Der zweite Satz lautet «Am Ende exportiere ich mein Merkblatt als PDF.»",
+        "help": [
+          {
+            "q": "Ich sehe den Treffer hinter dem Fenster kaum.",
+            "a": "Ziehen Sie den Dialog am oberen Rand zur Seite und lesen Sie den ganzen Satz. «Alle ersetzen» würde auch den Titel ändern."
+          },
+          {
+            "q": "Ich habe auch den Titel ersetzt.",
+            "a": "Ändern Sie direkt im Titel «Merkblatt» wieder in «Arbeitsblatt». Suchen Sie erneut nach beiden Wörtern, bis Sie einen bzw. zwei Treffer erhalten."
+          },
+          {
+            "q": "Word fragt, ob es am Dokumentanfang weitersuchen soll.",
+            "a": "Haben Sie beide Sätze geändert? Schliessen Sie den Dialog und prüfen Sie die beiden Trefferzahlen. Andernfalls lassen Sie Word am Anfang weitersuchen und lesen den nächsten Treffer."
+          }
+        ],
+        "image": "ersetzen.webp"
+      }
+    ],
+    "checks": [
+      "Der Titel beginnt mit «Arbeitsblatt».",
+      "Die Suche findet einmal «Arbeitsblatt» und zweimal «Merkblatt»."
+    ]
+  },
+  {
+    "id": "P7",
+    "title": "PDFs prüfen und in Teams abgeben",
+    "file": "Word-Hilfe und Stundenplan",
+    "goal": "Sie prüfen beide fertigen Dokumente und geben die zwei PDF-Dateien aus Ihrem Schul-OneDrive in der Teams-Aufgabe ab.",
+    "blocks": [
+      {
+        "title": "Aus jeder Word-Datei ein PDF erstellen",
+        "steps": [
+          "Öffnen Sie Ihre Word-Hilfe. Gehen Sie zu «Datei» → «Drucken». Die Vorschau muss zwei A4-Seiten zeigen. Lesen Sie unten «Seite 1» und «Seite 2». Kehren Sie mit dem Zurück-Pfeil zum Dokument zurück.",
+          "Öffnen Sie «Datei» → «Speichern unter» (bei Cloud-Dateien auch «Kopie speichern»). Wählen Sie Ihren Schul-OneDrive-Ordner «Informatik» → «Textverarbeitung» → «Woche 50».",
+          "Wählen Sie als Dateityp «PDF (*.pdf)». Speichern Sie unter «Wordhilfe_KW50_Nachname_Vorname.pdf». Ersetzen Sie Nachname und Vorname durch Ihre eigenen Namen.",
+          "Öffnen Sie Ihren Stundenplan in Word. Prüfen Sie in der Druckvorschau A3, Querformat und genau eine Seite. Erstellen Sie auf demselben Weg «Stundenplan_KW50_Nachname_Vorname.pdf» im gleichen Ordner."
+        ],
+        "result": "Im OneDrive-Ordner «Woche 50» liegen Ihre zwei PDFs neben den bearbeitbaren Word-Dateien. Die Formatprobe bleibt im Ordner.",
+        "help": [
+          {
+            "q": "Ich sehe kein PDF als Dateityp.",
+            "a": "Wählen Sie «Datei» → «Exportieren» → «PDF/XPS-Dokument erstellen» → «PDF/XPS-Dokument erstellen». Wählen Sie den Ordner und dann «Veröffentlichen»."
+          },
+          {
+            "q": "Ich konnte nur lokal speichern.",
+            "a": "Öffnen Sie Ihr Schul-OneDrive auf microsoft365.com und dort «Informatik» → «Textverarbeitung» → «Woche 50». Laden Sie beide PDFs über «Neu hinzufügen» bzw. «Hochladen» → «Dateien» hoch. Warten Sie, bis Sie beide Namen im Ordner sehen."
+          }
+        ],
+        "image": "wordhilfe-s1.webp"
+      },
+      {
+        "title": "Die beiden gespeicherten PDFs öffnen",
+        "steps": [
+          "Öffnen Sie Ihren Schul-OneDrive-Ordner «Woche 50» im Browser. Öffnen Sie das PDF der Word-Hilfe und blättern Sie zu Seite 2.",
+          "Prüfen Sie Adresse, Kopf- und Fusszeilen sowie die fünf Zeilen der Befehlstabelle. Alle Zeilen müssen vollständig lesbar sein.",
+          "Öffnen Sie das Stundenplan-PDF. Prüfen Sie, ob die Zeitspalte links und «Freitag» rechts vollständig zu sehen sind. Lesen Sie den Eintrag vor und nach Ihrer Mittagspause.",
+          "Haben Sie einen Fehler entdeckt? Korrigieren Sie ihn in der Word-Desktop-App. Erzeugen Sie das PDF erneut, ersetzen Sie Ihre frühere PDF-Fassung und öffnen Sie die neue Fassung zur Kontrolle."
+        ],
+        "result": "Die Word-Hilfe hat zwei lesbare Seiten. Der Stundenplan füllt eine einzige A3-Seite im Querformat. Sie haben beide PDFs geöffnet.",
+        "help": [
+          {
+            "q": "Die zweite Seite des Stundenplans ist leer.",
+            "a": "Prüfen Sie in Word die Absatzmarken unter der Tabelle. Entfernen Sie zusätzliche leere Absätze. Falls nur der erforderliche letzte Absatz bleibt, stellen Sie ihn auf 1 Pt. und seinen Abstand vor/nach auf 0 Pt. Prüfen Sie die Vorschau erneut."
+          }
+        ],
+        "image": "wordhilfe-s2.webp"
+      },
+      {
+        "title": "Beide Clouddateien auswählen und die Abgabe prüfen",
+        "steps": [
+          "Öffnen Sie in Ihrem Kursteam «Aufgaben» und dort «Woche 50 · Word-Hilfe und Stundenplan». Gehen Sie unten zum Bereich «Meine Arbeit».",
+          "Klicken Sie auf «Anfügen» bzw. «+ Arbeit hinzufügen» und anschliessend auf «Clouddateien». Öffnen Sie Ihr Schul-OneDrive → «Informatik» → «Textverarbeitung» → «Woche 50».",
+          "Wählen Sie beide PDFs aus und bestätigen Sie die Auswahl über «Anfügen». Falls Sie nur eine Datei auswählen können, wiederholen Sie den Schritt für das zweite PDF.",
+          "Kontrollieren Sie beide Namen und die Endung .pdf unter «Meine Arbeit». Klicken Sie auf «Abgeben». Prüfen Sie, ob Teams die Abgabe bestätigt, z. B. durch «Abgegeben» oder «Abgabe rückgängig machen»."
+        ],
+        "result": "Teams bestätigt die Abgabe. An der Aufgabe hängen das Wordhilfe-PDF und das Stundenplan-PDF mit Ihrem Namen. Jetzt können Sie eine Wahlaufgabe öffnen.",
+        "help": [
+          {
+            "q": "Wo ist mein OneDrive in Teams?",
+            "a": "Im Auswahlfenster für Clouddateien kann Ihr Schulspeicher «OneDrive», «Meine Dateien» oder den Namen Ihrer Schule tragen. Öffnen Sie dort Ihren Ordner «Informatik»."
+          },
+          {
+            "q": "Ich sehe nur .docx oder nur ein PDF.",
+            "a": "Kontrollieren Sie im OneDrive-Ordner im Browser, ob beide PDFs schon hochgeladen sind. Schliessen Sie danach das Dateifenster in Teams und öffnen Sie «Clouddateien» erneut."
+          },
+          {
+            "q": "Aufgabenname oder Abgeben-Schaltfläche fehlt.",
+            "a": "Prüfen Sie das Kursteam und Ihr Schulkonto. Falls die Aufgabe noch nicht angezeigt wird oder keine Abgabe möglich ist, zeigen Sie Ihrer Lehrperson den geöffneten OneDrive-Ordner mit den beiden geprüften PDFs."
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "Ich habe die zwei exportierten PDFs geöffnet und gelesen.",
+      "Ich sehe in der Teams-Aufgabe beide PDF-Dateinamen und die Bestätigung der Abgabe."
+    ]
+  },
+  {
+    "id": "W1",
+    "title": "Tabellenzellen verbinden und teilen",
+    "file": "Kopie des Stundenplans",
+    "goal": "Sie entscheiden, wann mehrere Tabellenzellen zusammengehören. Sie verbinden fünf Zellen und teilen sie wieder in fünf Tagesfelder auf.",
+    "blocks": [
+      {
+        "title": "Eine gemeinsame Zeile über alle Wochentage bauen",
+        "steps": [
+          "Öffnen Sie Ihren Stundenplan in Word. Wählen Sie «Datei» → «Kopie speichern» oder «Speichern unter». Speichern Sie im Ordner «Woche 50» eine Word-Kopie namens «Stundenplan_Uebung.docx». Prüfen Sie oben den neuen Namen.",
+          "Klicken Sie in eine Zelle der letzten Zeile. Wählen Sie «Tabellenlayout» → «Darunter einfügen» (auch «Unterhalb einfügen»). Schreiben Sie in die erste Zelle der neuen Zeile «Hinweis».",
+          "Markieren Sie in dieser neuen Zeile die fünf leeren Zellen von Montag bis Freitag. Die linke Zelle «Hinweis» bleibt ausserhalb der Auswahl. Wählen Sie «Tabellenlayout» → «Zellen verbinden».",
+          "Tippen Sie in das entstandene breite Feld «Bitte den aktuellen Plan beachten.». Diese Technik passt auch bei einer Mittagspause, die an allen fünf Tagen gleichzeitig beginnt und endet."
+        ],
+        "result": "Die Zeile hat links ein kleines Feld mit «Hinweis» und rechts ein breites Feld für eine Mitteilung. Alle Unterrichtszeilen darüber behalten ihre sechs Zellen.",
+        "help": [
+          {
+            "q": "«Zellen verbinden» ist ausgegraut.",
+            "a": "Ziehen Sie die Maus von der ersten leeren Tageszelle bis zur fünften. Fünf nebeneinanderliegende Zellen müssen markiert sein. Sie können dann auch rechts in die Markierung klicken und «Zellen verbinden» wählen."
+          },
+          {
+            "q": "Gilt die Mittagspause nur an einzelnen Tagen?",
+            "a": "Verbinden Sie diese Tagesfelder nicht miteinander. Lassen Sie die Zeiten pro Tag sichtbar. Verwenden Sie zum Üben die zusätzliche Hinweiszeile."
+          }
+        ],
+        "image": "zellen-verbinden.webp"
+      },
+      {
+        "title": "Aus der breiten Zelle wieder fünf Tagesfelder machen",
+        "steps": [
+          "Markieren Sie den Hinweissatz und löschen Sie ihn. Klicken Sie in die jetzt leere breite Zelle.",
+          "Wählen Sie «Tabellenlayout» → «Zellen teilen». Stellen Sie 5 Spalten und 1 Zeile ein. Bestätigen Sie mit «OK».",
+          "Klicken Sie nacheinander in die neuen Felder. Tippen Sie in das erste «Mo» und in das letzte «Fr»."
+        ],
+        "result": "In der Hinweiszeile stehen nach «Hinweis» fünf einzelne Zellen. «Mo» und «Fr» lassen sich unabhängig voneinander ändern.",
+        "help": [
+          {
+            "q": "Die ganze Tabelle wird geteilt.",
+            "a": "Machen Sie den Schritt mit ctrl + Z rückgängig. Wählen Sie im Register «Tabellenlayout» den Befehl «Zellen teilen» für die eine grosse Zelle."
+          }
+        ],
+        "image": "zellen-teilen.webp"
+      }
+    ],
+    "checks": [
+      "Ich kann mehrere benachbarte Zellen verbinden.",
+      "Ich kann eine Zelle in genau fünf Felder teilen. Meine abgegebenen PDFs bleiben als eigene Dateien erhalten."
+    ]
+  },
+  {
+    "id": "W2",
+    "title": "Eine frühere Fassung wiederherstellen",
+    "file": "Zwei Übungsdateien",
+    "goal": "Sie holen im Versionsverlauf Ihres Schul-OneDrive eine gelöschte Textzeile zurück.",
+    "blocks": [
+      {
+        "title": "Zwei Fassungen derselben Übungsdatei ablegen",
+        "steps": [
+          "Laden Sie hier beide Übungsdateien herunter: «Versionstest_Start.docx» und «Versionstest_Stand2.docx». Belassen Sie die Dateien zunächst im Download-Ordner.",
+          "Öffnen Sie im Browser Ihr Schul-OneDrive und darin «Informatik» → «Textverarbeitung» → «Woche 50». Erstellen Sie über «Neu hinzufügen» → «Ordner» einen eigenen, leeren Ordner «Versionsprobe» und öffnen Sie ihn.",
+          "Laden Sie nur «Versionstest_Start.docx» hoch. Wählen Sie bei der hochgeladenen Datei «…» → «Umbenennen» und ändern Sie den Namen zu «Versionstest_Stand2». Lassen Sie die Endung .docx einmal stehen.",
+          "Laden Sie aus Ihren Downloads nun «Versionstest_Stand2.docx» in denselben Ordner hoch. Wählen Sie bei der Rückfrage «Ersetzen». Warten Sie, bis der Upload abgeschlossen ist."
+        ],
+        "result": "Im Ordner «Versionsprobe» steht genau eine Datei namens «Versionstest_Stand2.docx». Ihre aktuelle Fassung enthält «Meine neue Fassung.». Die ältere Fassung bleibt im Versionsverlauf.",
+        "help": [
+          {
+            "q": "Der Ordner «Versionsprobe» ist schon belegt.",
+            "a": "Erstellen Sie für diesen Versuch einen neuen leeren Ordner, z. B. «Versionsprobe 2». So ersetzen Sie ausschliesslich Ihre eigene Übungsdatei."
+          },
+          {
+            "q": "Ich habe zwei Dateien im Ordner.",
+            "a": "Kontrollieren Sie beide Namen und die Endung. Ein Zusatz wie «(1)» macht daraus eine andere Datei. Beginnen Sie in einem neuen leeren Übungsordner. Laden Sie die erste Datei hoch, benennen Sie sie genau wie die zweite und wählen Sie beim zweiten Upload «Ersetzen»."
+          },
+          {
+            "q": "Das Feld zum Umbenennen zeigt die Endung nicht.",
+            "a": "Ändern Sie nur den sichtbaren Namen zu «Versionstest_Stand2». OneDrive behält die Dateiendung automatisch."
+          }
+        ]
+      },
+      {
+        "title": "Die ältere Fassung ansehen und zurückholen",
+        "steps": [
+          "Wählen Sie in Ihrem Übungsordner bei «Versionstest_Stand2.docx» das Menü «…» → «Versionsverlauf».",
+          "Öffnen Sie die erste, ältere Fassung über ihren Zeitstempel oder ihr Menü. Prüfen Sie, ob der Satz «Diese Zeile hole ich zurück.» darin steht. Kehren Sie zur Versionsliste zurück.",
+          "Wählen Sie bei genau dieser Fassung «…» → «Wiederherstellen». Bestätigen Sie bei Bedarf.",
+          "Öffnen Sie die aktuelle OneDrive-Datei in der Word-Desktop-App. Lesen Sie die wiederhergestellte Zeile. Vergleichen Sie sie mit dem Muster."
+        ],
+        "result": "In der aktuellen Datei steht wieder «Diese Zeile hole ich zurück.». Sie haben den früheren Stand über den Versionsverlauf wiederhergestellt.",
+        "help": [
+          {
+            "q": "Ich sehe im Versionsverlauf nur einen Stand.",
+            "a": "Laden Sie die Ordneransicht nach dem fertigen Upload neu. Prüfen Sie, dass genau eine Datei sichtbar ist und dass Sie beim zweiten Upload «Ersetzen» gewählt haben."
+          },
+          {
+            "q": "Beide Fassungen haben die gleiche Uhrzeit.",
+            "a": "Nutzen Sie die Versionsnummer oder öffnen Sie die ältere Zeile zur Kontrolle. Der Inhalt «Diese Zeile hole ich zurück.» kennzeichnet die gesuchte Fassung."
+          },
+          {
+            "q": "Das Schul-OneDrive bietet keinen Versionsverlauf an.",
+            "a": "Zeigen Sie der Lehrperson die Datei im persönlichen Schul-OneDrive und den geöffneten «…»-Dialog. Mit den zwei Übungsdateien können Sie bis dahin beide Inhalte vergleichen."
+          }
+        ],
+        "image": "versionstest.webp"
+      }
+    ],
+    "checks": [
+      "Ich kann eine ältere Fassung am Inhalt erkennen.",
+      "Die gesuchte Textzeile steht wieder in der aktuellen Datei."
+    ]
+  }
+]

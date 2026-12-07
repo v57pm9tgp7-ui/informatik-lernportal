@@ -12,7 +12,7 @@
       [1,'OneDrive fürs Scannen vorbereiten',1],[2,'Eine Seite als PDF scannen',2],[3,'Eine Packliste gut lesbar scannen',3],[4,'Mehrere Seiten in eine PDF bringen',4],[5,'Den Scan am Notebook wiederfinden',5],[7,'Infos übernehmen, ohne alles abzutippen',6],[6,'Einen Aushang sichern',7],[8,'Einen Mini-Comic als PDF machen',8]
     ],nextHref:'#woche-42',nextLabel:'Nächster Schritt in Woche 42'}
   };
-  const views=['start','wochen','woche-37','woche-38','woche-42','woche-49','scan-guide','training','fortschritt'];
+  const views=['start','wochen','woche-37','woche-38','woche-42','woche-49','woche-50','scan-guide','training','fortschritt'];
   const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>[...r.querySelectorAll(s)];
   function read(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
   function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
@@ -124,17 +124,18 @@
     $$('[data-week37-progress]').forEach(el=>el.textContent=`${s.onenote.done} von ${s.onenote.total} Aufträgen`);$$('[data-week37-percent]').forEach(el=>el.textContent=percent(s.onenote)+'%');
     updateWeek42(s);
     window.Word49Board?.refresh();
+    window.Word50Overview?.refresh();
   }
   function currentView(){const hash=location.hash.replace('#','');return views.includes(hash)?hash:'start'}
   function showView(){
     const view=currentView();$$('[data-view]').forEach(el=>{const active=el.dataset.view===view;el.hidden=!active;el.classList.toggle('is-active',active)});
     const navView=view.startsWith('woche-')?'wochen':view;$$('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===navView?'page':'false'));
-    document.title=(view==='start'?'Informatik · Herr Marti':({wochen:'Wochen','woche-37':'Woche 37','woche-38':'Woche 38','woche-42':'Woche 42','woche-49':'Woche 49','scan-guide':'Scan-Guide',training:'Training',fortschritt:'Fortschritt'}[view]+' · Informatik'));
+    document.title=(view==='start'?'Informatik · Herr Marti':({wochen:'Wochen','woche-37':'Woche 37','woche-38':'Woche 38','woche-42':'Woche 42','woche-49':'Woche 49','woche-50':'Woche 50','scan-guide':'Scan-Guide',training:'Training',fortschritt:'Fortschritt'}[view]+' · Informatik'));
     const y=Number(sessionStorage.getItem('portalScroll:'+view)||0);requestAnimationFrame(()=>scrollTo(0,y));
     const menu=$('.mobile-nav');if(menu)menu.open=false;
   }
   function toast(message){const el=$('#portalToast');if(!el)return;el.textContent=message;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,2400)}
-  function setLarge(on){document.documentElement.classList.toggle('portal-large',on);$$('[data-font-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(on));b.title=on?'Normale Schrift verwenden':'Schrift deutlich vergrössern';b.textContent=on?'A−':'A+'});saveUi({largeText:on});toast(on?'Grosse Schrift eingeschaltet':'Normale Schrift eingeschaltet')}
+  function setLarge(on,announce=true){document.documentElement.classList.toggle('portal-large',on);$$('[data-font-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(on));b.title=on?'Normale Schrift verwenden':'Schrift deutlich vergrössern';b.textContent=on?'A−':'A+'});saveUi({largeText:on});if(announce)toast(on?'Grosse Schrift eingeschaltet':'Normale Schrift eingeschaltet')}
   function exportAll(){const payload={type:'informatik-lernportal-backup',version:1,createdAt:new Date().toISOString(),stores:{}};Object.values(KEYS).forEach(k=>payload.stores[k]=read(k));payload.stores[UI_KEY]=ui();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='Informatik-Lernportal-Fortschritt.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Sicherung erstellt')}
   function importAll(file){const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);if(p.type!=='informatik-lernportal-backup'||!p.stores)throw new Error();for(const key of [...Object.values(KEYS),UI_KEY])if(Object.prototype.hasOwnProperty.call(p.stores,key)&&typeof p.stores[key]==='object')write(key,p.stores[key]);updateDashboard();setLarge(Boolean(ui().largeText));toast('Sicherung geladen')}catch{toast('Diese Sicherung kann nicht gelesen werden.')}};reader.readAsText(file)}
   const cleanOneNoteDone=list=>[...new Set((Array.isArray(list)?list:[]).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=12))].sort((a,b)=>a-b);
@@ -254,7 +255,7 @@
   window.addEventListener('storage',updateDashboard);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDashboard()});
   document.addEventListener('DOMContentLoaded',()=>{
-    addDigiPenGuideLinks();updateDashboard();showView();setLarge(Boolean(ui().largeText));
+    addDigiPenGuideLinks();updateDashboard();showView();setLarge(Boolean(ui().largeText),false);
     $$('[data-font-toggle]').forEach(b=>b.addEventListener('click',()=>setLarge(!document.documentElement.classList.contains('portal-large'))));
     $('#exportAll')?.addEventListener('click',exportAll);$('#importAllButton')?.addEventListener('click',()=>$('#importAll')?.click());$('#importAll')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)importAll(f);e.target.value=''});
     setupMigration();setupGuide();

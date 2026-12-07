@@ -6,7 +6,7 @@ compatibility_date = "2026-09-14"
 directory = "./dist"
 binding = "ASSETS"
 # Existing direct DOCX links and new download buttons both need the attachment header.
-run_worker_first = ["/download/woche49/*", "/assets/week49/materials/*"]
+run_worker_first = ["/download/woche49/*", "/assets/week49/materials/*", "/download/woche50/*", "/assets/week50/material/*"]
 
 [[d1_databases]]
 binding = "DB"

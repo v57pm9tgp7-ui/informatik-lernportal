@@ -2,7 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {serveWeek49Download} from '../src/week49-downloads.mjs';
+import {serveWorkshopDownload} from '../src/workshop-downloads.mjs';
 
 const args = process.argv.slice(2);
 const valueAfter = (flag, fallback) => {
@@ -16,7 +16,7 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
-  '.pdf': 'application/pdf', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.json': 'application/json; charset=utf-8', '.pdf': 'application/pdf', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
 async function readAsset(request) {
   const pathname = decodeURIComponent(new URL(request.url).pathname);
@@ -36,7 +36,7 @@ http.createServer(async (incoming, outgoing) => {
   try {
     const url = new URL(incoming.url, 'http://localhost');
     const request = new Request(url, {method: incoming.method});
-    const response = await serveWeek49Download(request, {fetch: readAsset}, url.pathname) || await readAsset(request);
+    const response = await serveWorkshopDownload(request, {fetch: readAsset}, url.pathname) || await readAsset(request);
     outgoing.writeHead(response.status, Object.fromEntries(response.headers));
     outgoing.end(Buffer.from(await response.arrayBuffer()));
   } catch {

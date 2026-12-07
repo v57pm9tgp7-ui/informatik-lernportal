@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {DOWNLOAD_PREFIX, week49Download} from '../src/week49-downloads.mjs';
+import {isWorkshopDownloadUrl, workshopDownload} from '../src/workshop-downloads.mjs';
 
 const root=path.resolve('dist');
 const htmlFiles=fs.readdirSync(root).filter(name=>name.endsWith('.html'));
@@ -23,8 +23,8 @@ for(const name of htmlFiles){
     for(const match of source.matchAll(/(?:href|src)="([^"#][^"]*)"/g)){
       const ref=match[1];if(/^(?:https?:|data:|mailto:|javascript:)/.test(ref))continue;
       const clean=ref.split('#')[0].split('?')[0];if(!clean)continue;
-      if (clean.startsWith(DOWNLOAD_PREFIX)) {
-        const material = week49Download(clean);
+      if (isWorkshopDownloadUrl(clean)) {
+        const material = workshopDownload(clean);
         assert.ok(material && fs.existsSync(path.join(root,material.assetPath)), `${ref} fehlt`);
         continue;
       }
@@ -50,9 +50,9 @@ const portalJs=fs.readFileSync(path.join(root,'assets/portal.js'),'utf8');
 const shellJs=fs.readFileSync(path.join(root,'assets/workshop-shell.js'),'utf8');
 const portalCss=fs.readFileSync(path.join(root,'assets/portal.css'),'utf8');
 const shellCss=fs.readFileSync(path.join(root,'assets/workshop-shell.css'),'utf8');
-check('professionelle Startseite und aktuelle Woche sind vorhanden',()=>{assert.match(index,/id="week49-title">Text und Bild gestalten/);assert.match(index,/Herrn Marti/);assert.match(index,/Woche 44 öffnen/);assert.match(index,/href="#woche-38"/)});
-check('Startseite führt zur aktuellen Woche und zeigt keine überholten Aufgabenlisten',()=>{const home=index.slice(index.indexOf('data-view="start"'),index.indexOf('data-view="wochen"'));assert.match(home,/href="woche49\.html">Woche 49 öffnen/);assert.match(home,/Alle Projekte ansehen/);assert.doesNotMatch(home,/data-home-track|home-progress-overview|Woche 37|Woche 38|studentTodayPanel/)});
-check('Frühere Workshops und ihre Fortschrittsansichten bleiben erreichbar',()=>{for(const view of ['woche-37','woche-38','fortschritt'])assert.ok(index.includes('data-view="'+view+'"'));assert.match(index,/href="#woche-37"/);assert.match(index,/href="#woche-38"/)});
+check('professionelle Startseite und aktuelle Woche sind vorhanden',()=>{assert.match(index,/id="week50-title">Word im Schulalltag/);assert.match(index,/Herrn Marti/);assert.match(index,/Woche 44 öffnen/);assert.match(index,/href="#woche-38"/)});
+check('Startseite führt zur aktuellen Woche und zeigt keine überholten Aufgabenlisten',()=>{const home=index.slice(index.indexOf('data-view="start"'),index.indexOf('data-view="wochen"'));assert.match(home,/href="#woche-50">Woche 50 öffnen/);assert.match(home,/Alle Projekte ansehen/);assert.doesNotMatch(home,/data-home-track|home-progress-overview|Woche 37|Woche 38|studentTodayPanel/)});
+check('Frühere Workshops und ihre Fortschrittsansichten bleiben erreichbar',()=>{for(const view of ['woche-37','woche-38','woche-42','woche-49','fortschritt'])assert.ok(index.includes('data-view="'+view+'"'));assert.match(index,/href="#woche-37"/);assert.match(index,/href="#woche-38"/)});
 check('Hauptnavigation enthält nur Start, Wochen und Projekte',()=>{const nav=index.match(/<nav class="desktop-nav"[\s\S]*?<\/nav>/)[0];for(const label of ['Start','Wochen','Projekte'])assert.ok(nav.includes('>'+label+'</a>'));assert.doesNotMatch(nav,/Scan-Guide|Training|Fortschritt|DigiPen-Guide/);assert.doesNotMatch(portalJs,/desktopScan|mobileScan/)});
 check('Woche 37 enthält nur den OneNote Workshop und den Importweg',()=>{assert.match(index,/data-view="woche-37"/);assert.match(index,/id="week37-title">OneNote clever nutzen/);assert.match(index,/Ordner <strong>Dokumente<\/strong>/);assert.match(index,/Hilfe → Speichern → Fortschritt als Datei sichern/);assert.match(index,/id="importOneNoteButton"/)});
 check('Woche 38 besitzt eine eigene frei aufrufbare Ansicht',()=>{assert.match(index,/data-view="woche-38"/);assert.match(index,/id="week38-title">Digital arbeiten/);const routes=portalJs.match(/const views=\[[^\]]*\]/)?.[0]||'';for(const [,route] of index.matchAll(/data-view="([^"]+)"/g))assert.ok(routes.includes("'"+route+"'"),route)});
