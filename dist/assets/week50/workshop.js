@@ -2,6 +2,7 @@
   const data = window.W50 || {};
   const cards = Array.isArray(data.cards) ? data.cards : [];
   const cardMap = new Map(cards.map(card => [card.id,card]));
+  const tracker = window.Word50Progress;
   const book = document.getElementById('workbook');
   const dialog = document.getElementById('picture-dialog');
   const materialPath = 'assets/week50/material/';
@@ -67,7 +68,8 @@
   function account() { return String(read(accessKey)?.email || 'gast').trim().toLowerCase(); }
   function loadProgress() {
     identity=account();
-    const raw = read('mediainfolab_w50_v1:'+identity) || memory.get(identity);
+    const cached=memory.get(identity);
+    const raw = !document.getElementById('storage-note').hidden && cached ? cached : read('mediainfolab_w50_v1:'+identity) || cached;
     progress = window.Word50Progress.current(raw);
   }
   function stored(card) { return progress.tasks[card.id] || {checks:[],block:0}; }
@@ -84,7 +86,7 @@
   }
   function writeCard(card, changes) {
     update(p=>{
-      p.tasks[card.id]=Object.assign({started:true,checks:[],block:0,done:false,revision:2},p.tasks[card.id],changes);
+      p.tasks[card.id]=Object.assign({started:true,checks:[],block:0,done:false,revision:2},p.tasks[card.id],changes,{stepTotal:card.blocks.length});
       p.last=card.id;
     });
   }
@@ -94,7 +96,9 @@
     return `<span class="status ${sty}">${icon(mark)}${window.Word50Progress.label(state)}</span>`;
   }
   function row(card) {
-    return `<a class="task-row${card.id[0]==='W'?' optional':''}" href="#${esc(card.id)}"><span class="task-id">${esc(card.id)}</span><span class="task-label">${esc(card.title)}</span>${statusNode(card)}${icon('next')}</a>`;
+    const state=stored(card);
+    const detail=state.started && state.stepTotal ? `<small class="row-steps">${esc(tracker.stepCount(state,card.blocks.length))}</small>` : '';
+    return `<a class="task-row${card.id[0]==='W'?' optional':''}" href="#${esc(card.id)}"><span class="task-id">${esc(card.id)}</span><span class="task-label">${esc(card.title)}${detail}</span>${statusNode(card)}${icon('next')}</a>`;
   }
   function boardPanel(items, title) {
     const n=items.filter(c=>stored(c).done).length;
@@ -142,9 +146,10 @@
     const next=last && !stored(last).done ? last : cards.find(c=>c.id[0]==='P'&&!stored(c).done);
     const resume=progress.last && next;
     const allDone=cards.filter(c=>c.id[0]==='P').every(c=>stored(c).done);
-    const topAction=resume ? linkButton('#'+next.id,'Bei '+next.id+' weiterarbeiten') : allDone ? linkButton('#wahl','Wahlaufgaben öffnen') : linkButton('#start','Arbeitsplatz vorbereiten');
+    const resumed=next ? tracker.resume(stored(next),next.blocks.length) : 0;
+    const topAction=resume ? linkButton(stageUrl(next,resumed),'Weiter in '+next.id+' · '+stageName(next,resumed)) : allDone ? linkButton('#wahl','Wahlaufgaben öffnen') : linkButton('#start','Arbeitsplatz vorbereiten');
     return `<section class="hero50"><div class="hero-copy"><p class="kicker">Woche 50 · Word für Windows</p><h1 tabindex="-1">Word im Schulalltag</h1><p class="hero-summary">Sie gestalten Ihren eigenen Stundenplan und schreiben eine zweiseitige Word-Hilfe. Am Schluss geben Sie beide Dokumente als PDF in Teams ab.</p><div class="actions">${topAction}</div></div><div class="hero-visual">${[['wordhilfe-s1.webp','Wordhilfe_Muster.pdf','Word-Hilfe'],['stundenplan.webp','Stundenplan_Muster.pdf','Stundenplan']].map(([img,pdf,title])=>`<a class="example-tile" target="_blank" rel="noopener" href="${materialPath+pdf}" aria-label="${title} · vollständiges Muster-PDF in neuem Tab öffnen"><img src="${materialPath+img}" alt=""><span>${title} ansehen ${icon('open')}</span></a>`).join('')}</div></section>
-    <section class="board" aria-labelledby="board-title"><div class="section-line"><h2 id="board-title">Mein Arbeitsstand</h2><span class="small">Ihre Selbstkontrollen werden in diesem Browser gespeichert.</span></div><div class="board-grid">${boardPanel(cards.filter(c=>c.id[0]==='P'),'Pflichtaufgaben')}<div class="home-side">${boardPanel(cards.filter(c=>c.id[0]==='W'),'Wahlaufgaben')}<div class="home-help"><h3>So arbeiten Sie</h3><p>Beginnen Sie mit P1. Das Bild bei einem Schritt zeigt, wo Sie klicken oder was in Word entstehen soll. Haken Sie bei der Selbstkontrolle ab, was Sie an Ihrer Datei zeigen können.</p><a href="#start">Dateien und OneDrive-Ordner öffnen</a></div></div></div></section>`;
+    <section class="board" aria-labelledby="board-title"><div class="section-line"><h2 id="board-title">Mein Arbeitsstand</h2><span class="small">Ihre Häkchen und Selbstkontrollen werden in diesem Browser gespeichert.</span></div><div class="board-grid">${boardPanel(cards.filter(c=>c.id[0]==='P'),'Pflichtaufgaben')}<div class="home-side">${boardPanel(cards.filter(c=>c.id[0]==='W'),'Wahlaufgaben')}<div class="home-help"><h3>So arbeiten Sie</h3><p>Beginnen Sie mit P1. Das Bild bei einem Schritt zeigt, wo Sie klicken oder was in Word entstehen soll. Bestätigen Sie erledigte Schritte mit «Abhaken und weiter». Die Leiste zeigt Ihnen, wo Sie sind. Am Schluss prüfen Sie Ihre Datei in der Selbstkontrolle.</p><a href="#start">Dateien und OneDrive-Ordner öffnen</a></div></div></div></section>`;
   }
   function prep() {
     return `${pageHead('Arbeitsplatz · Vorbereitung','Ihre drei Dateien in OneDrive','Sie brauchen Ihre Word-Hilfe, Ihren Stundenplan und einen Raumplan zum Üben. Zu Beginn liegen alle drei Dateien im gleichen Ordner.')}
@@ -180,36 +185,97 @@
   function stageLabel(card,n) {
     return n===card.blocks.length ? 'Selbstkontrolle' : 'Schritt '+(n+1)+' von '+card.blocks.length;
   }
-  function checkpoint(card) {
-    const done=card.checks.filter((_,i)=>stored(card).checks?.[i]).length;
-    return `${done} von ${card.checks.length} geprüft`;
+  function stageName(card,n) {
+    return n===card.blocks.length ? 'Selbstkontrolle' : 'Schritt '+(n+1);
+  }
+  function checklistComplete(card,state) {
+    return card.checks.every((_,n)=>state.checks?.[n]===true);
   }
   function chooseTask(card) {
-    return `<label class="task-picker"><span>Auftrag wechseln</span><select data-jumptask aria-label="Auftrag direkt öffnen">${['P','W'].map(group=>`<optgroup label="${group==='P'?'Pflichtaufgaben':'Wahlaufgaben'}">${cards.filter(c=>c.id[0]===group).map(c=>`<option value="${c.id}" ${c===card?'selected':''}>${c.id} · ${esc(c.title)}${stored(c).done?' · geprüft':''}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+    const groups=['P','W'].map(group=>{
+      const options=cards.filter(c=>c.id[0]===group && c.id!==card.id).map(c=>
+        `<option value="${c.id}">${c.id} · ${esc(c.title)}</option>`).join('');
+      return `<optgroup label="${group==='P'?'Pflichtaufgaben':'Wahlaufgaben'}">${options}</optgroup>`;
+    }).join('');
+    return `<details class="task-switch"><summary>Auftrag wechseln</summary>
+      <form class="switch-panel" data-task-switch>
+        <label for="other-task">Welchen Auftrag möchten Sie öffnen?</label>
+        <select id="other-task" name="task" required><option value="">Auftrag wählen …</option>${groups}</select>
+        <button class="quiet" type="submit" disabled>Auftrag öffnen</button>
+      </form></details>`;
   }
-  function neighbours(card) {
-    const i=cards.indexOf(card);
-    const prev=i ? cards[i-1] : null;
-    const next=cards[i+1];
-    const prevText=prev?'Vorheriger Auftrag · '+prev.id:'Zum Arbeitsplatz';
-    const nextText=card.id==='P7'?'Wahlaufgaben ansehen':next?'Nächster Auftrag · '+next.id:'Zur Wahlübersicht';
-    return `<a class="jump-prev" href="#${prev?prev.id:'start'}">${esc(prevText)}</a><a class="jump-next" href="#${card.id==='P7'?'wahl':next?next.id:'wahl'}">${esc(nextText)}</a>`;
+  function barCount(card) {
+    const state=stored(card);
+    if(state.done && !Array.isArray(state.completedSteps))return '';
+    return ' · '+tracker.completed(state,card.blocks.length).size+' abgehakt';
   }
   function workbar(card,idx) {
-    return `<nav class="workbar" aria-label="Zwischen Aufträgen wechseln"><div class="work-position"><b>${card.id}</b><span>${stageLabel(card,idx)}</span></div>${chooseTask(card)}<div class="work-neighbours">${neighbours(card)}</div></nav>`;
+    const kind=card.id[0]==='W'?'Wahlaufgabe':'Pflichtaufgabe';
+    return `<div class="workbar" aria-label="Aktueller Auftrag">
+      <div class="work-position"><b>${card.id}</b><div class="work-location"><strong>${esc(card.title)}</strong>
+      <span>${kind} · ${stageLabel(card,idx)}<span data-bar-count>${barCount(card)}</span></span></div></div>${chooseTask(card)}</div>`;
   }
   function stepIndex(card,idx) {
-    const titles=[...card.blocks.map(b=>b.title),'Selbstkontrolle'];
-    return `<nav class="step-index" aria-label="Schritte dieses Auftrags"><h2>Schritte in ${card.id}</h2><ol>${titles.map((t,n)=>`<li><a href="${stageUrl(card,n)}" ${n===idx?'aria-current="step"':''}><span>${n===card.blocks.length?'✓':n+1}</span>${esc(t)}</a></li>`).join('')}</ol></nav>`;
+    const state=stored(card), total=card.blocks.length;
+    const finished=tracker.completed(state,total);
+    const selfDone=state.done || checklistComplete(card,state);
+    const next=tracker.after(finished,total,idx);
+    const entries=[...card.blocks.map(b=>b.title),'Selbstkontrolle'].map((title,n)=>{
+      const self=n===total;
+      const done=self?selfDone:finished.has(n);
+      const here=n===idx;
+      const upcoming=n===next && !done && !here && !state.done;
+      const marked=[done?'Erledigt':'',here?'Sie sind hier':'',upcoming?'Als Nächstes':''].filter(Boolean).join(' · ');
+      const badge=done?icon('check'):self?icon('list'):n+1;
+      const access=[stageName(card,n),self?'':title,marked||'Ohne Häkchen'].filter(Boolean).join(', ');
+      return `<li><a href="${stageUrl(card,n)}" data-index-step="${n}" data-done="${!!done}" data-next-step="${upcoming}" aria-label="${esc(access)}" ${here?'aria-current="step"':''}>
+        <span class="step-marker" aria-hidden="true">${badge}</span><span class="step-text">${esc(title)}${marked?`<small>${esc(marked)}</small>`:''}</span></a></li>`;
+    }).join('');
+    const summary=tracker.stepCount(state,total);
+    return `<nav class="step-index" aria-label="Schritte in ${card.id}"><h2>Schritte in ${card.id}</h2>
+      <p class="index-summary">${esc(summary)}</p><div class="meter" aria-hidden="true"><i style="width:${100*finished.size/total}%"></i></div>
+      <ol>${entries}</ol></nav>`;
   }
   function stageButtons(card,idx) {
-    const first=idx===0, last=idx===card.blocks.length;
-    const previous=first?'':`<a class="quiet" href="${stageUrl(card,idx-1)}">Schritt zurück</a>`;
-    const forward=last?'':`<a class="button" href="${stageUrl(card,idx+1)}">${idx===card.blocks.length-1?'Zur Selbstkontrolle':'Nächster Schritt'}</a>`;
-    return `<nav class="stage-nav" aria-label="Schritt wechseln">${previous}<span class="stage-count">${stageLabel(card,idx)}</span>${forward}</nav>`;
+    const total=card.blocks.length, finished=tracker.completed(stored(card),total);
+    const done=finished.has(idx), next=tracker.after(finished,total,idx);
+    const destination=next===total?'Selbstkontrolle':stageName(card,next)+' · '+card.blocks[next].title;
+    const previous=idx>0?`<a href="${stageUrl(card,idx-1)}">Schritt zurück</a>`:'';
+    const undo=done?`<button type="button" class="undo-step" data-reopen-step="${idx}">Häkchen entfernen</button>`:'';
+    const hint=done?`<span class="stage-confirmed">${icon('check')} Schritt ${idx+1} erledigt</span>`:'';
+    const label=done?'Weiter in '+card.id:'Abhaken und weiter';
+    return `<nav class="stage-nav" aria-label="Weiterarbeiten in ${card.id}">
+      <div class="stage-destination" id="w50-step-destination">${hint}<span>${next<idx?'Noch offen in':'Danach in'} ${card.id}</span><strong>${esc(destination)}</strong></div>
+      <button type="button" class="button" data-finish-step="${idx}" aria-label="${done?'Weiter in '+card.id:'Schritt '+(idx+1)+' abhaken und weiter in '+card.id}" aria-describedby="w50-step-destination">${label}</button>
+      ${previous||undo?`<div class="stage-secondary">${previous}${undo}</div>`:''}</nav>`;
   }
-  function taskFooter(card) {
-    return `<nav class="task-footer" aria-label="Auftrag wechseln am Seitenende"><span>Auftrag wechseln</span><div>${neighbours(card)}</div></nav>`;
+  function checksEnd(card) {
+    const state=stored(card), total=card.blocks.length;
+    const finished=tracker.completed(state,total);
+    const missing=tracker.after(finished,total,total);
+    const allChecked=checklistComplete(card,state);
+    const n=card.checks.filter((_,i)=>state.checks?.[i]).length;
+    let body='';
+    if(state.done) {
+      const choice=card.id==='P7'||card.id[0]==='W';
+      const next=choice?null:cards[cards.indexOf(card)+1];
+      const label=choice?'Wahlaufgabe auswählen':'Auftrag '+next.id+' öffnen';
+      const destination=choice?'Wahlaufgaben':next.id+' · '+next.title;
+      body=`<section class="task-finished"><h3 tabindex="-1">${icon('check')} ${card.id} abgeschlossen</h3>
+        <span>${choice?'Als Nächstes':'Nächster Auftrag'}</span><strong>${esc(destination)}</strong>
+        <a class="button" href="#${choice?'wahl':next.id}">${esc(label)}</a></section>`;
+    } else if(missing===total && !allChecked) {
+      body='<p class="check-guidance">Alle Arbeitsschritte sind abgehakt. Prüfen Sie jetzt die Aussagen oben.</p>';
+    }
+    if(missing<total && (!state.done || allChecked)) {
+      const remaining=total-finished.size;
+      const groupAction=allChecked?`<button type="button" class="quiet" data-confirm-remaining>Alle ${total} Schritte als erledigt bestätigen</button>`:'';
+      body+=`<div class="unfinished-steps"><p>${remaining===1?'Ein Arbeitsschritt hat':'Noch '+remaining+' Arbeitsschritte haben'} kein Häkchen.</p>
+        <a href="${stageUrl(card,missing)}">${esc(stageName(card,missing)+' · '+card.blocks[missing].title)} öffnen</a>
+        ${allChecked?`<p>Sind diese Schritte in Word bereits erledigt? Dann können Sie sie hier gemeinsam bestätigen.</p>${groupAction}`:''}</div>`;
+    }
+    return `<div class="check-end"><p class="check-summary" data-check-summary>${n} von ${card.checks.length} Prüfpunkten bestätigt</p>${body}
+      <a class="review-last" href="${stageUrl(card,total-1)}">Letzten Arbeitsschritt ansehen</a></div>`;
   }
   function questionBox(q) {
     if(!q) return '';
@@ -267,16 +333,14 @@
     const st=stored(card);
     return `<section class="checks50"><p class="kicker">Auftrag ${esc(card.id)} · Selbstkontrolle</p><h2 tabindex="-1" data-stage-title>Prüfen Sie Ihre Arbeit</h2><p>Öffnen Sie Ihr Ergebnis in Word oder im PDF. Haken Sie ab, was Sie darin zeigen können.</p>
     <div class="check-list">${card.checks.map((c,i)=>`<label><input type="checkbox" data-check="${i}"${st.checks?.[i]?' checked':''}><span>${rich(c)}</span></label>`).join('')}</div>
-    <p class="check-summary" data-check-summary>${checkpoint(card)}${st.done?' · Auftrag abgeschlossen':''}</p>
-    <div class="actions"><a href="${stageUrl(card,0)}" class="quiet">Ersten Schritt öffnen</a><span data-next>${card.id==='P7'?linkButton('#wahl','Wahlaufgabe auswählen'):card.id[0]==='W'?linkButton('#wahl','Weitere Wahlaufgaben'):linkButton('#P'+(Number(card.id.slice(1))+1),'Weiter mit P'+(Number(card.id.slice(1))+1))}</span></div>
-    ${stageButtons(card,card.blocks.length)}</section>`;
+    ${checksEnd(card)}</section>`;
   }
   function task(card,idx) {
     const index=stepIndex(card,idx);
     const legacy=stored(card).previousChecks ? '<div class="prior-work">Ihr früherer Arbeitsstand ist gespeichert. Prüfen Sie die neuen Übungen mit der Selbstkontrolle.</div>' : '';
     return `${workbar(card,idx)}<header class="page-header lesson-title"><div><p class="kicker">${card.id[0]==='W'?'Wahlaufgabe':'Pflichtaufgabe'} ${esc(card.id)}${card.duration?' · '+esc(card.duration):''}</p><h1 tabindex="-1">${esc(card.title)}</h1><p class="work-intro">${rich(card.goal)}</p></div><div class="mini-meta">${statusNode(card)}</div></header>${legacy}
-    <details class="mobile-route"><summary>${stageLabel(card,idx)} · Schritte anzeigen</summary>${index}</details>
-    <div class="task-layout"><div class="sheet-main">${idx===card.blocks.length?checksView(card):blockView(card,idx)}${taskFooter(card)}</div><aside class="sheet-aside"><div class="side-card">${index}${videoHelp(card.id)}</div></aside></div>`;
+    <details class="mobile-route"><summary>Meine Schritte in ${card.id}<span data-mobile-progress>${esc(tracker.stepCount(stored(card),card.blocks.length))}</span></summary>${index}</details>
+    <div class="task-layout"><div class="sheet-main">${idx===card.blocks.length?checksView(card):blockView(card,idx)}</div><aside class="sheet-aside"><div class="side-card">${index}${videoHelp(card.id)}</div></aside></div>`;
   }
   function optional() {
     const photos={W1:'zellen-verbinden.webp',W2:'versionstest.webp',W3:'wahl-weg-seiten.svg',W4:'wahl-tausch.svg',W5:'wahl-raumhinweis.svg',W6:'wahl-ausleihe-endstand.svg'};
@@ -304,11 +368,12 @@
     if(card) {
       const end=card.blocks.length, part=location.hash.split('/')[1];
       const specified=/^[1-9]\d*$/.test(part||'');
-      const position=specified?Number(part)-1:Number(stored(card).block)||0;
+      const position=specified?Number(part)-1:tracker.resume(stored(card),end);
       activeBlock=route==='abgabe'?end-1:Math.max(0,Math.min(position,end));
       if(route===view && !specified)history.replaceState(null,'',stageUrl(card,activeBlock));
-      if(register && (stored(card).block!==activeBlock||!stored(card).started||progress.last!==view))writeCard(card,{block:activeBlock});
+      if(register && (stored(card).block!==activeBlock||!stored(card).started||progress.last!==view||stored(card).stepTotal!==end))writeCard(card,{block:activeBlock});
       book.innerHTML=task(card,activeBlock);
+      revealIndexPosition();
     } else if(view==='start') book.innerHTML=prep();
     else if(view==='wahl')book.innerHTML=optional();
     else if(view==='quellen')book.innerHTML=sourceView();
@@ -323,25 +388,82 @@
       scrollTarget?.scrollIntoView({block:'start',behavior:'instant'});
     }
   }
-  function markCheck(input) {
+  function revealIndexPosition() {
+    const list=book.querySelector('.sheet-aside .step-index ol');
+    const selected=list?.querySelector('[aria-current="step"]');
+    if(!selected || !list.clientHeight)return;
+    const item=selected.getBoundingClientRect(), bounds=list.getBoundingClientRect();
+    if(item.bottom>bounds.bottom)list.scrollTop+=item.bottom-bounds.bottom;
+    else if(item.top<bounds.top)list.scrollTop+=item.top-bounds.top;
+  }
+  function refreshIndicators(card) {
+    const index=stepIndex(card,activeBlock);
+    book.querySelector('[data-bar-count]').textContent=barCount(card);
+    book.querySelectorAll('.step-index').forEach(nav=>{nav.outerHTML=index;});
+    book.querySelector('[data-mobile-progress]').textContent=tracker.stepCount(stored(card),card.blocks.length);
+    book.querySelector('.mini-meta .status').outerHTML=statusNode(card);
+    const tail=book.querySelector('.check-end');
+    if(tail)tail.outerHTML=checksEnd(card);
+    const stage=book.querySelector('.stage-nav');
+    if(stage)stage.outerHTML=stageButtons(card,activeBlock);
+    revealIndexPosition();
+  }
+  function changeStep(button,complete) {
     const card=cardMap.get(view);
-    if(!card)return;
-    const idx=Number(input.dataset.check);
+    const idx=Number(complete?button.dataset.finishStep:button.dataset.reopenStep);
+    if(!card || idx!==activeBlock || !card.blocks[idx])return;
+    const total=card.blocks.length;
+    let next;
     update(p=>{
-      const current=p.tasks[card.id]||{};
-      const checks=Array.isArray(current.checks)?current.checks.slice():[];
-      checks[idx]=input.checked;
-      const done=card.checks.every((_,i)=>!!checks[i]);
-      p.tasks[card.id]={...current,revision:2,rechecked:true,started:true,block:card.blocks.length,checks,done};
+      const state=p.tasks[card.id]||{};
+      const finished=tracker.completed(state,total);
+      if(complete)finished.add(idx);
+      else finished.delete(idx);
+      next=complete?tracker.after(finished,total,idx):idx;
+      p.tasks[card.id]={...state,started:true,revision:2,stepTotal:total,
+        completedSteps:[...finished].sort((a,b)=>a-b),block:next,
+        done:complete && (state.done===true || (finished.size===total && checklistComplete(card,state)))};
       p.last=card.id;
     });
-    const st=stored(card);
-    const n=card.checks.filter((_,i)=>st.checks[i]).length;
-    const text=`${n} von ${card.checks.length} geprüft${st.done?' · Auftrag abgeschlossen':''}`;
-    book.querySelector('[data-check-summary]').textContent=text;
-
-    book.querySelector('.mini-meta .status').outerHTML=statusNode(card);
-    announce(text);
+    if(complete) {
+      location.hash=stageUrl(card,next);
+      announce(card.id+' · '+stageName(card,idx)+' erledigt. '+stageName(card,next)+'.');
+    } else {
+      refreshIndicators(card);
+      book.querySelector('[data-finish-step]')?.focus({preventScroll:true});
+      announce(stageName(card,idx)+' ist wieder offen.');
+    }
+  }
+  function markCheck(input) {
+    const card=cardMap.get(view);
+    const idx=Number(input.dataset.check);
+    if(!card || activeBlock!==card.blocks.length || !card.checks[idx])return;
+    const total=card.blocks.length;
+    update(p=>{
+      const state=p.tasks[card.id]||{};
+      const checks=Array.isArray(state.checks)?state.checks.slice():[];
+      checks[idx]=input.checked;
+      const done=card.checks.every((_,n)=>checks[n]===true) && tracker.completed(state,total).size===total;
+      p.tasks[card.id]={...state,revision:2,rechecked:true,started:true,block:total,stepTotal:total,checks,done};
+      p.last=card.id;
+    });
+    refreshIndicators(card);
+    announce(book.querySelector('[data-check-summary]').textContent+(stored(card).done?' · '+card.id+' abgeschlossen.':''));
+  }
+  function confirmRemaining() {
+    const card=cardMap.get(view);
+    if(!card || activeBlock!==card.blocks.length)return;
+    update(p=>{
+      const state=p.tasks[card.id];
+      if(!state || !checklistComplete(card,state))return;
+      p.tasks[card.id]={...state,completedSteps:card.blocks.map((_,i)=>i),stepTotal:card.blocks.length,done:true,rechecked:true};
+      p.last=card.id;
+    });
+    refreshIndicators(card);
+    if(stored(card).done) {
+      book.querySelector('.task-finished h3')?.focus({preventScroll:true});
+      announce(card.id+' abgeschlossen.');
+    }
   }
   async function copyText(){
     const c=cardMap.get(view);
@@ -378,7 +500,10 @@
   book.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button) return;
-    if(button.hasAttribute('data-mode'))updateReading(button.dataset.mode);
+    if(button.hasAttribute('data-finish-step'))changeStep(button,true);
+    else if(button.hasAttribute('data-reopen-step'))changeStep(button,false);
+    else if(button.hasAttribute('data-confirm-remaining'))confirmRemaining();
+    else if(button.hasAttribute('data-mode'))updateReading(button.dataset.mode);
     else if(button.hasAttribute('data-line-move'))updateReading(null,Number(button.dataset.lineMove));
     else if(button.hasAttribute('data-answer')){
       const q=cardMap.get(view)?.blocks[activeBlock]?.question;
@@ -398,7 +523,27 @@
       button.closest('[data-player]').innerHTML=`<iframe class="chapter-video" title="${esc(title)} · Word-Tutorial" src="https://www.youtube-nocookie.com/embed/EbJdD68sv5M?start=${from}&amp;end=${to}&amp;autoplay=1&amp;rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
     }
   });
-  book.addEventListener('change',event=>{if(event.target.matches('[data-check]'))markCheck(event.target); else if(event.target.matches('[data-jumptask]') && cardMap.has(event.target.value))location.hash=event.target.value;});
+  book.addEventListener('change',event=>{
+    if(event.target.matches('[data-check]'))markCheck(event.target);
+    if(event.target.matches('[data-task-switch] select')){
+      event.target.form.querySelector('button').disabled=!cardMap.has(event.target.value);
+    }
+  });
+  book.addEventListener('submit',event=>{
+    if(!event.target.matches('[data-task-switch]'))return;
+    event.preventDefault();
+    const target=event.target.elements.task.value;
+    if(cardMap.has(target) && target!==view)location.hash=target;
+  });
+  document.addEventListener('click',event=>{
+    const menu=book.querySelector('.task-switch[open]');
+    if(menu && !menu.contains(event.target))menu.open=false;
+  });
+  book.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const menu=event.target.closest('.task-switch[open]');
+    if(menu){menu.open=false;menu.querySelector('summary').focus();}
+  });
   dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   dialog.addEventListener('close',()=>focusReturn?.focus());

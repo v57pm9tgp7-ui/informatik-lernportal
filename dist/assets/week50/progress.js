@@ -23,5 +23,25 @@
     if(s?.done) return s.previousChecks?.done && !s.rechecked ? 'Früher geprüft' : 'Geprüft';
     return s?.started ? 'Begonnen' : 'Offen';
   }
-  window.Word50Progress={current,label};
+  // The saved reading position is independent of a learner confirming a step.
+  function completed(state,total) {
+    const entries=Array.isArray(state?.completedSteps) ? state.completedSteps : [];
+    return new Set(entries.filter(n=>Number.isInteger(n) && n>=0 && n<total));
+  }
+  function after(finished,total,index) {
+    for(let n=index+1;n<total;n++) if(!finished.has(n)) return n;
+    for(let n=0;n<index;n++) if(!finished.has(n)) return n;
+    return total; // The self-check follows the last outstanding step.
+  }
+  function resume(state,total) {
+    const saved=Number.isInteger(state?.block) ? Math.min(total,Math.max(0,state.block)) : 0;
+    const finished=completed(state,total);
+    if(!state?.done && finished.has(saved)) return after(finished,total,saved);
+    return saved;
+  }
+  function stepCount(state,total) {
+    if(state?.done && !Array.isArray(state.completedSteps)) return 'Einzelschritte bisher nicht erfasst';
+    return completed(state,total).size+' von '+total+' Schritten abgehakt';
+  }
+  window.Word50Progress={current,label,completed,after,resume,stepCount};
 })();

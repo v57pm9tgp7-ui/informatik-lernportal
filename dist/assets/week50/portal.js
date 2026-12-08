@@ -1,6 +1,7 @@
 // The lesson stores its checks per school account on this device.
 (() => {
   'use strict';
+  const tracker = window.Word50Progress;
   const rows = Array.from(document.querySelectorAll('[data-week50-task]'));
   const required = rows.filter(row => row.dataset.week50Task.startsWith('P'));
   const optional = rows.filter(row => row.dataset.week50Task.startsWith('W'));
@@ -9,7 +10,7 @@
     try {
       const identity = JSON.parse(localStorage.getItem('mediainfolab_student_access_v1'));
       const account = String(identity?.email || '').trim().toLowerCase() || 'gast';
-      return window.Word50Progress.current(JSON.parse(localStorage.getItem('mediainfolab_w50_v1:' + account)));
+      return tracker.current(JSON.parse(localStorage.getItem('mediainfolab_w50_v1:' + account)));
     } catch { return {}; }
   }
 
@@ -19,7 +20,19 @@
       const task = state.tasks?.[row.dataset.week50Task];
       const status = task?.done ? 'checked' : task?.started ? 'started' : 'open';
       row.dataset.status = status;
-      row.querySelector('[data-week50-status]').textContent = window.Word50Progress.label(task);
+      row.querySelector('[data-week50-status]').textContent = tracker.label(task);
+      const name = row.querySelector('.wb49-name');
+      let count = name.querySelector('.week50-step-count');
+      if (task?.started && Number.isInteger(task.stepTotal) && task.stepTotal > 0) {
+        if (!count) {
+          count = document.createElement('small');
+          count.className = 'week50-step-count';
+          name.append(count);
+        }
+        count.textContent = tracker.stepCount(task, task.stepTotal);
+      } else {
+        count?.remove();
+      }
     }
     for (const [kind, group] of [['required', required], ['optional', optional]]) {
       const done = group.filter(row => row.dataset.status === 'checked').length;
@@ -41,6 +54,12 @@
         target = choice?.dataset.week50Task || 'wahl';
         label = choice ? 'Weiter mit ' + target : 'Wahlaufgaben ansehen';
       }
+    }
+    const task = state.tasks?.[target];
+    if (task?.started && !task.done && Number.isInteger(task.stepTotal) && task.stepTotal > 0) {
+      const step = tracker.resume(task, task.stepTotal);
+      label = 'Weiter in ' + target + ' · ' + (step === task.stepTotal ? 'Selbstkontrolle' : 'Schritt ' + (step + 1));
+      target += '/' + (step + 1);
     }
     link.href = 'woche50.html#' + target;
     link.textContent = label;

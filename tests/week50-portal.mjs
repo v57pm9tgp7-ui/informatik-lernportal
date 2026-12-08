@@ -33,6 +33,13 @@ try {
   assert.equal(await page.locator('[data-week50-next]').getAttribute('href'), 'woche50.html#P2');
   assert.equal(await page.locator('[data-week50-group="required"]').textContent(), '1 von 7 geprüft');
 
+  state.tasks.P2 = {started: true, revision: 2, block: 1, stepTotal: 3, completedSteps: [0]};
+  await updateState(state);
+  const p2row = page.locator('[data-week50-task="P2"]');
+  assert.equal(await p2row.locator('.week50-step-count').textContent(), '1 von 3 Schritten abgehakt');
+  assert.equal(await page.locator('[data-week50-next]').getAttribute('href'), 'woche50.html#P2/2');
+  assert.equal(await page.locator('[data-week50-next]').textContent(), 'Weiter in P2 · Schritt 2');
+
   for (let i = 1; i <= 7; i++) state.tasks['P' + i] = {started: true, done: true};
   await updateState(state);
   assert.equal(await page.locator('[data-week50-next]').getAttribute('href'), 'woche50.html#wahl');
@@ -50,6 +57,7 @@ try {
   await page.locator('#student-access-email').fill('andere@stud.bffbern.ch');
   await page.locator('.student-access-form button').click();
   assert.equal(await status('P1'), 'Offen');
+  assert.equal(await page.locator('.week50-step-count').count(), 0);
   assert.equal(await page.locator('[data-week50-group="required"]').textContent(), '0 von 7 geprüft');
   console.log('Woche 50: Startseite, Archiv, Schulkonten, dreizehn Aufträge und mobile Ansicht geprüft.');
 } finally {
