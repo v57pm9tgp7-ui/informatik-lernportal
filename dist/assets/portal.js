@@ -127,7 +127,13 @@
     window.Word50Overview?.refresh();
   }
   function currentView(){const hash=location.hash.replace('#','');return views.includes(hash)?hash:'start'}
+  function openAssignedWeek50() {
+    if (location.hash !== '#woche-50' || window.MediaInfoAssignments?.className() !== 'GS1D') return false;
+    location.replace(document.querySelector('a[data-week50-class="GS1D"]').href);
+    return true;
+  }
   function showView(){
+    if (openAssignedWeek50()) return;
     const view=currentView();$$('[data-view]').forEach(el=>{const active=el.dataset.view===view;el.hidden=!active;el.classList.toggle('is-active',active)});
     const navView=view.startsWith('woche-')?'wochen':view;$$('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===navView?'page':'false'));
     document.title=(view==='start'?'Informatik · Herr Marti':({wochen:'Wochen','woche-37':'Woche 37','woche-38':'Woche 38','woche-42':'Woche 42','woche-49':'Woche 49','woche-50':'Woche 50','scan-guide':'Scan-Guide',training:'Training',fortschritt:'Fortschritt'}[view]+' · Informatik'));
@@ -251,7 +257,7 @@
   window.addEventListener('scroll',()=>{clearTimeout(window.__portalScrollTimer);window.__portalScrollTimer=setTimeout(()=>sessionStorage.setItem('portalScroll:'+currentView(),String(scrollY)),100)},{passive:true});
   window.addEventListener('hashchange',showView);
   window.addEventListener('pageshow',updateDashboard);
-  window.addEventListener('mediainfo:assignments',updateDashboard);
+  window.addEventListener('mediainfo:assignments', () => { if (!openAssignedWeek50()) updateDashboard(); });
   window.addEventListener('storage',updateDashboard);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDashboard()});
   document.addEventListener('DOMContentLoaded',()=>{

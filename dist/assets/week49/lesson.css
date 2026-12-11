@@ -1216,3 +1216,13 @@ html.large49 {
     scroll-margin-top: 9.5rem;
   }
 }
+
+.kw49 .class-week49 {
+  margin: 1rem 0 .4rem;
+  padding: .8rem 1rem;
+  border-left: 4px solid #17645a;
+  background: #e7f2ec;
+  color: #163e36;
+  line-height: 1.5;
+}
+.kw49 .class-week49 strong { display: block; }

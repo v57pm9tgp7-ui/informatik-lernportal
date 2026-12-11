@@ -4,7 +4,7 @@
 
   const groups = [
     {
-      kind: 'required', name: 'Pflichtaufgaben', help: 'P1 bis P7 bearbeiten und die Word-Datei bis 12.05 Uhr in Teams abgeben.',
+      kind: 'required', name: 'Pflichtaufgaben', help: 'Bearbeiten Sie P1 bis P7 und geben Sie Ihre Word-Datei in Teams ab.',
       tasks: [
         ['P1', 'Dateien in OneDrive hochladen'],
         ['P2', 'Wichtige Wörter hervorheben'],

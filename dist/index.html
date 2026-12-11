@@ -9,11 +9,11 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2308243d'/%3E%3Cpath d='M17 17h30v30H17zM24 25h16M24 32h16M24 39h10' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/portal.css?v=49">
   <link rel="stylesheet" href="assets/week49/board.css?v=1">
-  <script defer src="assets/week49/board.js?v=3"></script>
-  <link rel="stylesheet" href="assets/week50/portal.css?v=3">
+  <script defer src="assets/week49/board.js?v=4"></script>
+  <link rel="stylesheet" href="assets/week50/portal.css?v=4">
   <script defer src="assets/week50/progress.js?v=3"></script>
   <script defer src="assets/week50/portal.js?v=3"></script>
-  <script defer src="assets/portal.js?v=50"></script>
+  <script defer src="assets/portal.js?v=51"></script>
   <link rel="stylesheet" href="assets/student-access.css">
   <script>document.documentElement.classList.add('student-access-check')</script>
   <script defer src="assets/student-access.js"></script>
@@ -52,11 +52,12 @@
         <div class="portal-hero-copy">
           <p class="hero-kicker">BFF Bern · GS1 · Schuljahr 2026/27</p>
           <h1 id="start-title">Informatik.<br><span>Digital arbeiten.</span></h1>
-          <p class="hero-lead">Diese Woche erstellen Sie Ihren eigenen Stundenplan und eine Wordhilfe zum Nachschlagen. Arbeiten Sie in der Word-App auf Ihrem Computer.</p>
-          <div class="hero-facts" aria-label="Woche 50"><span>Word-Werkstatt</span><span>Ihr Stundenplan und Ihre Wordhilfe</span></div>
+          <p class="hero-lead">Öffnen Sie die Word-Werkstatt Ihrer Klasse. Dort finden Sie die Aufgaben, Ihre Startdateien und Ihren persönlichen Arbeitsstand.</p>
         </div>
         <aside class="hero-week" aria-label="Aktuelle Woche 50">
-          <span class="hero-week-label">Aktuelle Woche</span><strong>50</strong><p>Word im Schulalltag</p><a href="#woche-50">Woche 50 öffnen</a>
+          <span class="hero-week-label">Aktuelle Woche</span><strong>50</strong>
+          <a class="class-workshop" data-week50-class="GS1D" href="woche49.html?klasse=GS1D#uebersicht"><b>GS1D</b><span>Infoblatt mit Text und Bild</span></a>
+          <a class="class-workshop" data-week50-class="GS1B" href="#woche-50"><b>GS1B</b><span>Word-Hilfe und Stundenplan</span></a>
         </aside>
       </section>
 
@@ -70,7 +71,12 @@
     <section class="view" data-view="wochen" hidden aria-labelledby="weeks-title">
       <p class="page-kicker">Unterricht</p><h1 class="page-title" id="weeks-title">Wochen</h1><p class="page-lead">Hier finden Sie die aktuelle Woche 50 und die Aufträge der früheren Wochen.</p>
       <div class="panel week-list">
-        <article class="week-row"><div class="week-number"><span>Aktuell</span><strong>50</strong></div><div class="week-info"><h2>Word im Schulalltag</h2><p>Ihre Wordhilfe und Ihr eigener Stundenplan. <strong data-week50-count>0 von 7 Pflichtaufgaben geprüft</strong>.</p></div><a class="week-open" href="#woche-50">Woche 50 im Überblick</a></article>
+        <article class="week-row" data-week50-class="GS1D">
+          <div class="week-number"><span>Aktuell</span><strong>50</strong></div>
+          <div class="week-info"><h2>GS1D · Text und Bild gestalten</h2><p>Sie holen die Werkstatt aus Woche 49 nach und gestalten ein A4-Infoblatt in Word.</p></div>
+          <a class="week-open" href="woche49.html?klasse=GS1D#uebersicht">Werkstatt GS1D öffnen</a>
+        </article>
+        <article class="week-row" data-week50-class="GS1B"><div class="week-number"><span>Aktuell</span><strong>50</strong></div><div class="week-info"><h2>GS1B · Word im Schulalltag</h2><p>Ihre Wordhilfe und Ihr eigener Stundenplan. <strong data-week50-count>0 von 7 Pflichtaufgaben geprüft</strong>.</p></div><a class="week-open" href="#woche-50">Werkstatt GS1B öffnen</a></article>
         <article class="week-row"><div class="week-number"><span>Woche</span><strong>49</strong></div><div class="week-info"><h2>Word: Text und Bild gestalten</h2><p>Gestalten Sie in der Word-App eine A4-Seite und geben Sie die Datei in Teams ab.</p></div><a class="week-open" href="#woche-49">Woche 49 im Überblick</a></article>
         <article class="week-row"><div class="week-number"><span>Woche</span><strong>48</strong></div><div class="week-info"><h2>Entdecken und Projekte abschliessen</h2><p>EasyRave oder 20 Webseiten frei ausprobieren. Danach das Projekt abschliessen. Drei Zusatzangebote für bereits fertige Lernende.</p></div><a class="week-open" href="woche48.html">Woche 48 öffnen</a></article>
         <article class="week-row"><div class="week-number"><span>Woche</span><strong>47</strong></div><div class="week-info"><h2>Mein Projekt in drei Folien</h2><p>45 Minuten Gamma ausprobieren und den Zwischenstand vorstellen. Danach 45 Minuten am Projekt weiterarbeiten.</p></div><a class="week-open" href="woche47.html">Woche 47 öffnen</a></article>
@@ -95,7 +101,7 @@
       <a class="back-link" href="#wochen">← Zur Wochenübersicht</a>
       <div class="week50-spread">
         <div class="week50-intro">
-          <p class="page-kicker">Woche 50 · Word-Werkstatt</p>
+          <p class="page-kicker">GS1B · Woche 50 · Word-Werkstatt</p>
           <h1 class="page-title" id="week50-title">Word im Schulalltag</h1>
           <p class="page-lead">Sie erstellen Ihren Stundenplan auf A3 und eine zweiseitige Word-Hilfe. Üben Sie in der Windows-App. Zeigen Sie am Schluss an beiden PDFs, was Sie können.</p>
           <a class="button primary" data-week50-next href="woche50.html#start">Arbeitsplatz vorbereiten</a>

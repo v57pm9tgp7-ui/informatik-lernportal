@@ -59,6 +59,43 @@ try {
   assert.equal(await status('P1'), 'Offen');
   assert.equal(await page.locator('.week50-step-count').count(), 0);
   assert.equal(await page.locator('[data-week50-group="required"]').textContent(), '0 von 7 geprüft');
+  // An unassigned account (including the teacher) sees both labelled choices.
+  await page.goto(url + '/#start');
+  assert.equal(await page.locator('.hero-week .class-workshop:visible').count(), 2);
+  for (const className of ['GS1B', 'GS1D']) {
+    await page.route('**/api/assignments?*', route => route.fulfill({json: {className, settings: {}}}));
+    await page.goto(url + '/index.html#start');
+    await page.reload();
+    await page.waitForSelector('html[data-assignment-class="' + className + '"]');
+    const choice = page.locator('.hero-week .class-workshop:visible');
+    assert.equal(await choice.count(), 1);
+    assert.equal(await choice.getAttribute('data-week50-class'), className);
+    await page.goto(url + '/#wochen');
+    await page.waitForSelector('html[data-assignment-class="' + className + '"]');
+    const week = page.locator('.week-row[data-week50-class]:visible');
+    assert.equal(await week.count(), 1);
+    assert.equal(await week.getAttribute('data-week50-class'), className);
+    await week.locator('a').click();
+    if (className === 'GS1B') {
+      await page.locator('#week50-title').waitFor();
+    } else {
+      await page.locator('#gs1d-week-note').waitFor();
+      assert.match(await page.title(), /GS1D · Woche 50/);
+      assert.match(await page.locator('#gs1d-week-note').textContent(), /Ordner «Woche 49»/);
+      assert.equal(await page.locator('[data-wb49-row]').count(), 13);
+      assert.doesNotMatch(await page.locator('body').innerText(), /1[.] Dezember|12[.]05 Uhr/);
+      await page.locator('#home-start49').click();
+      assert.equal(new URL(page.url()).hash, '#ordner');
+      assert.equal(new URL(page.url()).searchParams.get('klasse'), 'GS1D');
+      await page.goto(url + '/index.html#woche-50');
+      await page.locator('#gs1d-week-note').waitFor();
+      assert.equal(new URL(page.url()).searchParams.get('klasse'), 'GS1D');
+      await page.goto(url + '/woche49.html');
+      assert.equal(await page.locator('#gs1d-week-note').isHidden(), true);
+      assert.match(await page.title(), /Woche 49/);
+    }
+    await page.unroute('**/api/assignments?*');
+  }
   console.log('Woche 50: Startseite, Archiv, Schulkonten, dreizehn Aufträge und mobile Ansicht geprüft.');
 } finally {
   await browser.close();

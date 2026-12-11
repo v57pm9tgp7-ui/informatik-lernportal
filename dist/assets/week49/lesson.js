@@ -3,6 +3,11 @@
   const find = (selector, parent = document) => parent.querySelector(selector);
   const all = (selector, parent = document) => Array.from(parent.querySelectorAll(selector));
   const byId = id => document.getElementById(id);
+  if (new URLSearchParams(location.search).get('klasse') === 'GS1D') {
+    document.title = 'GS1D · Woche 50 · Text und Bild gestalten · MedienInfoLab';
+    byId('gs1d-week-note').hidden = false;
+    all('[data-gs1d-text]').forEach(element => { element.textContent = element.dataset.gs1dText; });
+  }
   const accountKey = 'mediainfolab_student_access_v1';
   function account() {
     try { return String(JSON.parse(localStorage.getItem(accountKey) || '{}').email || 'guest').toLowerCase(); }
